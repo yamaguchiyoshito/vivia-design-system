@@ -1,6 +1,15 @@
 # 共通原則
 
-**規格版：0.1.0。適用：全ブランド・全媒体。** 必須（MUST）は満たす条件、推奨（SHOULD）は逸脱理由を記録する基準、任意（MAY）は条件内の選択肢を示す。ユーザーの明示的な指示を優先し、異なる仕様を採用した場合は制作記録に残す。
+**規格版：0.1.1。適用：全ブランド・全媒体。** 必須（MUST）は満たす条件、推奨（SHOULD）は逸脱理由を記録する基準、任意（MAY）は条件内の選択肢を示す。ユーザーの明示的な指示を優先し、異なる仕様を採用した場合は制作記録に残す。
+
+
+<section class="reference-example" aria-labelledby="fnd-principles-heading">
+<p class="sample-label">図で理解する</p>
+<h2 id="fnd-principles-heading">仮説は、記事にしても仮説のまま</h2>
+<p>同じメモを記事へ編集する場面で比べます。以下は、このページのために作った架空の記録です。</p>
+<blockquote><p><strong>元のメモ：</strong>今日、散歩中に別の記事を思い出した。歩くと連想が広がるのかもしれない。記録は1回で、比較はしていない。</p></blockquote><div class="example-grid"><div class="specimen good"><p class="sample-label">正例 · 条件を保って編集</p><p class="sample-meta">play. / 記事の見本</p><h3 class="sample-title">歩くと、連想は広がる？</h3><p class="sample-body">散歩中に別の記事を思い出した。歩行と連想の関係を、次の記録で確かめたい。</p><p class="sample-chip">仮説 · 1回の記録 · 未比較</p><p class="sample-note">問いを読みやすくしても、元の記録の確かさは変えません。</p></div><div class="specimen bad"><p class="sample-label">誤読例 · 仮説が断定へ変わる</p><p class="sample-meta">play. / 記事の見本</p><h3 class="sample-title">歩けば、発想力が上がる。</h3><p class="sample-body">散歩には発想力を高める効果がある。毎日の仕事に取り入れよう。</p><p class="sample-note">元のメモにない効果と一般化を追加しています。整った見た目でも、根拠は増えていません。</p></div></div>
+<p class="example-reading"><strong>読み方：</strong>見出しの言い切り方と、条件の有無を見比べます。「1回・未比較・仮説」を落とさないことがVDS-PRI-002の適用です。</p>
+</section>
 
 ## VDS-PRI-001 — 制作の目的と条件を決める
 

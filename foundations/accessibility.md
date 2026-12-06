@@ -1,6 +1,15 @@
 # 読解と操作へのアクセス
 
-**規格版：0.1.0。適用：全媒体。**
+**規格版：0.1.1。適用：全媒体。**
+
+
+<section class="reference-example" aria-labelledby="fnd-access-heading">
+<p class="sample-label">図で理解する</p>
+<h2 id="fnd-access-heading">「色が変わった」以外にも、状態を伝える</h2>
+<p>同じ表示切替を、視覚的な状態の伝え方で比べます。ここは静止見本です。実際に触る例はatlas UIにあります。</p>
+<div class="example-grid"><div class="specimen good"><p class="sample-label">正例 · 文字・枠・状態を対応させる</p><p class="sample-meta">表示方法 · 静止見本</p><p><span class="sample-button">カード</span> <span class="sample-button" style="background:#354C3D;color:#FFFFFF;border:2px solid #354C3D;outline:3px solid #46614C;outline-offset:4px">✓ 比較（選択中）</span></p><p class="sample-body">N01とN03を比較中</p><p>✓ と「選択中」＝現在の選択<br>外側の枠＝キーボードのフォーカス</p><p class="sample-note">見た目で選択を伝え、実装でも選択状態を支援技術へ渡します。選択とフォーカスは別の状態です。</p></div><div class="specimen bad"><p class="sample-label">誤読例 · 色差だけで知らせる</p><p class="sample-meta">表示方法 · 静止見本</p><p><span class="sample-button" style="background:#E9EEE3;color:#263D30;border:1px solid #849889">カード</span> <span class="sample-button" style="background:#DCE4D4;color:#263D30;border:1px solid #849889">比較</span></p><p class="sample-body">N01とN03</p><p>選択を示す文言がない。<br>キーボードの現在位置も見えない。</p><p class="sample-note">見た目の変更だけでは、選択・到達位置・結果を十分に伝えられません。</p></div></div><p><a href="../examples/01-atlas-ui/index.html">操作できるatlas UIを開く</a>：Tabで表示ボタンへ移動し、Enterで切り替えて、選択表示と内容が一緒に変わることを確認します。</p>
+<p class="example-reading"><strong>読み方：</strong>画像の代替説明、操作の名前、現在の選択、フォーカス、結果を別々に確かめます。この見本があること自体は、スクリーンリーダーや実機検証の合格を意味しません（VDS-ACC-001〜004）。</p>
+</section>
 
 ## VDS-ACC-001 — 同じ情報へ別の手段で到達できるようにする
 

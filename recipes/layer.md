@@ -2,6 +2,16 @@
 
 **指定：`intent: layer`。** 概要、詳細、根拠、時間、異なる文脈を分けて理解する制作に使う。
 
+
+<section class="reference-example">
+<p class="sample-label">図で理解する · 架空の教材</p>
+<h2>原文・解釈・仮説を、名前のある層にする</h2>
+<p>上から下は読む順序。濃さや奥行きで、確かさ・古さ・重要度を兼用しない。</p>
+<div class="specimen"><p class="sample-label">同じ教材を、三つの層で読む</p><div style="padding:16px;border-left:4px solid #46614C;background:#F5F5ED"><p class="sample-chip">1 · 原文 / N01</p><p>同じ道でも、朝と夕方では木の影が異なる形に見える。</p></div><div style="padding:16px;margin-top:16px;border-left:4px solid #46614C;background:#F5F5ED"><p class="sample-chip">2 · 解釈 / N01の編集メモ</p><p>対象を固定し、観察する条件を変えて比べる。</p></div><div style="padding:16px;margin-top:16px;border-left:4px solid #46614C;background:#F5F5ED"><p class="sample-chip">3 · 接続仮説 / H01・未確認</p><p>対象そのものを変えず、注目する軸を変えると、別の関係に気づけるかもしれない。</p><p class="sample-note">この仮説はN01〜N04を材料に編集したもの。効果を実証した結果ではない。</p></div></div>
+<p class="example-reading"><strong>正例：</strong>何の層かを見出しで示し、未確認という制約を見える位置に置く。<strong>誤読例：</strong>「未確認」を閉じた補足だけに置く。この見本は全層を開いた静止形なので、印刷でも読む順と制約が残る。</p>
+<p class="sample-meta">対応する規則：<code>VDS-LYR-001</code>。下の規範本文で適用条件を確認する。</p>
+</section>
+
 ## VDS-LYR-001 — 重なりが表す軸を明示する
 
 必須：重なる層が何を表すかを示す。時間、詳細度、所属、確かさを同じ視覚軸へ混在させない。主要な結論や重大な制約を閉じた補足の中にだけ置かない。

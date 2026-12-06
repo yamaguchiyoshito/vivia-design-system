@@ -1,6 +1,15 @@
 # 情報の構造と読む順序
 
-**規格版：0.1.0。適用：情報を伝える画面・記事・文書・スライド。**
+**規格版：0.1.1。適用：情報を伝える画面・記事・文書・スライド。**
+
+
+<section class="reference-example" aria-labelledby="fnd-information-heading">
+<p class="sample-label">図で理解する</p>
+<h2 id="fnd-information-heading">読む順で、次の行動が変わる</h2>
+<p>「地図と照明のノートを比較する」という同じ題材を、二つの構成で示します。架空ノートN02・N03を使う記事冒頭の静止見本です。</p>
+<div class="example-grid"><div class="specimen good"><p class="sample-label">正例 · 問い → 観測 → 条件 → 次の行動</p><p class="sample-meta">比較の問い</p><h3 class="sample-title">地図と照明は、何を選んで見せる？</h3><p class="sample-body">N02は地図の利用目的、N03は照らす場所に注目している。同じ「何を残すか」の問いで並べる。</p><p class="sample-chip">教材用の比較 · 効果は未検証</p><p class="sample-button">N02とN03の原文を比べる →</p><p class="sample-note">何を比較するかと、どこまで言えるかを読んでから、原文に進めます。</p></div><div class="specimen bad"><p class="sample-label">誤読例 · 補足が先頭、条件は奥へ</p><h3 class="sample-title">更新情報・関連資料</h3><p class="sample-body">12月更新。分類体系の説明と、過去の編集履歴を掲載しています。</p><p class="sample-body">関連：地図、照明、視点、注意、探索</p><p class="sample-button">詳しい条件 ＋</p><p class="sample-meta">地図と照明を比べる記事です。</p><p class="sample-note">主題より補足が目立ち、比較軸と未検証条件は見えていません。</p></div></div>
+<p class="example-reading"><strong>読み方：</strong>最初の見出しだけで読者の問いが分かるか、比較条件が操作前に読めるかを確認します。番号の暗記ではなく、読み進める順序に情報の役割を合わせます（VDS-INF-001〜003）。</p>
+</section>
 
 ## VDS-INF-001 — 読者の問いを先に置く
 

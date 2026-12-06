@@ -1,6 +1,31 @@
 # 記事を制作する
 
-**規格版：0.1.0。指定：`artifact: article`。** 解説、比較、発見、読み物に適用する。
+**規格版：0.1.1。指定：`artifact: article`。** 解説、比較、発見、読み物に適用する。
+
+<section class="reference-example" aria-labelledby="ex-media-article">
+<p class="sample-label">紙面の見本 · 比較から発見へ</p>
+<h2 class="example-heading" id="ex-media-article">具体的な二つの対象から、共通の問いへ進む</h2>
+<div class="example-grid">
+<div class="specimen" style="background:#FAF1D8;color:#382F24;--sample-muted:#70552E">
+<p class="sample-meta">play. / 教材用の短い記事見本</p>
+<p style="font:28px/1.6 Georgia,'Yu Mincho',serif;margin:12px 0">地図と照明は、<br>何を残すのか。</p>
+<p>地図では、目的に使わない情報を省く。照明では、注目させる場所へ光を向ける。</p>
+<div style="border-top:2px solid #70552E;border-bottom:1px solid #AA8D54;padding:16px 0;margin:20px 0"><p style="margin:0"><strong>同じ問い：</strong>何を前景に残す？</p><p style="margin-bottom:0"><strong>残る違い：</strong>情報を省く操作と、光を向ける操作。</p></div>
+<p><span class="sample-chip">未確認の仮説</span></p>
+<p>見る軸を変えることで、別の関係に気づけるかもしれない。</p>
+<p class="sample-note">架空教材N02・N03を基にした編集例。共通する物理的な仕組みを実証するものではない。</p>
+</div>
+<div class="specimen">
+<p class="sample-label">読む順序をつくる3点</p>
+<p><strong>① 題名は具体的な問い。</strong> 「比較の重要性」という総論から始めず、読者が対象を思い浮かべられるようにする。</p>
+<p><strong>② 比較は同じ欄で行う。</strong> 共通点と違いを並べる。片側だけ説明を省かない。</p>
+<p><strong>③ 発見の確かさを添える。</strong> 面白い接続でも、元の記述・編集上の解釈・未確認の仮説を分ける。</p>
+<p class="sample-note">この見本は読み順を示す短縮版。引用を使うときは、引用部分と要約を分け、原文へ戻れる参照を添える。</p>
+</div>
+</div>
+<p class="example-reading"><strong>誤用例：</strong>タイトルを「地図と照明は同じ仕組みだった」と断定する。並置から得られる見方を、実証済みの因果へ変えてしまう。</p>
+<p><a href="../examples/02-play-article/index.html">本文とFIGを含む完成作例を読む</a> · 対応する規則：VDS-ART-001〜003。</p>
+</section>
 
 ## VDS-ART-001 — 読むことで何が変わるかを定める
 

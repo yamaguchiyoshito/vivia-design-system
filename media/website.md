@@ -1,6 +1,30 @@
 # Webサイトを制作する
 
-**規格版：0.1.0。指定：`artifact: website`。** ブランドを体験し、記事・機能・詳細へ進むサイトに適用する。長文の読解は[記事](article.md)、継続的な操作は[UI](ui.md)も参照する。
+**規格版：0.1.1。指定：`artifact: website`。** ブランドを体験し、記事・機能・詳細へ進むサイトに適用する。長文の読解は[記事](article.md)、継続的な操作は[UI](ui.md)も参照する。
+
+<section class="reference-example" aria-labelledby="ex-media-website">
+<p class="sample-label">構成見本 · Webの入口</p>
+<h2 class="example-heading" id="ex-media-website">世界観と、次に進む場所を同時に見せる</h2>
+<div class="example-grid">
+<div class="specimen good" style="background:#192822;color:#F1EEE5;--sample-muted:#B9C8AE">
+<p class="sample-label" style="color:#B9C8AE">正例 · レイアウトの静止見本</p>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #465A4B;padding-bottom:16px"><span style="font:30px Georgia,serif">vivia.</span><span style="font-size:14px">思想 / 記事 / 制作</span></div>
+<img src="../assets/brand/concept-symbol-ivory.svg" alt="B01-R1の原本" width="64" height="64" style="display:block;margin:28px 0 20px">
+<p style="font:28px/1.6 Georgia,'Yu Mincho',serif;margin:0 0 20px">五感の、<br>その先へ。</p>
+<p style="color:#B9C8AE">観測する。遊ぶ。形にする。</p>
+<a href="../examples/index.md" style="display:inline-block;background:#F1EEE5;color:#192822;padding:12px 16px;text-decoration:none">制作の作例を見る →</a>
+</div>
+<div class="specimen">
+<p class="sample-label">① 名称 → ② 思想 → ③ 行動</p>
+<p><strong>名称：</strong>ヘッダーは現在いる場所を示す。</p>
+<p><strong>思想：</strong>コピーと原本シンボルで入口の性質を伝える。文字は画像に焼き込まない。</p>
+<p><strong>行動：</strong>作例へのリンクを最初から読める位置へ置く。動きの終了を待たせない。</p>
+<p class="sample-note">写真はこの配布に含めていないため、見本は色面で構成している。写真を追加する場合も名称と導線は独立した文字として残す。</p>
+</div>
+</div>
+<p class="example-reading"><strong>誤用例：</strong>画面全体をイントロ映像だけにして、演出終了後にナビゲーションを出す。ブランドを体験する前に、目的の情報へ進めなくなる。</p>
+<p>対応する規則：VDS-WEB-001〜003。上の「制作の作例を見る」は実際に移動できるリンク。</p>
+</section>
 
 ## VDS-WEB-001 — ページの役割と導線を定める
 

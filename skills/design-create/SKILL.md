@@ -7,14 +7,16 @@ description: vivia Design Systemに従い、vivia・atlas・play・studioのWeb�
 ## 制作条件を解決する
 
 1. ユーザーの目的・読者・出力先を読み、ブランドと成果物を選ぶ。既に指定された条件を再質問しない。不足が表現を左右する場合だけ確認し、軽微な選択は根拠とともに進める。
-2. [現在有効な規則](../../governance/current-spec.md)と[共通原則](../../foundations/principles.md)を読む。基準はvivia-v0.4.18、体系は0.1.0。ユーザーの明示指示を優先し、基準からの変更を記録する。
+2. [現在有効な規則](../../governance/current-spec.md)と[共通原則](../../foundations/principles.md)を読む。基準はvivia-v0.4.18、体系は0.1.1。ユーザーの明示指示を優先し、基準からの変更を記録する。
 3. 以下のJSONを出発点に制作ブリーフを作り、`python scripts/design.py resolve brief.json --output resolved.json`を実行する。Skill外側のscriptsを使う。必要なら同梱system/requirements.txtを実行環境へ導入する。
 
 ```json
-{"version":"0.1.0","brand_baseline":"vivia-v0.4.18","brand":"play","artifact":"article","delivery":"browser","intent":"contrast","motion":"reduced","title":"比較から接続を発見する","audience":"知的探究を楽しむ読者","goal":"同じ軸で並べることで違いと新しい問いに気づく"}
+{"version":"0.1.1","brand_baseline":"vivia-v0.4.18","brand":"play","artifact":"article","delivery":"browser","intent":"contrast","motion":"reduced","title":"比較から接続を発見する","audience":"知的探究を楽しむ読者","goal":"同じ軸で並べることで違いと新しい問いに気づく"}
 ```
 
 4. 解決結果の規則・資産・出力形式を読む。Pythonを使えない環境では[選択ガイド](../../docs/getting-started.md)、該当するブランドと媒体を読み、機械検査は未実行と記録する。未対応形式の生成を実行済みと報告しない。
+
+人が読む参照資料には[図説と具体例](../../docs/visual-guide.md)を使い、規則と見本をその場で照合できるようにする。
 
 ## 意味と表現を分ける
 
@@ -31,7 +33,7 @@ description: vivia Design Systemに従い、vivia・atlas・play・studioのWeb�
 
 図解は[FIG連携](../../integrations/fig/README.md)を読む。利用可能ならfig-createを使い、同梱固定版のCLIでFIG-IRを検査する。図の意味をブランドテーマで変更しない。FIGのv0.1.0はグラフ系7パターンをSVG/Mermaidへ描画し、時系列・比較・マトリクスは自動描画しない。図を手制作する場合も意味規格とレビューを適用する。
 
-HTML、文章、SVG等の編集可能なソースを保持する。v0.1.0のスライド基準作例はHTMLデッキ。PPTX・動画の専用自動生成機能があるとは扱わない。他の制作ツールが利用できる場合も対応能力と実検証を記録する。
+HTML、文章、SVG等の編集可能なソースを保持する。v0.1.1のスライド基準作例はHTMLデッキ。PPTX・動画の専用自動生成機能があるとは扱わない。他の制作ツールが利用できる場合も対応能力と実検証を記録する。
 
 ## 表示を確認し渡す
 

@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import os
 import re
@@ -74,7 +75,9 @@ def verify_markdown_links(package: Path) -> None:
     for path in package.rglob("*.md"):
         # Code samples are not executed or treated as reference hyperlinks.
         text = re.sub(r"```[\s\S]*?```", "", path.read_text(encoding="utf-8"))
-        for target in re.findall(r"!?\[[^\]]*\]\(([^)]+)\)", text):
+        targets = re.findall(r"!?\[[^\]]*\]\(([^)]+)\)", text)
+        targets += [html.unescape(value) for _, value in re.findall(r'\b(?:href|src)\s*=\s*([\"\'])(.*?)\1', text)]
+        for target in targets:
             if target.startswith(("#", "//")) or re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", target):
                 continue
             link = (path.parent / target.partition("#")[0]).resolve()

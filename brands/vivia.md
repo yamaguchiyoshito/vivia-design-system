@@ -1,6 +1,29 @@
 # vivia. — 世界を感じる方法をひらく
 
-**規格版：0.1.0。基準版：vivia-v0.4.18。** `brand: vivia` に適用する。
+**規格版：0.1.1。基準版：vivia-v0.4.18。** `brand: vivia` に適用する。
+
+<section class="reference-example" aria-labelledby="ex-brand-vivia">
+<p class="sample-label">表現見本 · マスターブランド</p>
+<h2 class="example-heading" id="ex-brand-vivia">深緑と余白で、思考への入口をつくる</h2>
+<div class="example-grid">
+<div class="specimen" data-brand="vivia" style="background:#192822;color:#F1EEE5;--sample-muted:#B9C8AE;padding:32px">
+<p class="sample-meta" style="color:#B9C8AE">CONCEPT / 静止見本</p>
+<img src="../assets/brand/concept-symbol-ivory.svg" alt="B01-R1原本。五つの点と、大きな第六点" width="96" height="96" style="display:block;margin:24px 0">
+<p class="sample-wordmark" style="font:52px/1.2 Georgia,serif;margin:0">vivia.</p>
+<p class="sample-title" style="color:inherit;font-family:Georgia,'Yu Mincho',serif;font-size:26px">五感の、その先へ。</p>
+<p class="sample-note" style="color:#B9C8AE">morethan5</p>
+</div>
+<div class="specimen">
+<p class="sample-label">見本の読み方</p>
+<p><strong>① 大きく描くのは思想の入口。</strong> B01-R1を原本のまま配置。点は項目数や進捗を表していない。</p>
+<p><strong>② 文字と図形の周囲を空ける。</strong> 内容を詰め込まず、シンボル→名称→コピーの順に読める。</p>
+<p><strong>③ 背景と本文を対で選ぶ。</strong> Forestの上にIvoryを置く。薄い注記は役割別のMutedを使う。</p>
+<div class="sample-palette" aria-label="見本の色"><span style="display:block;background:#192822;color:#F1EEE5;padding:12px">Forest · #192822</span><span style="display:block;background:#F1EEE5;color:#192822;padding:12px">Ivory · #F1EEE5</span></div>
+</div>
+</div>
+<p class="example-reading"><strong>避ける例：</strong>六つの点へ機能名を割り当てる、接続線を足す、サブブランドの画面をすべて深緑にする。ブランドの思想・説明図・媒体の用途を混同しない。</p>
+<p><a href="../examples/04-vivia-cover/cover.svg">実際の表紙SVGを開く</a> · 対応する規則：VDS-VIV-001〜003。</p>
+</section>
 
 ## VDS-VIV-001 — ブランドの思想と表記を維持する
 

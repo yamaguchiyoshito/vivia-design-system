@@ -1,6 +1,34 @@
 # atlas. — 認識を観測し、接続する
 
-**規格版：0.1.0。基準版：vivia-v0.4.18。** `brand: atlas` に適用する。
+**規格版：0.1.1。基準版：vivia-v0.4.18。** `brand: atlas` に適用する。
+
+<section class="reference-example" aria-labelledby="ex-brand-atlas">
+<p class="sample-label">表現見本 · 観測と探索</p>
+<h2 class="example-heading" id="ex-brand-atlas">対象を選び、比較する問いを見える位置へ置く</h2>
+<div class="example-grid">
+<div class="specimen" data-brand="atlas" style="background:#E9EEE3;color:#263D30;--sample-muted:#46614C">
+<p class="sample-wordmark" style="font:42px/1.2 Georgia,serif;margin:8px 0">atlas.</p>
+<p class="sample-title">自分だけの世界の地図。</p>
+<p class="sample-meta">静止見本 · 共通教材のN01・N03</p>
+<svg class="example-diagram" viewBox="0 0 320 236" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ex-atlas-map-title ex-atlas-map-desc" style="display:block;width:100%;height:auto">
+<title id="ex-atlas-map-title">二つのノートを比較の問いで結ぶ</title><desc id="ex-atlas-map-desc">街路樹の影と舞台の照明を、光の向きで比べる。上下の位置に重要度や類似度の尺度はない。</desc>
+<rect x="36" y="12" width="248" height="58" rx="2" fill="#F5F5ED" stroke="#46614C"/><text x="160" y="47" text-anchor="middle" fill="#263D30" font-size="18">N01 街路樹の影</text>
+<line x1="160" y1="70" x2="160" y2="164" stroke="#46614C" stroke-width="2"/><rect x="56" y="98" width="208" height="32" fill="#E9EEE3"/><text x="160" y="120" text-anchor="middle" fill="#263D30" font-size="17">光の向きで比べる</text>
+<rect x="36" y="164" width="248" height="58" rx="2" fill="#354C3D" stroke="#354C3D"/><text x="160" y="199" text-anchor="middle" fill="#FFFFFF" font-size="18">N03 舞台の照明 · 選択中</text>
+</svg>
+<p class="sample-note">教材用の関係。距離・上下位置は尺度を持たない。</p>
+</div>
+<div class="specimen">
+<p class="sample-label">見本の読み方</p>
+<p><strong>① 紙に近い面を重ねる。</strong> 背景#E9EEE3、ノート面#F5F5ED、深緑の本文#263D30を組み合わせる。</p>
+<p><strong>② 線の意味を言葉で付ける。</strong> 共通の「光」を因果と断定せず、比較する問いとして示す。</p>
+<p><strong>③ 選択は色と文字で示す。</strong> N03を比較へ持ち越す。関係を見るたびに対象を選び直させない。</p>
+<div class="sample-palette" aria-label="atlasの基調と本文"><span style="display:block;background:#DCE4D4;color:#263D30;padding:12px">Sage · #DCE4D4</span><span style="display:block;background:#263D30;color:#F5F5ED;padding:12px">本文 · #263D30</span></div>
+</div>
+</div>
+<p class="example-reading"><strong>避ける例：</strong>中央に置いたノートを「最重要」、近いノートを「意味が近い」と説明する。尺度がなければ、位置からその結論は出せない。</p>
+<p><a href="../examples/01-atlas-ui/index.html">検索・比較・関係表示を実際に操作する</a> · 対応する規則：VDS-ATL-001〜003。</p>
+</section>
 
 ## VDS-ATL-001 — 探究者の観測を支える
 

@@ -1,6 +1,29 @@
 # 文書・報告書を制作する
 
-**規格版：0.1.0。指定：`artifact: document`。** 報告、提案、設計資料、比較資料、手順書に適用する。
+**規格版：0.1.1。指定：`artifact: document`。** 報告、提案、設計資料、比較資料、手順書に適用する。
+
+<section class="reference-example" aria-labelledby="ex-media-document">
+<p class="sample-label">文書の見本 · 判断と根拠</p>
+<h2 class="example-heading" id="ex-media-document">結論のすぐ下に、成立する条件を置く</h2>
+<div class="example-grid">
+<div class="specimen good">
+<p class="sample-label">正例 · 架空のレビュー記録</p>
+<p style="font:25px/1.5 Georgia,'Yu Mincho',serif;margin:12px 0">検索画面の確認結果</p>
+<p style="border-left:3px solid #46614C;padding:8px 14px"><strong>判断：</strong>ブラウザ上の探索操作は利用できる。印刷用途の判断は保留する。</p>
+<dl style="margin:24px 0"><dt style="font-weight:650;border-bottom:1px solid #C6CEC0;padding:8px 0">確認したこと</dt><dd style="margin:8px 0 20px">検索語の入力、0件表示、条件の解除</dd><dt style="font-weight:650;border-bottom:1px solid #C6CEC0;padding:8px 0">未確認</dt><dd style="margin:8px 0">印刷時の改ページ・欠落</dd></dl>
+<p class="sample-note">この枠は構成を示す架空例であり、実際の検証結果ではない。</p>
+</div>
+<div class="specimen bad">
+<p class="sample-label">誤読例 · 根拠より広い結論</p>
+<p style="font:25px/1.5 Georgia,'Yu Mincho',serif;margin:12px 0">全環境で利用可能</p>
+<p style="border-left:3px solid #70552E;padding:8px 14px"><strong>判断：</strong>検査は完了。問題なし。</p>
+<dl style="margin:24px 0"><dt style="font-weight:650;border-bottom:1px solid #C6CEC0;padding:8px 0">ブラウザ</dt><dd style="margin:8px 0 20px">確認済み</dd><dt style="font-weight:650;border-bottom:1px solid #C6CEC0;padding:8px 0">印刷</dt><dd style="margin:8px 0">—</dd></dl>
+<p class="sample-note">「—」が未確認・対象外・問題なしのどれか分からず、見出しが確認範囲を越えている。</p>
+</div>
+</div>
+<p class="example-reading"><strong>読む順序：</strong>①何を判断したか、②その根拠、③判断を留保する範囲。未確認が結論に与える影響まで書く。数値表では、この構成に単位・対象期間・分母を追加する。</p>
+<p><a href="../docs/verification.md">本体系の実際の検証記録を読む</a> · 対応する規則：VDS-DOC-001〜003。</p>
+</section>
 
 ## VDS-DOC-001 — 判断と照合の順序を設計する
 

@@ -1,6 +1,15 @@
 # 文字と読める大きさ
 
-**規格版：0.1.0。適用：全媒体。**
+**規格版：0.1.1。適用：全媒体。**
+
+
+<section class="reference-example" aria-labelledby="fnd-type-heading">
+<p class="sample-label">図で理解する</p>
+<h2 id="fnd-type-heading">見出し・本文・注記を、実際の文字で比べる</h2>
+<p>この見本の数値はCSS pxです。ブラウザ向けの出発点であり、印刷や投影へそのまま換算する値ではありません。</p>
+<div class="example-grid"><div class="specimen good"><p class="sample-label">正例 · 役割に合わせて階層をつくる</p><p style="font-family:Georgia,serif;font-size:32px;margin:0 0 18px">vivia.</p><h3 class="sample-title" style="font-family:Georgia,'Yu Mincho',serif;font-size:28px;line-height:1.5">見え方が変わる、<br>小さな比較。</h3><p class="sample-body" style="font-size:18px;line-height:1.8">同じ問いでノートを並べると、共通点と差異を読み比べられます。</p><p style="font-size:14px;line-height:1.7;color:#46614C">見本の条件：本文18px、補足14px。架空の教材です。</p><p class="sample-note">見出し28px、本文18px、補足14px。この見本の指定値です。重要な条件は本文と一緒に読める位置へ置きます。</p></div><div class="specimen bad"><p class="sample-label">誤読例 · 全部を同じ強さにする</p><div style="font:600 18px/1.8 system-ui,sans-serif"><p>vivia.</p><p>見え方が変わる、小さな比較。</p><p>同じ問いでノートを並べると、共通点と差異を読み比べられます。</p><p>見本の条件：本文18px、補足14px。架空の教材です。</p></div><p class="sample-note">すべて18px・同じ太さで、見出しと補足の役割が追いにくくなっています。ワードマークの書体も維持されていません。</p></div></div>
+<p class="example-reading"><strong>読み方：</strong>文字サイズの差だけでなく、書体・行送り・余白を見ます。見本の文字はHTMLで保持しているため、選択してコピーできます。実装では、見た目に加えて見出し要素の階層も合わせます（VDS-TYP-001〜003）。</p>
+</section>
 
 ## VDS-TYP-001 — 文字の役割と書体を選ぶ
 

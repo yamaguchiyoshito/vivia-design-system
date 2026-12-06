@@ -1,6 +1,28 @@
 # スライドを制作する
 
-**規格版：0.1.0。指定：`artifact: slides`。** 提案、解説、発表、制作事例に適用する。v0.1.0の基準作例は編集可能なHTMLデッキと印刷CSSである。
+**規格版：0.1.1。指定：`artifact: slides`。** 提案、解説、発表、制作事例に適用する。v0.1.0の基準作例は編集可能なHTMLデッキと印刷CSSである。
+
+<section class="reference-example" aria-labelledby="ex-media-slides">
+<p class="sample-label">スライドの見本 · 1ページの役割</p>
+<h2 class="example-heading" id="ex-media-slides">伝えることを一つに絞り、根拠を近くへ置く</h2>
+<div class="example-grid">
+<div class="specimen" style="background:#252E39;color:#F1EEE5;--sample-muted:#B9CBD8;padding:28px">
+<p class="sample-meta" style="color:#B9CBD8">STUDIO / 03 · 静止した構成見本</p>
+<p style="font:26px/1.65 Georgia,'Yu Mincho',serif;margin:28px 0">共通点と違いを、<br>同じ問いで見る。</p>
+<div style="border-top:1px solid #657B8E;padding-top:18px;margin-top:20px"><p style="margin:0 0 16px"><span style="color:#B9CBD8">問い</span><br>何を前景に残すか？</p><p style="margin:0"><span style="color:#B9CBD8">比較する対象</span><br>地図の縮尺 / 舞台の照明</p></div>
+<p class="sample-note" style="color:#B9CBD8;margin-top:28px">教材用の比較。仕組みの同一性は未確認。</p>
+</div>
+<div class="specimen">
+<p class="sample-label">このページの役割は「比較軸の提示」</p>
+<p><strong>① タイトルが読む問いを示す。</strong> 本文より強い成果を先に言わない。</p>
+<p><strong>② 主役の文字を大きくする。</strong> 補足を含む文章を全部同じサイズで詰めず、タイトル・対象・条件に階層をつくる。</p>
+<p><strong>③ 次のページへ役割を分ける。</strong> このページで比較軸を定め、次のページで共通点と相違点を示す。</p>
+<p class="sample-note">上はHTMLで読める見本。投影用の文字サイズは最終キャンバスで確認する。WebのpxをPowerPointのptへそのまま換算しない。</p>
+</div>
+</div>
+<p class="example-reading"><strong>誤用例：</strong>タイトル・原文4件・比較表・結論・操作説明を同じ1枚へ詰め込み、縮小して収める。読む順と確認条件をページへ割り当て直す。</p>
+<p><a href="../examples/03-studio-slides/index.html">5枚のHTMLスライドを送って確かめる</a> · 対応する規則：VDS-SLD-001〜003。</p>
+</section>
 
 ## VDS-SLD-001 — ページごとの役割を決める
 

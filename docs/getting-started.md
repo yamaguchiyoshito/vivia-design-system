@@ -1,6 +1,15 @@
 # 制作を始める
 
-**規格版：0.1.0。ブランド基準版：vivia-v0.4.18。** 人間とAIは、同じ正本から制作条件を選ぶ。会話の記憶やAI製品固有の設定は参照の入口として使い、規格そのものはこのリポジトリの版へ固定する。
+**規格版：0.1.1。ブランド基準版：vivia-v0.4.18。** 人間とAIは、同じ正本から制作条件を選ぶ。会話の記憶やAI製品固有の設定は参照の入口として使い、規格そのものはこのリポジトリの版へ固定する。
+
+
+<section class="reference-example">
+<p class="sample-label">図で理解する · 架空の教材</p>
+<h2>この一枚を作るなら、何を指定するか</h2>
+<p>下は、既存のstudio HTMLスライドを読むための縮小した静止見本。制作条件と見た目を対応させてからブリーフを書く。</p>
+<div class="example-grid"><div class="specimen "><p class="sample-label">仕上がりの構成見本</p><div style="padding:24px;background:#252E39;color:#F1EEE5"><p class="sample-meta" style="color:#B9CBD8">STUDIO / 01</p><p style="font-size:28px;line-height:1.5;font-weight:600">元の記述を残して、<br>表現を組み立てる。</p><div style="border-top:1px solid #B9CBD8;padding-top:16px"><p>入力：N01〜N04のノート</p><p>編集：同じ観点で比べる</p><p>出力：仮説の記録と記事</p></div><p style="font-size:14px;color:#B9CBD8">教材用の架空データ。H01は未確認。</p></div><p class="sample-note">図解の代わりに工程を文で説明した縮小見本。実スライドはリンク先で確認する。</p></div><div class="specimen "><p class="sample-label">見た目を決めた四つの条件</p><p><span class="sample-chip">brand: studio</span><br>青灰色、製図的な整列、部品の組立。</p><p><span class="sample-chip">artifact: slides</span><br>一枚の主題を絞り、ページ順を作る。</p><p><span class="sample-chip">delivery: projection</span><br>投影で読める文字と余白を選ぶ。</p><p><span class="sample-chip">intent: transform</span><br>入力・編集・出力と、保持する意味を示す。</p></div></div><p><a href="../examples/03-studio-slides/index.html">実際の5枚のスライドを開く</a> · <a href="visual-guide.md">図で学ぶ入口へ</a></p>
+<p class="example-reading">ブランドが色と造形、媒体が構成、出力先が読みやすさの条件、intentが伝える関係を決める。studioを選んだだけではスライドにはならず、transformを選んだだけでは内容の正しさは保証されない。</p>
+</section>
 
 ## 1. 制作条件を決める
 
@@ -22,7 +31,7 @@
 
 ```json
 {
-  "version": "0.1.0",
+  "version": "0.1.1",
   "brand_baseline": "vivia-v0.4.18",
   "brand": "studio",
   "artifact": "slides",
@@ -73,7 +82,7 @@ python3 scripts/design.py resolve brief.json --output build/context.json
 依頼例：
 
 ```text
-vivia Design System 0.1.0、ブランド基準版vivia-v0.4.18を使う。
+vivia Design System 0.1.1、ブランド基準版vivia-v0.4.18を使う。
 添付のbrief.jsonと解決結果に従い、referencesの必須文書を読んで制作する。
 共通題材は「観測→接続→表現」。教材用の例と実測値を区別する。
 ブランド、媒体、出力先を混同せず、ロゴは採用済みSVGを使う。

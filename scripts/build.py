@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import re
 import shutil
@@ -21,6 +22,7 @@ SKILLS = ("design-create", "design-review")
 SNAPSHOT_DIRS = ("foundations", "brands", "media", "recipes", "governance", "tokens", "schema", "designlib", "assets", "integrations")
 EXTRA_FILES = ("VERSION", "LICENSE", "requirements.txt", "scripts/design.py")
 LINK = re.compile(r'(?<!!)\[([^\]]+)\]\(([^)]+)\)|!\[([^\]]*)\]\(([^)]+)\)')
+HTML_LINK = re.compile(r'\b(href|src)\s*=\s*([\"\'])([^\"\']*)\2')
 
 
 def json_text(value: object) -> str:
@@ -54,26 +56,28 @@ def external_link(source: Path, target: str) -> str:
 
 
 def rewrite_links(content: str, source: Path, included: set[Path], *, skill: bool = False) -> str:
-    def replace(match: re.Match) -> str:
-        image = match.group(3) is not None
-        label, target = (match.group(3), match.group(4)) if image else (match.group(1), match.group(2))
+    def resolve(target: str) -> str:
         if not target or target.startswith(("#", "//")) or re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", target):
-            return match.group(0)
+            return target
         file, separator, fragment = target.partition("#")
         destination = (source.parent / file).resolve()
         if skill and destination.is_relative_to(source.parent) and destination.is_file():
-            new = target
-        elif destination in included:
+            return target
+        if destination in included:
             if skill:
-                new = "references/system/" + destination.relative_to(ROOT).as_posix()
-                if separator:
-                    new += "#" + fragment
-            else:
-                new = target
-        else:
-            new = external_link(source, target)
+                return "references/system/" + destination.relative_to(ROOT).as_posix() + (f"#{fragment}" if separator else "")
+            return target
+        return external_link(source, target)
+
+    def replace(match: re.Match) -> str:
+        image = match.group(3) is not None
+        label, target = (match.group(3), match.group(4)) if image else (match.group(1), match.group(2))
+        new = resolve(target)
         return ("!" if image else "") + f"[{label}]({new})"
-    return LINK.sub(replace, content)
+    def replace_html(match: re.Match) -> str:
+        attr, quote, target = match.groups()
+        return f'{attr}={quote}{html.escape(resolve(html.unescape(target)), quote=True)}{quote}'
+    return HTML_LINK.sub(replace_html, LINK.sub(replace, content))
 
 
 def build_reference(files: list[Path], dist: Path) -> None:
@@ -96,7 +100,17 @@ def build_reference(files: list[Path], dist: Path) -> None:
             new = "#" + anchors[destination] if destination in anchors else external_link(path, target)
             return ("!" if image else "") + f"[{label}]({new})"
         relative = path.relative_to(ROOT).as_posix()
-        body = LINK.sub(replace, path.read_text(encoding="utf-8"))
+        def replace_html(match: re.Match) -> str:
+            attr, quote, target = match.groups()
+            target = html.unescape(target)
+            if not target or target.startswith(("#", "//")) or re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", target):
+                return match.group(0)
+            destination = (path.parent / target.partition("#")[0]).resolve()
+            new = "#" + anchors[destination] if destination in anchors else external_link(path, target)
+            if attr == "src":
+                new = new.replace("https://github.com/yamaguchiyoshito/vivia-design-system/blob/", "https://raw.githubusercontent.com/yamaguchiyoshito/vivia-design-system/")
+            return f'{attr}={quote}{html.escape(new, quote=True)}{quote}'
+        body = HTML_LINK.sub(replace_html, LINK.sub(replace, path.read_text(encoding="utf-8")))
         lines += ["", "---", "", f'<a id="{anchors[path.resolve()]}"></a>', "", f"## Source: {relative}", "", body]
     (dist / "vivia-reference.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 

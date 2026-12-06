@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import re
 import subprocess
@@ -40,7 +41,9 @@ def source_links(root: Path) -> list[str]:
         if any(part in ignored for part in path.relative_to(root).parts):
             continue
         text = re.sub(r"```[\s\S]*?```", "", path.read_text(encoding="utf-8"))
-        for target in re.findall(r"!?\[[^\]]*\]\(([^)]+)\)", text):
+        targets = re.findall(r"!?\[[^\]]*\]\(([^)]+)\)", text)
+        targets += [html.unescape(value) for _, value in re.findall(r'\b(?:href|src)\s*=\s*([\"\'])(.*?)\1', text)]
+        for target in targets:
             parts = urlsplit(target)
             if parts.scheme or parts.netloc or not parts.path:
                 continue

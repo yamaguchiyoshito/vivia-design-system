@@ -1,0 +1,56 @@
+# 図で学ぶデザイン規則
+
+**規格版：0.1.1。所要の目安：5分。** 最初に見本を見て、どこを読むかを確かめる。詳しい条件は各節の正本へ進む。このページのノートはすべて教材用の架空データである。
+
+## 1. 同じ四角でも、読む約束が違う
+
+<section class="reference-example">
+<p>囲いを描く前に「関係を説明するのか」「操作する対象なのか」を決める。形だけでは役割は決まらない。</p>
+<div class="example-grid">
+<div class="specimen"><p class="sample-label">説明 · 所属を読む構図見本</p><div style="padding:16px;border:2px solid #46614C"><p class="sample-title">編集に使うノート</p><div style="padding:12px;margin-bottom:12px;border:1px solid #849889">N02 · 地図の縮尺</div><div style="padding:12px;border:1px solid #849889">N03 · 舞台の照明</div></div><p class="sample-note">外の囲いは、この図で選んだ集合の範囲。中の二つが属する。</p></div>
+<div class="specimen"><p class="sample-label">操作 · UIの静止見本</p><div style="padding:16px;border:2px solid #46614C"><p class="sample-meta">選択中 · N02</p><p class="sample-title">地図の縮尺</p><p>同じ街も、歩くための地図と路線図では残す情報が違う。</p><span class="sample-button">詳細を読む</span></div><p class="sample-note">枠は選択した操作対象を示す。中の文章が「地図の構成部品」という意味ではない。</p></div>
+</div>
+<p class="example-reading">見分ける手掛かりは、見出し・状態名・図の説明。このUI見本は操作できない静止表示。ブランドロゴには識別の規則、背景には雰囲気の規則を別に適用する。</p>
+</section>
+
+詳しい条件：[表現の4つの役割](../foundations/visual-roles.md) · [形・線・色の辞書](visual-dictionary.md)
+
+## 2. ブランドの表情と、情報の役割を分ける
+
+同じ見出しを四つの基準色で見比べる。下は背景と文字の色見本で、成功・警告・根拠の強さを表していない。
+
+<section class="reference-example">
+<div class="example-grid">
+<div class="specimen" style="background:#192822;color:#F1EEE5"><p class="sample-label" style="color:#B9C8AE">VIVIA / FOREST</p><p style="font-family:Georgia,serif;font-size:42px;line-height:1.2">vivia.</p><p class="sample-title">断片のあいだに、問いを置く。</p><p>静かな入口、写真、余白。</p></div>
+<div class="specimen" style="background:#DCE4D4;color:#263D30"><p class="sample-label" style="color:#46614C">ATLAS / SAGE</p><p style="font-family:Georgia,serif;font-size:42px;line-height:1.2">atlas.</p><p class="sample-title">断片のあいだに、問いを置く。</p><p>観測、地図、関係の探索。</p></div>
+<div class="specimen" style="background:#E9CF87;color:#382F24"><p class="sample-label" style="color:#70552E">PLAY / OCHRE</p><p style="font-family:Georgia,serif;font-size:42px;line-height:1.2">play.</p><p class="sample-title">断片のあいだに、問いを置く。</p><p>並置、幾何学、比較の遊び。</p></div>
+<div class="specimen" style="background:#303943;color:#F1EEE5"><p class="sample-label" style="color:#B9CBD8">STUDIO / BLUE-GRAY</p><p style="font-family:Georgia,serif;font-size:42px;line-height:1.2">studio.</p><p class="sample-title">断片のあいだに、問いを置く。</p><p>製図、グリッド、分解と組立。</p></div>
+</div>
+<p class="example-reading">背景の基準色は変わっても、文字は読める組合せを選ぶ。「playの黄だから警告」「atlasの緑だから確認済み」という読み替えはしない。</p>
+</section>
+
+詳しい条件：[vivia](../brands/vivia.md) · [atlas](../brands/atlas.md) · [play](../brands/play.md) · [studio](../brands/studio.md) · [色とトークン](../foundations/color.md)
+
+## 3. 正例と誤読例を、同じ内容で比べる
+
+H01は「注目する軸を変えると別の関係に気づけるかもしれない」という接続仮説。レイアウトを整えるときも、未確認という条件を残す。
+
+<section class="reference-example">
+<div class="example-grid">
+<div class="specimen bad"><p class="sample-label">誤読例 · 確実さを足してしまう</p><p class="sample-title">視点を変えれば、必ず発見できる。</p><p>ノートから導いた結論を、読みやすくまとめました。</p><p class="sample-note">どのノートか、仮説か実証かが分からない。「必ず」は元の内容にない。</p></div>
+<div class="specimen good"><p class="sample-label">正例 · 条件を残して伝える</p><p class="sample-title">見る軸を変えると、関係はどう見えるか。</p><p><span class="sample-chip">接続仮説 H01 · 未確認</span></p><p>対象そのものを変えず、注目する軸を変えると、別の関係に気づけるかもしれない。</p><p class="sample-note">材料：架空のN01〜N04。異なる現象が同じ仕組みで起きると証明したものではない。</p></div>
+</div>
+<p class="example-reading">比較するのは装飾の好みではなく、①主張の強さ、②出どころ、③未確認の条件。見出し・本文・注記の三か所を読む。</p>
+</section>
+
+詳しい条件：[情報設計](../foundations/information.md) · [表現を変換する](../recipes/transform.md) · [記事](../media/article.md)
+
+## 4. やりたいことから、作例を開く
+
+- **原文を探し、選んで比べたい**：[atlas UI](../examples/01-atlas-ui/index.html)。N03を選んで比較へ切り替え、対象が保持されることを見る。
+- **違いから問いを作りたい**：[play記事](../examples/02-play-article/index.html)。「同じ問いで見る」へ切り替え、共通の比較欄を見る。
+- **読む順を人に伝えたい**：[studioスライド](../examples/03-studio-slides/index.html)。全5枚で主題がどう進むかを見る。
+- **ブランドの入口を作りたい**：[vivia表紙](../examples/04-vivia-cover/cover.svg)。原本シンボル、見出し、余白の関係を見る。
+- **対象の関係を正確に説明したい**：[FIG作例](../examples/05-figure/README.md)。入力・生成という線のラベルと、関係表を照合する。
+
+作り始めるときは、[制作条件を具体例から決める](getting-started.md)へ。見せ方を迷うときは、[6つの制作操作の図説](../recipes/index.md)へ進む。規則の正本には、それぞれの図説に続いて適用条件と規範IDを記載している。

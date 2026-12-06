@@ -1,6 +1,28 @@
 # 操作するUIを制作する
 
-**規格版：0.1.0。指定：`artifact: ui`。** 検索、比較、選択、編集、保存など、利用者の行動を支える画面に適用する。
+**規格版：0.1.1。指定：`artifact: ui`。** 検索、比較、選択、編集、保存など、利用者の行動を支える画面に適用する。
+
+<section class="reference-example" aria-labelledby="ex-media-ui">
+<p class="sample-label">状態の見本 · 検索結果が0件のとき</p>
+<h2 class="example-heading" id="ex-media-ui">同じ「空白」でも、理由と戻り方を示す</h2>
+<p>以下は架空の検索画面の静止見本。枠内の検索欄・ボタン風の表示は操作できない。</p>
+<div class="example-grid">
+<div class="specimen bad">
+<p class="sample-label">誤読例 · 何が起きたか不明</p>
+<div style="border:1px solid #46614C;padding:10px 12px;margin-bottom:20px">検索：海</div>
+<div style="min-height:180px;background:#F5F5ED;border:1px solid #C6CEC0;display:grid;place-items:center"><span style="color:#46614C;font-size:18px">表示するものがありません</span></div>
+<p class="sample-note">データ未登録・検索0件・読込失敗を区別できず、次の操作も分からない。</p>
+</div>
+<div class="specimen good" style="background:#E9EEE3;color:#263D30;--sample-muted:#46614C">
+<p class="sample-label">正例 · 理由と回復を対応させる</p>
+<div style="border:1px solid #46614C;padding:10px 12px;margin-bottom:20px">検索：海</div>
+<div style="background:#F5F5ED;padding:20px;border:1px solid #849889"><p style="font-size:21px;margin:0 0 12px"><strong>「海」に一致するノートは0件です</strong></p><p>検索語を短くするか、条件を解除してください。</p><span class="sample-button" style="display:inline-block;background:#354C3D;color:#FFFFFF;padding:10px 14px">検索をクリア</span></div>
+<p class="sample-note">検索対象・件数・次にできる行動を文章で示す。</p>
+</div>
+</div>
+<p class="example-reading"><strong>見る場所：</strong>①現在の検索語、②0件になった対象、③回復操作。0件の間にカード・比較・関係を切り替えても、選択状態は最後の操作と一致させる。</p>
+<p><a href="../examples/01-atlas-ui/index.html">atlas UIで「海」と検索して確認する</a> · 対応する規則：VDS-UIX-001〜003。</p>
+</section>
 
 ## VDS-UIX-001 — 行動と結果を対応させる
 
