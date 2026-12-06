@@ -14,7 +14,7 @@
 
 ## 配布物
 
-[バージョン別Release](https://github.com/yamaguchiyoshito/vivia-design-system/releases)には参照Markdown、design-create / design-reviewのZIP、manifestとSHA256SUMSを置きます。リポジトリからは以下で生成・導入できます。
+[バージョン別Release](https://github.com/yamaguchiyoshito/vivia-design-system/releases)には参照Markdown、生成CSS、design-create / design-reviewのZIP、manifestとSHA256SUMSを置きます。リポジトリからは以下で生成・導入できます。
 
 ```bash
 python scripts/build.py --all
