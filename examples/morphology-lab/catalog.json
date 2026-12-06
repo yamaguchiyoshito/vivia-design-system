@@ -1,0 +1,511 @@
+{
+  "version": "research-0.1",
+  "baseVersion": "0.1.1",
+  "brandBaseline": "vivia-v0.4.18",
+  "figureSpec": "0.1.0",
+  "status": "fictional fixture",
+  "domains": [
+    "自然",
+    "芸術",
+    "計算"
+  ],
+  "tags": [
+    "構造",
+    "変化",
+    "観測",
+    "転用"
+  ],
+  "notes": [
+    {
+      "id": "N01",
+      "title": "結晶成長",
+      "domain": "自然",
+      "month": 1,
+      "tags": [
+        "構造",
+        "変化"
+      ],
+      "body": "小さな単位の反復が秩序を形成する。"
+    },
+    {
+      "id": "N02",
+      "title": "地層",
+      "domain": "自然",
+      "month": 2,
+      "tags": [
+        "構造",
+        "観測"
+      ],
+      "body": "堆積した層から形成履歴を読み取る。"
+    },
+    {
+      "id": "N03",
+      "title": "光の屈折",
+      "domain": "自然",
+      "month": 3,
+      "tags": [
+        "観測",
+        "変化"
+      ],
+      "body": "媒質が変わると光の進む方向が変わる。"
+    },
+    {
+      "id": "N04",
+      "title": "種子散布",
+      "domain": "自然",
+      "month": 5,
+      "tags": [
+        "変化"
+      ],
+      "body": "種子は別の環境へ運ばれる。"
+    },
+    {
+      "id": "N05",
+      "title": "移調",
+      "domain": "芸術",
+      "month": 2,
+      "tags": [
+        "構造",
+        "転用"
+      ],
+      "body": "音程関係を保ちながら基準音を変える。"
+    },
+    {
+      "id": "N06",
+      "title": "対位法",
+      "domain": "芸術",
+      "month": 3,
+      "tags": [
+        "構造"
+      ],
+      "body": "独立した声部を組み合わせる。"
+    },
+    {
+      "id": "N07",
+      "title": "織物",
+      "domain": "芸術",
+      "month": 4,
+      "tags": [
+        "構造",
+        "転用"
+      ],
+      "body": "経糸と緯糸が交差し、面を構成する。"
+    },
+    {
+      "id": "N08",
+      "title": "変奏",
+      "domain": "芸術",
+      "month": 6,
+      "tags": [
+        "変化",
+        "転用"
+      ],
+      "body": "主題の特徴を残して表現を変える。"
+    },
+    {
+      "id": "N09",
+      "title": "グラフ理論",
+      "domain": "計算",
+      "month": 1,
+      "tags": [
+        "構造",
+        "観測"
+      ],
+      "body": "対象と関係を形式化する。"
+    },
+    {
+      "id": "N10",
+      "title": "フィードバック",
+      "domain": "計算",
+      "month": 4,
+      "tags": [
+        "変化",
+        "観測"
+      ],
+      "body": "出力の情報を次の入力へ反映する。"
+    },
+    {
+      "id": "N11",
+      "title": "抽象化",
+      "domain": "計算",
+      "month": 5,
+      "tags": [
+        "構造",
+        "転用"
+      ],
+      "body": "文脈に依存しない構造を取り出す。"
+    },
+    {
+      "id": "N12",
+      "title": "シミュレーション",
+      "domain": "計算",
+      "month": 6,
+      "tags": [
+        "変化",
+        "観測"
+      ],
+      "body": "モデルを使って振る舞いを調べる。"
+    }
+  ],
+  "transfers": [
+    {
+      "id": "T01",
+      "from": "N01",
+      "to": "N07",
+      "description": "単位の反復を織物の比較軸へ"
+    },
+    {
+      "id": "T02",
+      "from": "N02",
+      "to": "N09",
+      "description": "層の観測を関係記述の課題へ"
+    },
+    {
+      "id": "T03",
+      "from": "N05",
+      "to": "N11",
+      "description": "音程関係の保存を抽象化の例へ"
+    },
+    {
+      "id": "T04",
+      "from": "N09",
+      "to": "N06",
+      "description": "関係記述を声部の比較へ"
+    },
+    {
+      "id": "T05",
+      "from": "N11",
+      "to": "N08",
+      "description": "抽象化を変奏の比較軸へ"
+    }
+  ],
+  "patterns": [
+    {
+      "id": "M01",
+      "key": "composition",
+      "title": "組成",
+      "en": "Composition",
+      "metaphor": "物質・モザイク",
+      "question": "領域の内部は何から構成されるか",
+      "encoding": "等面積のタイル1枚＝ノート1件。色は領域、文字は原文ID。",
+      "limits": "面積を価値や理解度として読まない。",
+      "interaction": "領域を選び、ノートを開く",
+      "fields": [
+        "domain",
+        "note.id"
+      ],
+      "status": "prototype"
+    },
+    {
+      "id": "M02",
+      "key": "strata",
+      "title": "断層面",
+      "en": "Section",
+      "metaphor": "地質・堆積",
+      "question": "ある時点までに何が記録されたか",
+      "encoding": "1層＝教材の1か月。層内のタイル1枚＝記録1件。下ほど古い。",
+      "limits": "記録日時を発見・因果の順序と呼ばない。厚さは固定。",
+      "interaction": "観測時点を変えて断面を見る",
+      "fields": [
+        "month",
+        "note.id"
+      ],
+      "status": "prototype"
+    },
+    {
+      "id": "M03",
+      "key": "weave",
+      "title": "交織",
+      "en": "Weave",
+      "metaphor": "織物・対位法",
+      "question": "独立した系列はどこで交差するか",
+      "encoding": "横糸＝ノート、縦糸＝明示タグ。交点の四角はタグ付与あり。",
+      "limits": "共通タグだけで意味的同一性や因果を断定しない。",
+      "interaction": "縦糸を選び、交点を絞る",
+      "fields": [
+        "note.id",
+        "tags"
+      ],
+      "status": "prototype"
+    },
+    {
+      "id": "M04",
+      "key": "flow",
+      "title": "移送",
+      "en": "Transfer",
+      "metaphor": "元素の旅・流体",
+      "question": "何が別の文脈に転用されたか",
+      "encoding": "帯1本＝記録済みの架空転用1件。帯幅は固定。左右に出発・到着領域。",
+      "limits": "帯の曲線・距離・幅に量や歴史上の伝播速度の意味はない。",
+      "interaction": "出発領域を選び、転用記録を読む",
+      "fields": [
+        "transfer.id",
+        "from",
+        "to"
+      ],
+      "status": "prototype"
+    },
+    {
+      "id": "M05",
+      "key": "overlay",
+      "title": "重畳",
+      "en": "Overlay",
+      "metaphor": "光学・透明な面",
+      "question": "二つの領域で何が共有され何が異なるか",
+      "encoding": "重なり＝両領域にあるタグ。左右＝片方だけにあるタグ。",
+      "limits": "円の面積や重なり面積は集合の大きさを表さない。",
+      "interaction": "比較する二領域を選ぶ",
+      "fields": [
+        "domain",
+        "tags"
+      ],
+      "status": "prototype"
+    },
+    {
+      "id": "M06",
+      "key": "void",
+      "title": "空洞",
+      "en": "Void",
+      "metaphor": "多孔質・負の形態",
+      "question": "どこに記録がないか",
+      "encoding": "空洞＝領域×タグの該当ノート0件。塗られた面＝1件以上。",
+      "limits": "資料上の0件は現実世界の知識の欠如を意味しない。",
+      "interaction": "空洞や面を選び、該当ノートを確認",
+      "fields": [
+        "domain",
+        "tags"
+      ],
+      "status": "prototype"
+    },
+    {
+      "id": "M07",
+      "key": "fold",
+      "title": "展開",
+      "en": "Unfold",
+      "metaphor": "折り紙・標本",
+      "question": "一つの知識をどういう属性に分解できるか",
+      "encoding": "閉じた面＝ノート1件。展開面＝原文・所属・タグ・記録月。",
+      "limits": "属性は明示データ。依存関係や階層を推定しない。",
+      "interaction": "ノートを選び、面を展開・折り畳む",
+      "fields": [
+        "note.id",
+        "title",
+        "body",
+        "domain",
+        "tags",
+        "month"
+      ],
+      "status": "prototype"
+    },
+    {
+      "id": "M08",
+      "key": "aperture",
+      "title": "焦点",
+      "en": "Aperture",
+      "metaphor": "光学・絞り",
+      "question": "同じ世界を特定の観点からどう読めるか",
+      "encoding": "中央＝選択した明示タグの一致ノート。外側＝それ以外。",
+      "limits": "中心への距離は類似度・重要度でない。外側のノートも存在する。",
+      "interaction": "焦点となるタグを切り替える",
+      "fields": [
+        "note.id",
+        "tags"
+      ],
+      "status": "prototype"
+    }
+  ],
+  "backlog": [
+    {
+      "id": "R01",
+      "title": "等高面",
+      "metaphor": "地形・密度場",
+      "question": "集積の分布",
+      "requires": "空間座標と集計単位",
+      "status": "candidate"
+    },
+    {
+      "id": "R02",
+      "title": "分水嶺",
+      "metaphor": "地形",
+      "question": "探究経路の分岐",
+      "requires": "明示的な分岐記録",
+      "status": "candidate"
+    },
+    {
+      "id": "R03",
+      "title": "年輪",
+      "metaphor": "植物",
+      "question": "期間別の増分",
+      "requires": "時点別記録",
+      "status": "candidate"
+    },
+    {
+      "id": "R04",
+      "title": "隆起",
+      "metaphor": "地質",
+      "question": "過去の知識の再利用",
+      "requires": "再参照・引用履歴",
+      "status": "candidate"
+    },
+    {
+      "id": "R05",
+      "title": "浸透",
+      "metaphor": "流体",
+      "question": "他領域での定着",
+      "requires": "時系列の転用記録",
+      "status": "candidate"
+    },
+    {
+      "id": "R06",
+      "title": "循環",
+      "metaphor": "代謝",
+      "question": "再利用のループ",
+      "requires": "有向かつ時系列の利用記録",
+      "status": "candidate"
+    },
+    {
+      "id": "R07",
+      "title": "結晶",
+      "metaphor": "化学",
+      "question": "秩序化した集合",
+      "requires": "人が定義した構成規則",
+      "status": "candidate"
+    },
+    {
+      "id": "R08",
+      "title": "細胞面",
+      "metaphor": "生物",
+      "question": "隣接領域の分割",
+      "requires": "分類と隣接条件",
+      "status": "candidate"
+    },
+    {
+      "id": "R09",
+      "title": "譜面",
+      "metaphor": "音楽",
+      "question": "独立系列の同期",
+      "requires": "共通時間軸とイベント",
+      "status": "candidate"
+    },
+    {
+      "id": "R10",
+      "title": "変奏",
+      "metaphor": "音楽",
+      "question": "同一構造の変形",
+      "requires": "対応付けと保存される属性",
+      "status": "candidate"
+    },
+    {
+      "id": "R11",
+      "title": "干渉",
+      "metaphor": "光学",
+      "question": "複数系列の一致・相違",
+      "requires": "位相または明示的比較軸",
+      "status": "candidate"
+    },
+    {
+      "id": "R12",
+      "title": "屈折",
+      "metaphor": "光学",
+      "question": "文脈変更による解釈差",
+      "requires": "前後の解釈記録",
+      "status": "candidate"
+    },
+    {
+      "id": "R13",
+      "title": "分解立体",
+      "metaphor": "建築",
+      "question": "部分と全体",
+      "requires": "明示された部品関係",
+      "status": "candidate"
+    },
+    {
+      "id": "R14",
+      "title": "接ぎ木",
+      "metaphor": "植物",
+      "question": "外部構造の組み込み",
+      "requires": "移植元・移植先・接合箇所",
+      "status": "candidate"
+    },
+    {
+      "id": "R15",
+      "title": "展開面",
+      "metaphor": "幾何学",
+      "question": "派生の広がり",
+      "requires": "明示した派生関係",
+      "status": "candidate"
+    },
+    {
+      "id": "R16",
+      "title": "文字空間",
+      "metaphor": "書籍・詩",
+      "question": "言葉の階層と反復",
+      "requires": "文字列と表示尺度",
+      "status": "candidate"
+    },
+    {
+      "id": "R17",
+      "title": "痕跡",
+      "metaphor": "考古学",
+      "question": "過去の行為と残存物",
+      "requires": "イベントと記録の来歴",
+      "status": "candidate"
+    },
+    {
+      "id": "R18",
+      "title": "開口部",
+      "metaphor": "建築",
+      "question": "視界の限定と開放",
+      "requires": "表示条件と元の集合",
+      "status": "candidate"
+    },
+    {
+      "id": "R19",
+      "title": "標本棚",
+      "metaphor": "博物学",
+      "question": "由来と特徴の比較",
+      "requires": "来歴・属性",
+      "status": "candidate"
+    },
+    {
+      "id": "R20",
+      "title": "連続図版",
+      "metaphor": "写真・映画",
+      "question": "変化する形態",
+      "requires": "同条件の時点別状態",
+      "status": "candidate"
+    },
+    {
+      "id": "R21",
+      "title": "粒度変換",
+      "metaphor": "物質",
+      "question": "集合と単位の切替",
+      "requires": "明示された階層",
+      "status": "candidate"
+    },
+    {
+      "id": "R22",
+      "title": "繊維束",
+      "metaphor": "工芸",
+      "question": "複数経路の束ね方",
+      "requires": "経路と共有区間",
+      "status": "candidate"
+    },
+    {
+      "id": "R23",
+      "title": "相転移",
+      "metaphor": "物理",
+      "question": "定義された状態の転換",
+      "requires": "状態・閾値・履歴",
+      "status": "candidate"
+    },
+    {
+      "id": "R24",
+      "title": "多孔面",
+      "metaphor": "物質",
+      "question": "局所的な空白の分布",
+      "requires": "区画・対象範囲・未登録判定",
+      "status": "candidate"
+    }
+  ]
+}

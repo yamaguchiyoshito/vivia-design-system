@@ -17,3 +17,7 @@
 ## 実装方針
 
 Python 3.11以上。JSONを正本とし、Markdownは人間とAIが同じ文書を参照する。site/、dist/、build/は生成物。既存FIGリポジトリとvivia基準版は変更しない。外部解析サービスやCDNに依存しない閲覧サイトを作る。
+
+## 表現形式の研究（任意参照）
+
+UIの表現多様性を検討するときは[研究構想](docs/morphology.md)と[カタログ](examples/morphology-lab/catalog.json)、[操作作例](examples/morphology-lab/index.html)を参照する。candidate/prototypeは採用済み規範ではない。観測したい内容・データ・表現形式・符号化・操作を別々に選び、FIG固定規格を上書きしない。
