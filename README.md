@@ -19,6 +19,7 @@ vivia-v0.4.18を基準に、Web、UI、記事、文書、HTMLスライド、ブ�
 | AIで制作する | [AGENTS.md](AGENTS.md)・[design-create](skills/design-create/SKILL.md) |
 | 品質を確認する | [design-review](skills/design-review/SKILL.md)・[検証記録](docs/verification.md) |
 | 別のAIへ導入する | [導入方法](adapters/README.md) |
+| UIの表現形式を探索する（研究） | [Morphology構想](docs/morphology.md)・[操作できる8形式](examples/morphology-lab/index.html)・[6つの造形作品](examples/form-studies/index.html) |
 
 ## 共通化すること
 
