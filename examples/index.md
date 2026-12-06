@@ -50,3 +50,5 @@ HTMLスライドを0.1.0の正式なスライド作例とする。PPTX・動画�
 ## 研究作例（基準作例とは別）
 
 [Morphology Lab — 8つの表現形式](morphology-lab/index.html)：同一の架空ノートを組成・地層断面・交織・移送・重畳・空洞・展開・焦点で観測する。[制作記録](morphology-lab/README.md)・[構想](../docs/morphology.md)。
+
+[Form Studies — 6つの造形作品](form-studies/index.html)：パラメータ操作・単発の変化・SVG出力を持つ造形実験。[研究記録](../docs/form-studies.md)。

@@ -43,6 +43,9 @@ def source_files() -> list[Path]:
     lab = ROOT / "examples/morphology-lab"
     if lab.is_dir():
         files.update(path for path in lab.iterdir() if path.is_file())
+    forms = ROOT / "examples/form-studies"
+    if forms.is_dir():
+        files.update(path for path in forms.iterdir() if path.is_file())
     figure_example = ROOT / "examples/05-figure"
     if figure_example.is_dir():
         files.update(path for path in figure_example.iterdir() if path.is_file())

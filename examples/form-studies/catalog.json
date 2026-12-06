@@ -1,0 +1,159 @@
+{
+  "version": "research-0.2",
+  "baseVersion": "0.1.1",
+  "brandBaseline": "vivia-v0.4.18",
+  "figSpec": "0.1.0",
+  "role": "造形・雰囲気の研究。実測データの可視化ではない。",
+  "studies": [
+    {
+      "id": "F01",
+      "key": "interference",
+      "title": "干渉",
+      "en": "Interference",
+      "line": "重ねることで、存在しなかった形が現れる。",
+      "source": "光学・モアレ・版画",
+      "form": "二つの曲線群を重畳し、間隔差と交差から縞を生む。",
+      "params": [
+        {
+          "label": "位相のずれ",
+          "default": 45
+        },
+        {
+          "label": "線の密度",
+          "default": 52
+        }
+      ],
+      "transfer": "二つの系列を重ね、差異を観測する比較UI。",
+      "requires": "共通座標系に対応付けられた二系列の値。",
+      "limit": "光学の物理モデルではない。縞の濃さは知識量や類似度ではない。",
+      "seed": 31,
+      "status": "art-prototype",
+      "file": "interference.svg"
+    },
+    {
+      "id": "F02",
+      "key": "permeation",
+      "title": "浸透",
+      "en": "Permeation",
+      "line": "境界は、線ではなく、厚みを持つ。",
+      "source": "墨流し・水彩・拡散",
+      "form": "透明な色面と繊維状の流線で、局所的な混ざり方をつくる。",
+      "params": [
+        {
+          "label": "広がり",
+          "default": 60
+        },
+        {
+          "label": "色面の交錯",
+          "default": 45
+        }
+      ],
+      "transfer": "知識が他領域へ定着する時間表現。",
+      "requires": "時点別の明示的な移送・定着記録と対象範囲。",
+      "limit": "流体方程式は解いていない。色の濃さは普及率ではない。",
+      "seed": 43,
+      "status": "art-prototype",
+      "file": "permeation.svg"
+    },
+    {
+      "id": "F03",
+      "key": "folding",
+      "title": "折り畳み",
+      "en": "Folding",
+      "line": "同じ面に、違う構造が潜んでいる。",
+      "source": "折り紙・紙のレリーフ・建築",
+      "form": "格子面に交互の起伏と三角面の陰影を与え、面の質を変える。",
+      "params": [
+        {
+          "label": "折りの深さ",
+          "default": 55
+        },
+        {
+          "label": "折り目の粒度",
+          "default": 43
+        }
+      ],
+      "transfer": "情報を開く・閉じる、抽象と具体を行き来するUI。",
+      "requires": "原文、属性・階層、展開状態。",
+      "limit": "剛体折紙の可展性は保証しない。陰影は擬似立体表現。",
+      "seed": 57,
+      "status": "art-prototype",
+      "file": "folding.svg"
+    },
+    {
+      "id": "F04",
+      "key": "score",
+      "title": "譜面",
+      "en": "Graphic Score",
+      "line": "独立した時間が、ひとつの面で出会う。",
+      "source": "図形楽譜・対位法・文字組み",
+      "form": "四つの系列を点・短線・弧・持続面の異種記法で並置する。",
+      "params": [
+        {
+          "label": "系列間のずれ",
+          "default": 45
+        },
+        {
+          "label": "記号の密度",
+          "default": 60
+        }
+      ],
+      "transfer": "複数の思考系列の同期・交錯・休止を読む編集UI。",
+      "requires": "共通時間軸と明示イベント、記号の対応。",
+      "limit": "自作の無音の図形作品。既存楽曲や実データの採譜ではない。",
+      "seed": 61,
+      "status": "art-prototype",
+      "file": "score.svg"
+    },
+    {
+      "id": "F05",
+      "key": "porosity",
+      "title": "多孔性",
+      "en": "Porosity",
+      "line": "存在しないものにも、形がある。",
+      "source": "多孔質陶器・細胞組織・切り紙",
+      "form": "面に不規則な開口部を設け、残る物質と空洞を同時に見る。",
+      "params": [
+        {
+          "label": "開口の大きさ",
+          "default": 58
+        },
+        {
+          "label": "輪郭の揺らぎ",
+          "default": 48
+        }
+      ],
+      "transfer": "未記録の区画や未形成の問いを負の形で表すUI。",
+      "requires": "母集団、区画、記録の有無、未知と未測定の区別。",
+      "limit": "穴の大きさは不足量ではなく、未知の場所の発見でもない。",
+      "seed": 73,
+      "status": "art-prototype",
+      "file": "porosity.svg"
+    },
+    {
+      "id": "F06",
+      "key": "crystal",
+      "title": "結晶化",
+      "en": "Crystallization",
+      "line": "小さな反復が、ひとつの全体をつくる。",
+      "source": "樹枝状結晶・雪の結晶・生成芸術",
+      "form": "六方向の枝へ局所規則を再帰適用し、秩序を生成する。",
+      "params": [
+        {
+          "label": "成長の段階",
+          "default": 75
+        },
+        {
+          "label": "枝の細かさ",
+          "default": 55
+        }
+      ],
+      "transfer": "構成要素の再帰的な統合と概念体系の形成を表すUI。",
+      "requires": "明示的な構成規則・階層・成長イベント。",
+      "limit": "結晶の物理モデルではない。枝数は重要性や知識量を示さない。",
+      "seed": 89,
+      "status": "art-prototype",
+      "file": "crystal.svg"
+    }
+  ]
+}
