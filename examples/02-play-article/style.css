@@ -1,0 +1,333 @@
+.article-opening {
+  display:grid;
+  grid-template-columns:1.15fr 1fr;
+  gap:48px;
+  padding:70px 0 78px;
+  align-items:center
+}
+.article-opening .kicker {
+  margin-bottom:32px
+}
+.article-opening h1 {
+  font-size:clamp(34px,4.4vw,66px);
+  line-height:1.45
+}
+.lead {
+  font-family:var(--vds-font-display,Georgia,"Yu Mincho",serif);
+  font-size:22px;
+  line-height:1.9;
+  margin:28px 0
+}
+.opening-art {
+  width:100%;
+  height:auto;
+  max-height:430px
+}
+.article-body {
+  width:min(800px,100% - 80px);
+  margin:0 auto;
+  padding-bottom:64px;
+  font-size:17px;
+  line-height:2
+}
+.article-body>.intro {
+  font-size:21px;
+  line-height:1.95;
+  border-top:1px solid var(--vds-color-border,#aa8d54);
+  padding-top:48px
+}
+.chapter {
+  padding-top:68px
+}
+.chapter>.kicker {
+  margin-bottom:18px
+}
+.chapter h2 {
+  font-family:var(--vds-font-display,Georgia,"Yu Mincho",serif);
+  margin-bottom:28px;
+  line-height:1.65
+}
+.chapter>p {
+  margin-bottom:24px
+}
+.note-pair {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+  margin:32px 0
+}
+.note-pair blockquote {
+  margin:0;
+  padding:24px 0;
+  border-block:1px solid var(--vds-color-border,#aa8d54)
+}
+.note-id {
+  font-size:12px;
+  display:block;
+  margin-bottom:16px
+}
+.note-pair blockquote p {
+  font-family:var(--vds-font-display,Georgia,"Yu Mincho",serif);
+  font-size:21px;
+  line-height:1.9
+}
+.note-pair cite {
+  display:block;
+  font-size:11px;
+  font-style:normal;
+  color:var(--vds-color-muted,#70552e);
+  margin-top:22px
+}
+.reading-experiment {
+  margin:32px 0;
+  background:var(--vds-color-panel,#faf1d8);
+  border:1px solid var(--vds-color-border,#aa8d54);
+  padding:28px
+}
+.reading-switch {
+  display:flex;
+  gap:8px;
+  margin-bottom:30px
+}
+.reading-switch button {
+  font-size:14px;
+  flex:1
+}
+.reading-switch button[aria-pressed=true] {
+  background:var(--vds-color-primary,#785025);
+  color:var(--vds-color-on-primary,#fff);
+  border-color:var(--vds-color-primary,#785025)
+}
+.subject-view {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:28px;
+  min-height:252px
+}
+.subject-view>div {
+  position:relative;
+  padding:20px 0 54px;
+  border-top:1px solid var(--vds-color-border,#aa8d54)
+}
+.subject-view h3 {
+  font-family:var(--vds-font-display,Georgia,"Yu Mincho",serif);
+  font-size:26px;
+  margin:24px 0 16px
+}
+.subject-view p {
+  font-size:15px
+}
+.subject-number {
+  position:absolute;
+  bottom:0;
+  font:12px/1 var(--vds-font-mono,monospace)
+}
+.lens-view {
+  min-height:252px
+}
+.lens-view table {
+  width:100%;
+  border-collapse:collapse;
+  table-layout:fixed;
+  font-size:14px;
+  line-height:1.8
+}
+.lens-view th,.lens-view td {
+  padding:16px 12px;
+  text-align:left;
+  vertical-align:top;
+  border-bottom:1px solid var(--vds-color-border,#aa8d54);
+  overflow-wrap:anywhere
+}
+.lens-view thead th {
+  font-weight:600;
+  padding-top:0
+}
+.lens-view tbody th {
+  font-weight:500;
+  width:32%
+}
+.experiment-caption {
+  margin-top:28px!important;
+  font-size:13px;
+  color:var(--vds-color-muted,#70552e);
+  min-height:52px
+}
+.hypothesis {
+  margin:32px 0;
+  padding:28px 0 32px;
+  border-block:1px solid var(--vds-color-text,#382f24)
+}
+.hypothesis-label {
+  display:flex;
+  gap:24px;
+  align-items:center;
+  margin-bottom:24px;
+  font-size:12px
+}
+.hypothesis>p {
+  font-family:var(--vds-font-display,Georgia,"Yu Mincho",serif);
+  font-size:29px;
+  line-height:1.85
+}
+.chapter figure {
+  margin:32px 0
+}
+.closing-note {
+  padding:40px 0;
+  margin-top:64px;
+  border-block:1px solid var(--vds-color-border,#aa8d54)
+}
+.closing-note h2 {
+  font-family:var(--vds-font-display,Georgia,"Yu Mincho",serif);
+  margin:20px 0 28px
+}
+.source-details {
+  margin-top:36px;
+  font-size:13px
+}
+.source-details summary {
+  cursor:pointer
+}
+.source-details p {
+  margin-top:16px
+}
+@media(max-width:760px) {
+  .article-opening {
+    grid-template-columns:1fr;
+    gap:30px;
+    padding:44px 0
+  }
+  .article-opening h1 {
+    font-size:38px
+  }
+  .article-opening .kicker {
+    margin-bottom:24px
+  }
+  .opening-art {
+    max-height:260px;
+    width:75%;
+    justify-self:end
+  }
+  .lead {
+    font-size:20px;
+    margin-block:22px
+  }
+  .article-body {
+    width:calc(100% - 40px);
+    font-size:16px
+  }
+  .article-body>.intro {
+    font-size:19px;
+    padding-top:32px
+  }
+  .chapter {
+    padding-top:48px
+  }
+  .chapter h2 {
+    font-size:24px;
+    margin-bottom:22px
+  }
+  .note-pair {
+    gap:22px
+  }
+  .note-pair blockquote p {
+    font-size:18px
+  }
+  .note-pair cite {
+    font-size:10px
+  }
+  .reading-experiment {
+    padding:20px 16px
+  }
+  .reading-switch {
+    gap:8px
+  }
+  .reading-switch button {
+    font-size:13px;
+    padding-inline:10px
+  }
+  .subject-view {
+    gap:20px;
+    min-height:260px
+  }
+  .subject-view h3 {
+    font-size:21px
+  }
+  .subject-view p {
+    font-size:14px
+  }
+  .lens-view table {
+    font-size:12px
+  }
+  .lens-view th,.lens-view td {
+    padding:14px 7px
+  }
+  .hypothesis {
+    padding-block:24px
+  }
+  .hypothesis>p {
+    font-size:25px;
+    line-height:1.9
+  }
+  .closing-note {
+    margin-top:44px
+  }
+  .closing-note h2 {
+    font-size:26px
+  }
+}
+@media print {
+  body {
+    background:white;
+    color:#222
+  }
+  .masthead,.reading-switch,.source-details,.page-footer nav {
+    display:none
+  }
+  .article-opening,.article-body {
+    width:100%;
+    padding-inline:0
+  }
+  .article-opening {
+    padding:20px 0
+  }
+  .article-opening h1 {
+    font-size:32px
+  }
+  .opening-art {
+    max-height:200px
+  }
+  .chapter {
+    break-inside:avoid
+  }
+  .figure-scroll {
+    overflow:visible;
+    padding:0;
+    border:0
+  }
+  .figure-scroll img {
+    max-width:100%;
+    width:100%;
+    height:auto
+  }
+  .lens-view[hidden] {
+    display:block!important
+  }
+  .subject-view {
+    display:none!important
+  }
+  .reading-experiment {
+    padding:16px
+  }
+  .article-body {
+    font-size:12pt
+  }
+  .chapter h2 {
+    font-size:18pt
+  }
+  @page {
+    size:A4;
+    margin:18mm
+  }
+}

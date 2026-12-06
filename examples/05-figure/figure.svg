@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig-notes-to-expression-title fig-notes-to-expression-desc" data-fig-id="notes-to-expression" data-spec-version="0.1.0" data-profile="default" width="888" preserveAspectRatio="xMinYMin meet" height="553" viewBox="0 0 888 553"><title id="fig-notes-to-expression-title">元の記述を保ち、表現をつくる</title><desc id="fig-notes-to-expression-desc">元のノートを、比較し関係を記す活動へ入力する。その活動は接続仮説の記録と、読む人に伝える記事を生成する。元のノートは残る。接続仮説は未確認であり、活動の効果を実証した図ではない。
+元のノートを入力として保持し、比較と編集によって仮説の記録と記事をつくる。
+図の既定値：定義 / 検証対象外
+元のノート — 入力：原文を入力 — 比較し関係を記す。定義 / 検証対象外
+比較し関係を記す — 生成：仮説を記録 — 接続仮説の記録。定義 / 検証対象外
+比較し関係を記す — 生成：記事を生成 — 読む人に伝える記事。定義 / 検証対象外</desc><rect width="100%" height="100%" fill="#FFFFFF" aria-hidden="true" /><text x="28" y="36.0" font-size="24" font-family="Noto Sans CJK JP, Noto Sans JP, Hiragino Kaku Gothic ProN, Yu Gothic, sans-serif" font-weight="600" fill="#172B22"><tspan x="28" dy="0">FIG.01 — 元の記述を保ち、表現をつくる</tspan></text><text x="28" y="76.0" font-size="16" font-family="Noto Sans CJK JP, Noto Sans JP, Hiragino Kaku Gothic ProN, Yu Gothic, sans-serif" font-weight="400" fill="#4C6257"><tspan x="28" dy="0">問い：断片を伝えるとき、何を残し、何を加えるか。</tspan></text><g transform="translate(28.32,112.00) scale(1.3333333333333333)"><g id="fig-notes-to-expression-graph0" class="graph" transform="scale(1 1) rotate(0) translate(5.76 148.76)">
+<title>figure</title>
+
+<g id="fig-notes-to-expression-node-original-notes" class="node">
+<title>original-notes</title>
+<polygon fill="#f0f5f1" stroke="#315c47" stroke-width="1.12" points="90,-100 0,-100 0,-42 96,-42 96,-94 90,-100" />
+<polyline fill="none" stroke="#315c47" stroke-width="1.12" points="90,-100 90,-94 " />
+<polyline fill="none" stroke="#315c47" stroke-width="1.12" points="96,-94 90,-94 " />
+<text text-anchor="middle" x="48" y="-75.2" font-family="Noto Sans CJK JP, Noto Sans JP, Hiragino Kaku Gothic ProN, Yu Gothic, sans-serif" font-size="13.50" fill="#172b22">成果物</text>
+<text text-anchor="middle" x="48" y="-60.2" font-family="Noto Sans CJK JP, Noto Sans JP, Hiragino Kaku Gothic ProN, Yu Gothic, sans-serif" font-size="13.50" fill="#172b22">元のノート</text>
+</g>
+
+<g id="fig-notes-to-expression-node-compare-and-edit" class="node">
+<title>compare-and-edit</title>
+<path fill="#f0f5f1" stroke="#315c47" stroke-width="1.12" d="M336,-100C336,-100 223,-100 223,-100 217,-100 211,-94 211,-88 211,-88 211,-54 211,-54 211,-48 217,-42 223,-42 223,-42 336,-42 336,-42 342,-42 348,-48 348,-54 348,-54 348,-88 348,-88 348,-94 342,-100 336,-100" />
+<text text-anchor="middle" x="279.5" y="-75.2" font-family="Noto Sans CJK JP, Noto Sans JP, Hiragino Kaku Gothic ProN, Yu Gothic, sans-serif" font-size="13.50" fill="#172b22">活動</text>
+<text text-anchor="middle" x="279.5" y="-60.2" font-family="Noto Sans CJK JP, Noto Sans JP, Hiragino Kaku Gothic ProN, Yu Gothic, sans-serif" font-size="13.50" fill="#172b22">比較し関係を記す</text>
+</g>
+
+<g id="fig-notes-to-expression-relation-read-original" class="edge">
+<title>original-notes-&gt;compare-and-edit</title>
+<path fill="none" stroke="#52675c" stroke-width="1.12" d="M96.27,-71C126.89,-71 167.44,-71 202.51,-71" />
+<polyline fill="none" stroke="#52675c" stroke-width="1.12" points="202.83,-67.4 210.83,-71.0 202.83,-74.6" stroke-linejoin="round" stroke-linecap="round" /><text text-anchor="middle" x="153.5" y="-87.4" font-family="Noto Sans CJK JP, Noto Sans JP, Hiragino Kaku Gothic ProN, Yu Gothic, sans-serif" font-size="12.00" fill="#172b22" paint-order="stroke fill" stroke="#FFFFFF" stroke-width="2.25" stroke-linejoin="round">入力</text>
+<text text-anchor="middle" x="153.5" y="-74.4" font-family="Noto Sans CJK JP, Noto Sans JP, Hiragino Kaku Gothic ProN, Yu Gothic, sans-serif" font-size="12.00" fill="#172b22" paint-order="stroke fill" stroke="#FFFFFF" stroke-width="2.25" stroke-linejoin="round">原文を入力</text>
+</g>
+
+<g id="fig-notes-to-expression-node-hypothesis-record" class="node">
+<title>hypothesis-record</title>
+<polygon fill="#f0f5f1" stroke="#315c47" stroke-width="1.12" points="593,-143 476,-143 476,-85 599,-85 599,-137 593,-143" />
+<polyline fill="none" stroke="#315c47" stroke-width="1.12" points="593,-143 593,-137 " />
+<polyline fill="none" stroke="#315c47" stroke-width="1.12" points="599,-137 593,-137 " />
+<text text-anchor="middle" x="537.5" y="-118.2" font-family="Noto Sans CJK JP, Noto Sans JP, Hiragino Kaku Gothic ProN, Yu Gothic, sans-serif" font-size="13.50" fill="#172b22">成果物</text>
+<text text-anchor="middle" x="537.5" y="-103.2" font-family="Noto Sans CJK JP, Noto Sans JP, Hiragino Kaku Gothic ProN, Yu Gothic, sans-serif" font-size="13.50" fill="#172b22">接続仮説の記録</text>
+</g>
+
+<g id="fig-notes-to-expression-relation-write-hypothesis" class="edge">
+<title>compare-and-edit-&gt;hypothesis-record</title>
+<path fill="none" stroke="#52675c" stroke-width="1.12" d="M348.1,-82.35C385,-88.55 430.61,-96.21 467.7,-102.44" />
+<polyline fill="none" stroke="#52675c" stroke-width="1.12" points="467.48,-106.06 475.97,-103.83 468.67,-98.96" stroke-linejoin="round" stroke-linecap="round" /><text text-anchor="middle" x="405.5" y="-112.4" font-family="Noto Sans CJK JP, Noto Sans JP, Hiragino Kaku Gothic ProN, Yu Gothic, sans-serif" font-size="12.00" fill="#172b22" paint-order="stroke fill" stroke="#FFFFFF" stroke-width="2.25" stroke-linejoin="round">生成</text>
+<text text-anchor="middle" x="405.5" y="-99.4" font-family="Noto Sans CJK JP, Noto Sans JP, Hiragino Kaku Gothic ProN, Yu Gothic, sans-serif" font-size="12.00" fill="#172b22" paint-order="stroke fill" stroke="#FFFFFF" stroke-width="2.25" stroke-linejoin="round">仮説を記録</text>
+</g>
+
+<g id="fig-notes-to-expression-node-article" class="node">
+<title>article</title>
+<polygon fill="#f0f5f1" stroke="#315c47" stroke-width="1.12" points="606,-58 463,-58 463,0 612,0 612,-52 606,-58" />
+<polyline fill="none" stroke="#315c47" stroke-width="1.12" points="606,-58 606,-52 " />
+<polyline fill="none" stroke="#315c47" stroke-width="1.12" points="612,-52 606,-52 " />
+<text text-anchor="middle" x="537.5" y="-33.2" font-family="Noto Sans CJK JP, Noto Sans JP, Hiragino Kaku Gothic ProN, Yu Gothic, sans-serif" font-size="13.50" fill="#172b22">成果物</text>
+<text text-anchor="middle" x="537.5" y="-18.2" font-family="Noto Sans CJK JP, Noto Sans JP, Hiragino Kaku Gothic ProN, Yu Gothic, sans-serif" font-size="13.50" fill="#172b22">読む人に伝える記事</text>
+</g>
+
+<g id="fig-notes-to-expression-relation-write-article" class="edge">
+<title>compare-and-edit-&gt;article</title>
+<path fill="none" stroke="#52675c" stroke-width="1.12" d="M348.11,-59.48C357.15,-57.96 366.3,-56.44 375,-55 400.92,-50.72 429.19,-46.14 454.73,-42.03" />
+<polyline fill="none" stroke="#52675c" stroke-width="1.12" points="454.45,-38.43 462.92,-40.72 455.59,-45.54" stroke-linejoin="round" stroke-linecap="round" /><text text-anchor="middle" x="405.5" y="-71.4" font-family="Noto Sans CJK JP, Noto Sans JP, Hiragino Kaku Gothic ProN, Yu Gothic, sans-serif" font-size="12.00" fill="#172b22" paint-order="stroke fill" stroke="#FFFFFF" stroke-width="2.25" stroke-linejoin="round">生成</text>
+<text text-anchor="middle" x="405.5" y="-58.4" font-family="Noto Sans CJK JP, Noto Sans JP, Hiragino Kaku Gothic ProN, Yu Gothic, sans-serif" font-size="12.00" fill="#172b22" paint-order="stroke fill" stroke="#FFFFFF" stroke-width="2.25" stroke-linejoin="round">記事を生成</text>
+</g>
+</g>
+</g><text x="28" y="336.02666666666664" font-size="18" font-family="Noto Sans CJK JP, Noto Sans JP, Hiragino Kaku Gothic ProN, Yu Gothic, sans-serif" font-weight="600" fill="#172B22"><tspan x="28" dy="0">元のノートを入力として保持し、比較と編集によって仮説の記録と記事をつくる。</tspan></text><text x="28" y="368.02666666666664" font-size="16" font-family="Noto Sans CJK JP, Noto Sans JP, Hiragino Kaku Gothic ProN, Yu Gothic, sans-serif" font-weight="400" fill="#4C6257"><tspan x="28" dy="0">教材用の制作モデル。比較と編集を一つの活動として示す。元の記述は保持し、仮説を事実へ格上げ</tspan><tspan x="28" dy="24.0">しない。</tspan></text><text x="28" y="419.02666666666664" font-size="16" font-family="Noto Sans CJK JP, Noto Sans JP, Hiragino Kaku Gothic ProN, Yu Gothic, sans-serif" font-weight="400" fill="#4C6257"><tspan x="28" dy="0">模式図。図の既定値：定義 / 検証対象外</tspan></text><text x="28" y="446.02666666666664" font-size="16" font-family="Noto Sans CJK JP, Noto Sans JP, Hiragino Kaku Gothic ProN, Yu Gothic, sans-serif" font-weight="400" fill="#4C6257"><tspan x="28" dy="0">注：原文は共通ストーリーの N01〜N04。接続仮説は H01（未確認）。すべて教材用の架空データ。</tspan></text><text x="28" y="473.02666666666664" font-size="16" font-family="Noto Sans CJK JP, Noto Sans JP, Hiragino Kaku Gothic ProN, Yu Gothic, sans-serif" font-weight="400" fill="#4C6257"><tspan x="28" dy="0">注：元のノートは残る。成果物として仮説を記録したことは、その内容の正しさの証明ではない。</tspan></text><text x="28" y="500.02666666666664" font-size="16" font-family="Noto Sans CJK JP, Noto Sans JP, Hiragino Kaku Gothic ProN, Yu Gothic, sans-serif" font-weight="400" fill="#4C6257"><tspan x="28" dy="0">注：矢印は入力・生成を示す。因果関係、所要時間、効果量は表さない。</tspan></text></svg>

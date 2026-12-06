@@ -1,0 +1,222 @@
+{
+  "name": "fig-design-system",
+  "version": "0.1.0",
+  "repository": "https://github.com/yamaguchiyoshito/fig-design-system",
+  "commit": "4e80e765613ddaa6005403cdc00380adda0b7415",
+  "tag": "v0.1.0",
+  "license": "MIT",
+  "root": "integrations/fig/vendor",
+  "files": [
+    {
+      "path": "LICENSE",
+      "upstream_sha256": "ab7d23e1da5738349cbcf2954b61acd6e1a0b20172632e94d2fb672eb02998ba",
+      "sha256": "ab7d23e1da5738349cbcf2954b61acd6e1a0b20172632e94d2fb672eb02998ba",
+      "markdown_links_rewritten": false
+    },
+    {
+      "path": "VERSION",
+      "upstream_sha256": "e9dd8507f4bf0c6f42458e41aea833ad0bd3f6127272335eee9bf4d58541ed67",
+      "sha256": "e9dd8507f4bf0c6f42458e41aea833ad0bd3f6127272335eee9bf4d58541ed67",
+      "markdown_links_rewritten": false
+    },
+    {
+      "path": "figlib/__init__.py",
+      "upstream_sha256": "f2c30aad7379ff5aa855caa16cf7443b1535df88dea7e095c56a25d6df936f8d",
+      "sha256": "f2c30aad7379ff5aa855caa16cf7443b1535df88dea7e095c56a25d6df936f8d",
+      "markdown_links_rewritten": false
+    },
+    {
+      "path": "figlib/core.py",
+      "upstream_sha256": "a50dd5fd4311dc97a6c1210b71575552c08906d8fe03721143561160366c5b6a",
+      "sha256": "a50dd5fd4311dc97a6c1210b71575552c08906d8fe03721143561160366c5b6a",
+      "markdown_links_rewritten": false
+    },
+    {
+      "path": "figlib/render.py",
+      "upstream_sha256": "a723e1d0840bbfecddaec65e16e09c2e42155d6a6e5e50c1c988aa5fb750d6f2",
+      "sha256": "a723e1d0840bbfecddaec65e16e09c2e42155d6a6e5e50c1c988aa5fb750d6f2",
+      "markdown_links_rewritten": false
+    },
+    {
+      "path": "patterns/causality.md",
+      "upstream_sha256": "203861be18d352e3aa9bbc1d71989afaf10dcf05036ada461586678a04a200e2",
+      "sha256": "5f1ff5028915a2b30bc966fbf83a845f8136d4fbbff8142dd7720c22feac1914",
+      "markdown_links_rewritten": true
+    },
+    {
+      "path": "patterns/comparison.md",
+      "upstream_sha256": "19c4c1b59e3ae01944f967000402861761432905555c5e031bb95e36c53a8b2e",
+      "sha256": "19c4c1b59e3ae01944f967000402861761432905555c5e031bb95e36c53a8b2e",
+      "markdown_links_rewritten": false
+    },
+    {
+      "path": "patterns/cycle.md",
+      "upstream_sha256": "d4c87842bcf4c2c8efe462e7fcab22e63912a1115615417d2514eb30c9d05d7f",
+      "sha256": "75380172089cde281c1acec4ac508244a3ec026f4da7dcf9e6cee5e427d43775",
+      "markdown_links_rewritten": true
+    },
+    {
+      "path": "patterns/dependency.md",
+      "upstream_sha256": "b9a673d40e86c1e43a712dfc6fb8b78cf972e7f869e473a29c1e2bf9b22b3569",
+      "sha256": "c030af504f72009358c8bd208e977a779ae17b223a19706632956f082db3df4a",
+      "markdown_links_rewritten": true
+    },
+    {
+      "path": "patterns/hierarchy.md",
+      "upstream_sha256": "91b0f90804f58c707eb31d226d58d45b8f4bcf0d0e596c400c2148beb77a6f93",
+      "sha256": "0846921493494f19957c5f853b8bd50d2e84e7d0978ed1ff803be1ac1b6b8430",
+      "markdown_links_rewritten": true
+    },
+    {
+      "path": "patterns/index.md",
+      "upstream_sha256": "8123e432edd1613591e571302fd2633685512bba3b886446c34720c37441b335",
+      "sha256": "8123e432edd1613591e571302fd2633685512bba3b886446c34720c37441b335",
+      "markdown_links_rewritten": false
+    },
+    {
+      "path": "patterns/matrix.md",
+      "upstream_sha256": "ecd206cad74c3c6640829beaa267ecbe683c421e61c9a81169cef91eaeb47362",
+      "sha256": "ecd206cad74c3c6640829beaa267ecbe683c421e61c9a81169cef91eaeb47362",
+      "markdown_links_rewritten": false
+    },
+    {
+      "path": "patterns/network.md",
+      "upstream_sha256": "eef80937f7e3402da504a367d358f76fa0284f194e937463f7672c6e52bb66c8",
+      "sha256": "80753847d45465902cb874064e55812e659c28b1a5cba8640d8eafb9d95f7c37",
+      "markdown_links_rewritten": true
+    },
+    {
+      "path": "patterns/structure.md",
+      "upstream_sha256": "555aba7710db3ab0a5ed4259442e03100e55f4e8a810dd23312998c1c4d56b9a",
+      "sha256": "e168b222d2b38e52869d555823d3731f1a6b0b486364387ead2ce3f563643ad0",
+      "markdown_links_rewritten": true
+    },
+    {
+      "path": "patterns/timeline.md",
+      "upstream_sha256": "72eb305ff50c8b3f1a9f521eaed9d500a773f7f1e5b525b7f00de46ff769d9c6",
+      "sha256": "ad78a6d8a991e1ffd483964cf1ceab4ca551067dd99f861e1925f5d73b72caca",
+      "markdown_links_rewritten": true
+    },
+    {
+      "path": "patterns/transformation.md",
+      "upstream_sha256": "08d8062416d19c5205d04213909473526257bc50f7184140d5d0f1f862dd611d",
+      "sha256": "840999a54be7624c85b0ba4a879d0eee2517edd6804a2038c1a2a88a234620d1",
+      "markdown_links_rewritten": true
+    },
+    {
+      "path": "profiles/default.md",
+      "upstream_sha256": "09f450deaca675fe69c215fd12657fb8590c209faccdd1e5aae0ca37a8387558",
+      "sha256": "09f450deaca675fe69c215fd12657fb8590c209faccdd1e5aae0ca37a8387558",
+      "markdown_links_rewritten": false
+    },
+    {
+      "path": "profiles/editorial.md",
+      "upstream_sha256": "76910c469615f3293ba37962e77d87a78497141d071def6b45685c54244d12c1",
+      "sha256": "76910c469615f3293ba37962e77d87a78497141d071def6b45685c54244d12c1",
+      "markdown_links_rewritten": false
+    },
+    {
+      "path": "profiles/inline-chat.md",
+      "upstream_sha256": "04cf8d143ab7297c85b3cdc014fc2fbf6ba5c5ac1eced6ee8afa810b73a73c8f",
+      "sha256": "04cf8d143ab7297c85b3cdc014fc2fbf6ba5c5ac1eced6ee8afa810b73a73c8f",
+      "markdown_links_rewritten": false
+    },
+    {
+      "path": "profiles/presentation.md",
+      "upstream_sha256": "b47907f24836d94b430da8ff87b4d3cc90bc78f536cd885d053b91a69d396924",
+      "sha256": "b47907f24836d94b430da8ff87b4d3cc90bc78f536cd885d053b91a69d396924",
+      "markdown_links_rewritten": false
+    },
+    {
+      "path": "profiles/vivia.md",
+      "upstream_sha256": "8a105fdde7cadce527cc8e4554fcfa61aa1d5559165fe3cd0e582544850694da",
+      "sha256": "8a105fdde7cadce527cc8e4554fcfa61aa1d5559165fe3cd0e582544850694da",
+      "markdown_links_rewritten": false
+    },
+    {
+      "path": "requirements.txt",
+      "upstream_sha256": "46ce699570b7cc6fda447782cfdfd216bba7bfea37044facb2e13f0f2f5f4b28",
+      "sha256": "46ce699570b7cc6fda447782cfdfd216bba7bfea37044facb2e13f0f2f5f4b28",
+      "markdown_links_rewritten": false
+    },
+    {
+      "path": "schema/README.md",
+      "upstream_sha256": "10d217d139723ebf033b9645ed401cb576d618874fa0ac24e605d4cdbba3e79d",
+      "sha256": "10d217d139723ebf033b9645ed401cb576d618874fa0ac24e605d4cdbba3e79d",
+      "markdown_links_rewritten": false
+    },
+    {
+      "path": "schema/fig.schema.json",
+      "upstream_sha256": "b26068c7463b784f293199d3b0034a49fbdc1b74162574e22012e879f6d6048b",
+      "sha256": "b26068c7463b784f293199d3b0034a49fbdc1b74162574e22012e879f6d6048b",
+      "markdown_links_rewritten": false
+    },
+    {
+      "path": "scripts/fig.py",
+      "upstream_sha256": "6cee0ea7415209514301b92b85d87c75dfb2969e178c098806c013b10147e730",
+      "sha256": "6cee0ea7415209514301b92b85d87c75dfb2969e178c098806c013b10147e730",
+      "markdown_links_rewritten": false
+    },
+    {
+      "path": "spec/annotation.md",
+      "upstream_sha256": "7b1e9f5ab03cc7ee70d27d7fc6405fb1d8e274fdd1e2dead8e0a804d0baeac4d",
+      "sha256": "171de6029e4e7be364e09e3403d0496d4d45b1e1330d06886920f905287bca09",
+      "markdown_links_rewritten": true
+    },
+    {
+      "path": "spec/color.md",
+      "upstream_sha256": "6a0e9ab13faad0fcc4c8734012cc7feea8e97672508d7072a530bd4d118d2640",
+      "sha256": "6a0e9ab13faad0fcc4c8734012cc7feea8e97672508d7072a530bd4d118d2640",
+      "markdown_links_rewritten": false
+    },
+    {
+      "path": "spec/composition.md",
+      "upstream_sha256": "1ebaaaccb1406c7d5fcbf078e523eb98767082b72b34233516a94d90368ab453",
+      "sha256": "1ebaaaccb1406c7d5fcbf078e523eb98767082b72b34233516a94d90368ab453",
+      "markdown_links_rewritten": false
+    },
+    {
+      "path": "spec/conformance.md",
+      "upstream_sha256": "628ba71d17c211962c621ee6fd37e08a343af768b58e3756bee59e4bf8ae9a08",
+      "sha256": "5d37cf93e5ed7c5c4b992fadf0802612a6ed2fb87a2d0461d6c3dead49b3af04",
+      "markdown_links_rewritten": true
+    },
+    {
+      "path": "spec/epistemic-grammar.md",
+      "upstream_sha256": "38a868b0a855efd3e7afd338d56965d96683c888d28dc3c42acf55659d4e7840",
+      "sha256": "38a868b0a855efd3e7afd338d56965d96683c888d28dc3c42acf55659d4e7840",
+      "markdown_links_rewritten": false
+    },
+    {
+      "path": "spec/philosophy.md",
+      "upstream_sha256": "9cb19dc1e8965c69d4199edc6e7145d0c37e96dfe6925f03fb2e46b1d8e06080",
+      "sha256": "9cb19dc1e8965c69d4199edc6e7145d0c37e96dfe6925f03fb2e46b1d8e06080",
+      "markdown_links_rewritten": false
+    },
+    {
+      "path": "spec/semantic-grammar.md",
+      "upstream_sha256": "fc2289b7d7fe2f08c9acf6f8d8d07330a29b268958574bc9544e7b8a8c3ed263",
+      "sha256": "09e34a8addc165ce24590129aaaa44d0cb65717a4996fe7cc2529c436bae027a",
+      "markdown_links_rewritten": true
+    },
+    {
+      "path": "spec/typography.md",
+      "upstream_sha256": "84db531892290e7c40341c7d20058b4df7b2d617b7cfdf5f559aee713a9acb74",
+      "sha256": "aa7b1be6d27940d98ca5195a4490df5921642b034bce171b4b307b4169fe471d",
+      "markdown_links_rewritten": true
+    },
+    {
+      "path": "spec/visual-grammar.md",
+      "upstream_sha256": "d1d4c9517f82dc45381e370e978446fe21a8e2ea8402ad98444da902c0974d23",
+      "sha256": "04c3f10a6527c5c583acfebe962a1d979a3db0d9f3b030a96e4a0e18946b8d04",
+      "markdown_links_rewritten": true
+    },
+    {
+      "path": "tokens/design-tokens.json",
+      "upstream_sha256": "322aa958e763e40a793f1f57683ed6ca6fa5489dbca97ff0ce58d2ab1267235d",
+      "sha256": "322aa958e763e40a793f1f57683ed6ca6fa5489dbca97ff0ce58d2ab1267235d",
+      "markdown_links_rewritten": false
+    }
+  ],
+  "policy": "Core code/schema/tokens are byte-identical. Markdown links to files outside this runtime snapshot point to the fixed upstream tag."
+}

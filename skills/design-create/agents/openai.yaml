@@ -1,0 +1,4 @@
+interface:
+  display_name: "vivia Design Create"
+  short_description: "viviaの規格と原本資産を参照し、Web・UI・記事・資料・スライドを制作する"
+  default_prompt: "Use $design-create to create an artifact with the vivia design system and record its brand, medium, sources, and checks."

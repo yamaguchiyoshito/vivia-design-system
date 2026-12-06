@@ -1,0 +1,79 @@
+{
+  "version": "0.1.0",
+  "baseline": "vivia-v0.4.18",
+  "source_archive": "vivia-v0.4.18.zip",
+  "archive_sha256": "07cb8fcb35c6f88e1498d4ed9e83f70cfdc17677e50a8d27183a3304e266d136",
+  "files": [
+    {
+      "path": "rules/01-brand.md",
+      "sha256": "83f9d2e660607f017e3c8cbdb912e9beaef98b54c62e05dd6c76fa64be69749a",
+      "bytes": 2074
+    },
+    {
+      "path": "rules/02-website.md",
+      "sha256": "3d04617419fdb47ba72011057663697d088ae51c24d46730784fca560e6d22cf",
+      "bytes": 2240
+    },
+    {
+      "path": "rules/03-art-direction.md",
+      "sha256": "cad5100535a9f0db11af6147fbc4acc4e8ff2dfcf894dbb14a263096050e3794",
+      "bytes": 3061
+    },
+    {
+      "path": "rules/04-design-system.md",
+      "sha256": "d2b50c50f234b346eb41fbec3eac5d943d5800de52ae0a7e6a605bdc7ad165cb",
+      "bytes": 2761
+    },
+    {
+      "path": "rules/05-motion.md",
+      "sha256": "4c0fbad7410489bacbef30801d00881d14b02408df32bc1747b09653582e5e37",
+      "bytes": 5887
+    },
+    {
+      "path": "rules/06-review.md",
+      "sha256": "bfe76b15819b75a0876ac1aef72e2f83e9cd8441f20416c58e23fde7148add62",
+      "bytes": 2002
+    },
+    {
+      "path": "rules/07-content.md",
+      "sha256": "6dc35473362db642d0a8bb0fd5ac52436642bca74f961bacaf1d1bfd3f6fe917",
+      "bytes": 1552
+    },
+    {
+      "path": "rules/08-logo-identity.md",
+      "sha256": "25adb7268fac53a8fec086281b2a6e5a4680e07ff39c060e3289280d16ef8bb1",
+      "bytes": 2951
+    },
+    {
+      "path": "rules/DECISIONS.md",
+      "sha256": "67295486ae2d980ea511ff513e818ca582a860da1730baa712ce236e4a103063",
+      "bytes": 3810
+    },
+    {
+      "path": "rules/README.md",
+      "sha256": "ce865dbf55bb07de3c7a9f3a645799aa10a152fb32218d120da8700bb11bcba4",
+      "bytes": 1653
+    },
+    {
+      "path": "rules/tokens.json",
+      "sha256": "8f60c6b52d711f331dd220189b182831ff3a8fb6b587a1a1894f2ddba8973c00",
+      "bytes": 3581
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "b4f8efc251764e50149e1d9d617ad9413597baa6c7640e6ce7e0593338cfe3fb",
+      "bytes": 2136
+    },
+    {
+      "path": "README.md",
+      "sha256": "2cef96df264f480b53c6b8f172ac5c6a5872f5c59494fb973e24fefe7745107d",
+      "bytes": 6233
+    },
+    {
+      "path": "index.html",
+      "sha256": "537a36a15d87a909b84a76b0e1809d6a5d0cecdf0f37b68d00e8e0219467164f",
+      "bytes": 426725
+    }
+  ],
+  "note": "保存済みの基準版ZIPを読み取り。個人端末内の同名フォルダとの差分は未検証。参照画像には旧版があるため画面適合の証拠に代用しない。"
+}

@@ -1,0 +1,19 @@
+{
+  "version": "0.1.0",
+  "brand_baseline": "vivia-v0.4.18",
+  "brand": "vivia",
+  "artifact": "brand-asset",
+  "delivery": "browser",
+  "intent": "expand",
+  "motion": "static",
+  "title": "断片のあいだに、問いを置く。",
+  "audience": "viviaの思想とノートからの表現制作に初めて触れる読み手",
+  "goal": "1200×630の表紙で共有テーマの入口をつくり、採用済みB01-R1原本を思想表現として正しい余白で配置する。",
+  "outputs": [
+    "svg"
+  ],
+  "identity": {
+    "symbol": "B01-R1",
+    "purpose": "concept"
+  }
+}

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>断片をひらく — atlas. 制作見本</title>
+    <meta name="description" content="同じノートをカード・比較・関係から探索する、atlas.の基準作例。">
+    <link rel="icon" href="../../assets/brand/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../assets/vds.css">
+    <link rel="stylesheet" href="../common.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="../story-data.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body data-brand="atlas">
+    <a class="skip" href="#content">本文へ移動</a>
+    <header class="masthead">
+      <div class="shell">
+        <a class="wordmark" href="../../index.html">atlas.</a>
+        <nav aria-label="参照先">
+          <a href="../../index.html">制作体系</a>
+          <a href="../02-play-article/index.html">記事を読む</a>
+        </nav>
+      </div>
+    </header>
+    <main class="shell" id="content">
+      <section class="opening">
+        <div>
+          <p class="kicker">FIELD NOTES / PERCEPTION</p>
+          <h1>断片のあいだに、<br>問いを置く。</h1>
+        </div>
+        <p class="opening-text">ひとつのノートをひらく。<br>同じ観点で並べる。<br>そこから見えてくる関係を残す。</p>
+      </section>
+      <div class="explorer-top">
+        <div class="mode-switch" role="group" aria-label="ノートの表示方法">
+          <button type="button" data-view="cards" aria-pressed="true">カード</button>
+          <button type="button" data-view="compare" aria-pressed="false">比較</button>
+          <button type="button" data-view="relations" aria-pressed="false">関係</button>
+        </div>
+        <label class="search">
+          <span class="sr-only">ノートを検索</span>
+          <input id="search" type="search" placeholder="タイトル・本文・分野・タグを検索" autocomplete="off">
+          <span aria-hidden="true">⌕</span>
+        </label>
+      </div>
+      <div class="results-bar">
+        <p id="results-status" role="status" aria-live="polite"></p>
+        <p class="small muted">教材用の架空ノート</p>
+      </div>
+      <div id="state-panel" class="state-panel" hidden></div>
+      <section id="workspace" class="workspace" aria-label="ノートの探索">
+        <div id="view-panel" class="view-panel"></div>
+        <aside id="note-detail" class="note-detail" aria-labelledby="detail-title" aria-live="polite" aria-atomic="true"></aside>
+      </section>
+      <section class="hypothesis rule" aria-labelledby="hypothesis-title">
+        <div>
+          <p class="kicker">H01 / CONNECTION HYPOTHESIS</p>
+          <h2 id="hypothesis-title">新しい関係を、仮説として残す。</h2>
+        </div>
+        <div>
+          <p id="hypothesis-text"></p>
+          <p class="small muted" id="hypothesis-limit"></p>
+          <a class="link-arrow" href="../02-play-article/index.html">このノートからつくった記事 <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+      <details class="state-examples rule">
+        <summary>表示状態の作例を確認する</summary>
+        <p class="small muted">検索で見つからない場合、読込中、エラーの表示を確認できます。実際の通信障害を発生させる操作ではありません。</p>
+        <div class="state-actions">
+          <button type="button" data-state="empty">検索結果なし</button>
+          <button type="button" data-state="loading">読込中の見本</button>
+          <button type="button" data-state="error">エラーの見本</button>
+          <button type="button" data-state="ready">通常表示へ戻す</button>
+        </div>
+      </details>
+      <noscript>
+        <p class="noscript">探索の操作にはJavaScriptを使います。同じ内容は<a href="../02-play-article/index.html">記事の静的本文</a>で読めます。</p>
+      </noscript>
+    </main>
+    <footer class="page-footer">
+      <div class="shell">
+        <p>atlas. / 自分だけの世界の地図。</p>
+        <p>vivia Design System 0.1.0<br>参照元：<a href="../story.json">架空ノートの原文</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

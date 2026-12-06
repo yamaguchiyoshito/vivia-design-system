@@ -1,0 +1,222 @@
+{
+  "version": "0.1.0",
+  "baseline": "vivia-v0.4.18",
+  "assets": [
+    {
+      "id": "concept-symbol-dark",
+      "path": "assets/brand/concept-symbol-dark.svg",
+      "sha256": "224a41257fdc1fd0ba61c2e44c47729f79e22f6bab76242e4c860da0ec2a5394",
+      "status": "approved",
+      "role": "identity",
+      "symbol": "B01-R1",
+      "variant": "dark",
+      "usage": [
+        "concept",
+        "brand-cover",
+        "brand-film"
+      ],
+      "source": {
+        "baseline": "vivia-v0.4.18",
+        "path": "assets/brand/concept-symbol-dark.svg"
+      },
+      "constraints": [
+        "preserve-path-position-radius-aspect-ratio",
+        "no-redraw",
+        "keep-viewbox",
+        "no-added-glow-or-connector"
+      ]
+    },
+    {
+      "id": "concept-symbol-ivory",
+      "path": "assets/brand/concept-symbol-ivory.svg",
+      "sha256": "17a4d035297bdad97bbfb516e6c2e552c0548aa3838b98c1d035dcd5f6044a07",
+      "status": "approved",
+      "role": "identity",
+      "symbol": "B01-R1",
+      "variant": "ivory",
+      "usage": [
+        "concept",
+        "brand-cover",
+        "brand-film"
+      ],
+      "source": {
+        "baseline": "vivia-v0.4.18",
+        "path": "assets/brand/concept-symbol-ivory.svg"
+      },
+      "constraints": [
+        "preserve-path-position-radius-aspect-ratio",
+        "no-redraw",
+        "keep-viewbox",
+        "no-added-glow-or-connector"
+      ]
+    },
+    {
+      "id": "concept-symbol-light",
+      "path": "assets/brand/concept-symbol-light.svg",
+      "sha256": "7571ee95ad189ce70b9057e0a6e2aec267bc613109d4e132a7f778df5a901db8",
+      "status": "approved",
+      "role": "identity",
+      "symbol": "B01-R1",
+      "variant": "light",
+      "usage": [
+        "concept",
+        "brand-cover",
+        "brand-film"
+      ],
+      "source": {
+        "baseline": "vivia-v0.4.18",
+        "path": "assets/brand/concept-symbol-light.svg"
+      },
+      "constraints": [
+        "preserve-path-position-radius-aspect-ratio",
+        "no-redraw",
+        "keep-viewbox",
+        "no-added-glow-or-connector"
+      ]
+    },
+    {
+      "id": "concept-symbol-mono",
+      "path": "assets/brand/concept-symbol-mono.svg",
+      "sha256": "c859bc4187a062385e552129ce10e372e2b297a39275442825592a6d4523e8f5",
+      "status": "approved",
+      "role": "identity",
+      "symbol": "B01-R1",
+      "variant": "mono",
+      "usage": [
+        "concept",
+        "brand-cover",
+        "brand-film"
+      ],
+      "source": {
+        "baseline": "vivia-v0.4.18",
+        "path": "assets/brand/concept-symbol-mono.svg"
+      },
+      "constraints": [
+        "preserve-path-position-radius-aspect-ratio",
+        "no-redraw",
+        "keep-viewbox",
+        "no-added-glow-or-connector"
+      ]
+    },
+    {
+      "id": "favicon",
+      "path": "assets/brand/favicon.svg",
+      "sha256": "69212aead3ac9a3ba98c2510c9223fceb6991684cda2ec987d3cd2d7abc7acd0",
+      "status": "approved",
+      "role": "identity",
+      "symbol": "A01",
+      "variant": "favicon",
+      "usage": [
+        "identify",
+        "signature",
+        "app-icon"
+      ],
+      "source": {
+        "baseline": "vivia-v0.4.18",
+        "path": "assets/brand/favicon.svg"
+      },
+      "constraints": [
+        "preserve-path-position-radius-aspect-ratio",
+        "no-redraw",
+        "keep-viewbox",
+        "no-added-glow-or-connector"
+      ]
+    },
+    {
+      "id": "logo-icon-dark",
+      "path": "assets/brand/logo-icon-dark.svg",
+      "sha256": "69212aead3ac9a3ba98c2510c9223fceb6991684cda2ec987d3cd2d7abc7acd0",
+      "status": "approved",
+      "role": "identity",
+      "symbol": "A01",
+      "variant": "dark",
+      "usage": [
+        "identify",
+        "signature",
+        "app-icon"
+      ],
+      "source": {
+        "baseline": "vivia-v0.4.18",
+        "path": "assets/brand/logo-icon-dark.svg"
+      },
+      "constraints": [
+        "preserve-path-position-radius-aspect-ratio",
+        "no-redraw",
+        "keep-viewbox",
+        "no-added-glow-or-connector"
+      ]
+    },
+    {
+      "id": "logo-icon-ivory",
+      "path": "assets/brand/logo-icon-ivory.svg",
+      "sha256": "758ff956de0e9aa0b7c9fa5fbb6724e9319b036d99d09f2e37dd3193ee894b95",
+      "status": "approved",
+      "role": "identity",
+      "symbol": "A01",
+      "variant": "ivory",
+      "usage": [
+        "identify",
+        "signature",
+        "app-icon"
+      ],
+      "source": {
+        "baseline": "vivia-v0.4.18",
+        "path": "assets/brand/logo-icon-ivory.svg"
+      },
+      "constraints": [
+        "preserve-path-position-radius-aspect-ratio",
+        "no-redraw",
+        "keep-viewbox",
+        "no-added-glow-or-connector"
+      ]
+    },
+    {
+      "id": "logo-icon-light",
+      "path": "assets/brand/logo-icon-light.svg",
+      "sha256": "e5078ae9d83941e448d951a744b5e1a7aa70142e5348a1e7bb7be237be748bbc",
+      "status": "approved",
+      "role": "identity",
+      "symbol": "A01",
+      "variant": "light",
+      "usage": [
+        "identify",
+        "signature",
+        "app-icon"
+      ],
+      "source": {
+        "baseline": "vivia-v0.4.18",
+        "path": "assets/brand/logo-icon-light.svg"
+      },
+      "constraints": [
+        "preserve-path-position-radius-aspect-ratio",
+        "no-redraw",
+        "keep-viewbox",
+        "no-added-glow-or-connector"
+      ]
+    },
+    {
+      "id": "logo-icon-mono",
+      "path": "assets/brand/logo-icon-mono.svg",
+      "sha256": "3d030987ccc733aea158bec3d39af4dd42e36a7a82b11865b6467956669c9150",
+      "status": "approved",
+      "role": "identity",
+      "symbol": "A01",
+      "variant": "mono",
+      "usage": [
+        "identify",
+        "signature",
+        "app-icon"
+      ],
+      "source": {
+        "baseline": "vivia-v0.4.18",
+        "path": "assets/brand/logo-icon-mono.svg"
+      },
+      "constraints": [
+        "preserve-path-position-radius-aspect-ratio",
+        "no-redraw",
+        "keep-viewbox",
+        "no-added-glow-or-connector"
+      ]
+    }
+  ]
+}

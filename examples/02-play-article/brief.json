@@ -1,0 +1,22 @@
+{
+  "version": "0.1.0",
+  "brand_baseline": "vivia-v0.4.18",
+  "brand": "play",
+  "artifact": "article",
+  "delivery": "browser",
+  "intent": "contrast",
+  "motion": "static",
+  "title": "地図と照明を、同じ問いで読む。",
+  "audience": "ノート同士の比較がどのように記事へ変わるかを読みたい人",
+  "goal": "原文を示し、同じ属性で比較し、未確認の接続仮説を残す編集過程を、本文・操作・FIGで伝える。",
+  "contains_figure": true,
+  "figure_spec": "fig-design-system@0.1.0",
+  "figure_profile": "default",
+  "outputs": [
+    "html"
+  ],
+  "identity": {
+    "symbol": "A01",
+    "purpose": "identification"
+  }
+}

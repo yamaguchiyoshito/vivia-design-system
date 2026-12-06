@@ -1,0 +1,4 @@
+interface:
+  display_name: "vivia Design Review"
+  short_description: "制作物の意味・ブランド・媒体・操作・出力を分けて確認し、根拠付きで改善する"
+  default_prompt: "Use $design-review to review this artifact against the vivia design system and report supported findings with their scope."

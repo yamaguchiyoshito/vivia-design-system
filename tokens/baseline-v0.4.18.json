@@ -1,0 +1,164 @@
+{
+  "version": "1.0",
+  "status": "design-reference-not-runtime-generated",
+  "brands": {
+    "vivia": {
+      "base": "#192822",
+      "ink": "#F1EEE5",
+      "panel": "#263D30",
+      "muted": "#B9C8AE",
+      "line": "#465A4B",
+      "active": "#354C3D",
+      "onActive": "#F1EEE5",
+      "depth": [
+        "#101C16",
+        "#192822",
+        "#263D30",
+        "#354C3D",
+        "#7D967E",
+        "#B9C8AE",
+        "#F1EEE5"
+      ]
+    },
+    "atlas": {
+      "base": "#DCE4D4",
+      "bg": "#E9EEE3",
+      "ink": "#263D30",
+      "panel": "#F5F5ED",
+      "muted": "#46614C",
+      "line": "#849889",
+      "active": "#354C3D",
+      "onActive": "#FFFFFF"
+    },
+    "play": {
+      "base": "#E9CF87",
+      "bg": "#F3E5BD",
+      "ink": "#382F24",
+      "panel": "#FAF1D8",
+      "muted": "#70552E",
+      "line": "#AA8D54",
+      "active": "#785025",
+      "onActive": "#FFFFFF"
+    },
+    "studio": {
+      "base": "#303943",
+      "bg": "#252E39",
+      "ink": "#F1EEE5",
+      "panel": "#303D4A",
+      "muted": "#B9CBD8",
+      "line": "#657B8E",
+      "active": "#B9CBD8",
+      "onActive": "#252E39"
+    }
+  },
+  "accents": {
+    "discovery": "#B95740",
+    "possibility": "#C6AC73",
+    "play": "#3759A4"
+  },
+  "motion": {
+    "openingMs": 700,
+    "sceneCount": 3,
+    "sceneIntervalMs": 7000,
+    "crossfadeMs": 1500,
+    "cycleMs": 21000,
+    "scaleStart": 1.02,
+    "scaleEnd": 1.065,
+    "subpageEnterMs": 450,
+    "pauseControl": true,
+    "reducedMotion": true,
+    "homeScrollTransitionMs": 550,
+    "otherScrollTransitionMs": 1300,
+    "projectCard": {
+      "stage1Ms": 420,
+      "breathMs": 330,
+      "stage2DelayMs": 750,
+      "stage2Ms": 1400,
+      "atlasEdgeMs": 420,
+      "returnMs": 700,
+      "atlasEdgeReturnMs": 420,
+      "loop": false,
+      "studioStage2": {
+        "translateY": -42,
+        "rotateDeg": 45,
+        "scale": 1.12
+      },
+      "atlasStage2": {
+        "nodeScale": 1.85,
+        "coreScale": 2.1,
+        "haloScaleStart": 0.65,
+        "haloScaleEnd": 1,
+        "haloOpacity": 0.28
+      },
+      "atlasTimeline": {
+        "edgeCount": 12,
+        "edgeStartMs": 80,
+        "edgeStaggerMs": 48,
+        "edgeDrawMs": 240,
+        "edgeLastCompleteMs": 848,
+        "edgeOpacityMs": 700,
+        "emergenceStartMs": 1150,
+        "emergenceDurationMs": 1400,
+        "ahaStartMs": 1700,
+        "ahaDurationMs": 180,
+        "totalMs": 2550,
+        "ahaMode": "crystallization",
+        "ahaHold": true,
+        "fieldStartMs": 1150,
+        "fieldDurationMs": 550,
+        "fieldFillOpacity": 0.22,
+        "ahaReturnMs": 500
+      }
+    },
+    "identity": {
+      "symbol": "B01-R1",
+      "routes": [
+        "home",
+        "concept"
+      ],
+      "leadMs": 300,
+      "fiveDotCount": 5,
+      "dotFadeMs": 260,
+      "dotStaggerMs": 40,
+      "fastMs": 420,
+      "breathMs": 330,
+      "sixthStartMs": 1050,
+      "slowMs": 1400,
+      "totalMs": 2450,
+      "properties": [
+        "opacity"
+      ],
+      "loop": false,
+      "holdFinal": true,
+      "settleOnPause": true,
+      "settleOnReducedMotion": true
+    }
+  },
+  "reviewViewports": [
+    390,
+    768,
+    1440
+  ],
+  "identity": {
+    "version": "1.1",
+    "icon": "A01",
+    "conceptSymbol": "B01-R1",
+    "viewBox": [
+      0,
+      0,
+      128,
+      128
+    ],
+    "colors": {
+      "forest": "#192822",
+      "ivory": "#F1EEE5"
+    },
+    "iconMinPx": 16,
+    "symbolMinPx": 48,
+    "homeSymbolPx": 72,
+    "homeSymbolMobilePx": 56,
+    "conceptSymbolPx": 88,
+    "conceptSymbolMobilePx": 64,
+    "clearSpaceRatio": 0.125
+  }
+}

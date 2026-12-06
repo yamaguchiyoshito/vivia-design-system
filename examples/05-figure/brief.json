@@ -1,0 +1,22 @@
+{
+  "version": "0.1.0",
+  "brand_baseline": "vivia-v0.4.18",
+  "brand": "vivia",
+  "artifact": "figure",
+  "delivery": "browser",
+  "intent": "transform",
+  "motion": "static",
+  "title": "元の記述を保ち、表現をつくる",
+  "audience": "制作時に入力・活動・成果物の関係を確認したい人とAI",
+  "goal": "架空の教材モデルをFIG-IRで記述し、原文を保持した比較と編集が仮説の記録と記事を生成する関係を定義する。",
+  "figure_spec": "fig-design-system@0.1.0",
+  "figure_profile": "default",
+  "outputs": [
+    "svg",
+    "md"
+  ],
+  "identity": {
+    "symbol": "none",
+    "purpose": "none"
+  }
+}

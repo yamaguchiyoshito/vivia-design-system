@@ -1,0 +1,27 @@
+{
+  "title": "断片のあいだに、問いを置く",
+  "story_id": "notes-to-expression",
+  "purpose": "concept-cover",
+  "size": {
+    "width": 1200,
+    "height": 630,
+    "unit": "px",
+    "safe_area": 64
+  },
+  "background": "#192822",
+  "foreground": "#F1EEE5",
+  "identity": {
+    "symbol": "B01-R1",
+    "source": "../../assets/brand/concept-symbol-ivory.svg",
+    "sha256": "17a4d035297bdad97bbfb516e6c2e552c0548aa3838b98c1d035dcd5f6044a07",
+    "embedding": "unchanged-bytes-base64"
+  },
+  "atmosphere": "二つの軌道は雰囲気表現。関係・数値・因果を表さない。シンボルには接続しない。",
+  "fonts": [
+    "Noto Serif CJK JP",
+    "Noto Sans CJK JP",
+    "Georgia"
+  ],
+  "content": "教材用の架空ストーリーを紹介する表紙。効果・成果の実証値を含まない。",
+  "print": "RGB SVG。商業印刷用のCMYK・塗り足し・色校正は本作例の対象外。"
+}

@@ -1,0 +1,41 @@
+---
+name: design-create
+description: vivia Design Systemに従い、vivia・atlas・play・studioのWeb、UI、記事、文書、HTMLスライド、ブランド素材を制作する。viviaのデザインで作る、媒体を越えて統一する、ブランド資産を使う、既存制作物を展開するときに使う。図解はfig-createとFIG固定版の意味規格へ接続する。
+---
+# viviaの規格から制作する
+
+## 制作条件を解決する
+
+1. ユーザーの目的・読者・出力先を読み、ブランドと成果物を選ぶ。既に指定された条件を再質問しない。不足が表現を左右する場合だけ確認し、軽微な選択は根拠とともに進める。
+2. [現在有効な規則](../../governance/current-spec.md)と[共通原則](../../foundations/principles.md)を読む。基準はvivia-v0.4.18、体系は0.1.0。ユーザーの明示指示を優先し、基準からの変更を記録する。
+3. 以下のJSONを出発点に制作ブリーフを作り、`python scripts/design.py resolve brief.json --output resolved.json`を実行する。Skill外側のscriptsを使う。必要なら同梱system/requirements.txtを実行環境へ導入する。
+
+```json
+{"version":"0.1.0","brand_baseline":"vivia-v0.4.18","brand":"play","artifact":"article","delivery":"browser","intent":"contrast","motion":"reduced","title":"比較から接続を発見する","audience":"知的探究を楽しむ読者","goal":"同じ軸で並べることで違いと新しい問いに気づく"}
+```
+
+4. 解決結果の規則・資産・出力形式を読む。Pythonを使えない環境では[選択ガイド](../../docs/getting-started.md)、該当するブランドと媒体を読み、機械検査は未実行と記録する。未対応形式の生成を実行済みと報告しない。
+
+## 意味と表現を分ける
+
+[視覚表現の役割](../../foundations/visual-roles.md)を適用し、情報の説明、操作、ブランド識別、雰囲気を区別する。因果・数量・確実性を装飾から付け足さない。
+
+- [vivia](../../brands/vivia.md)／[atlas](../../brands/atlas.md)／[play](../../brands/play.md)／[studio](../../brands/studio.md)の固有表現を使う。
+- ロゴは[資産台帳](../../assets/registry.json)の原本を参照する。A01は識別、B01-R1は思想表現。点・パス・半径を再描画しない。新規素材を原本へ上書きしない。
+- [色](../../foundations/color.md)、[文字](../../foundations/typography.md)、[レイアウト](../../foundations/layout.md)、[情報設計](../../foundations/information.md)を読み、解決済みトークンから具体値を選ぶ。
+- [モーション](../../foundations/motion.md)は役割と終了状態を先に決める。ブランド出現の時間を入力応答へ使わない。停止・動きの低減では情報と操作を残す。
+
+## 媒体別に制作する
+
+[Web](../../media/website.md)／[UI](../../media/ui.md)／[記事](../../media/article.md)／[文書](../../media/document.md)／[スライド](../../media/slides.md)／[ブランド素材](../../media/brand-asset.md)の該当手順を使う。[6つの制作パターン](../../recipes/index.md)から目的に必要なものを選ぶ。
+
+図解は[FIG連携](../../integrations/fig/README.md)を読む。利用可能ならfig-createを使い、同梱固定版のCLIでFIG-IRを検査する。図の意味をブランドテーマで変更しない。FIGのv0.1.0はグラフ系7パターンをSVG/Mermaidへ描画し、時系列・比較・マトリクスは自動描画しない。図を手制作する場合も意味規格とレビューを適用する。
+
+HTML、文章、SVG等の編集可能なソースを保持する。v0.1.0のスライド基準作例はHTMLデッキ。PPTX・動画の専用自動生成機能があるとは扱わない。他の制作ツールが利用できる場合も対応能力と実検証を記録する。
+
+## 表示を確認し渡す
+
+1. [アクセシビリティ](../../foundations/accessibility.md)と該当媒体の受入条件を確認する。コードの検査と実際の表示・操作確認を分ける。
+2. 画面は対象幅、文書は印刷時、スライドは投影相当の大きさで確認する。元の情報、文字欠け、重なり、操作状態、静止状態を調べる。
+3. 利用可能ならdesign-reviewへ成果物と制作ブリーフを渡す。未実施のチェックを合格にしない。
+4. 完成物と編集ソース、適用版、参照元、確認した範囲、残る制約を渡す。公開や外部送信はユーザーが依頼した範囲で行う。

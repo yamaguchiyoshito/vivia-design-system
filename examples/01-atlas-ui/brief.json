@@ -1,0 +1,22 @@
+{
+  "version": "0.1.0",
+  "brand_baseline": "vivia-v0.4.18",
+  "brand": "atlas",
+  "artifact": "ui",
+  "delivery": "browser",
+  "intent": "observe",
+  "motion": "static",
+  "title": "断片のあいだに、問いを置く。",
+  "audience": "複数のノートを検索し、比較の観点を見つけたい読み手",
+  "goal": "架空の4ノートを検索・比較・関係表示で探索し、元の記述と接続仮説を区別して読めるようにする。",
+  "contains_figure": true,
+  "figure_spec": "fig-design-system@0.1.0",
+  "figure_profile": "default",
+  "outputs": [
+    "html"
+  ],
+  "identity": {
+    "symbol": "A01",
+    "purpose": "identification"
+  }
+}

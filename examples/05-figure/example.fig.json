@@ -1,0 +1,72 @@
+{
+  "spec_version": "0.1.0",
+  "id": "notes-to-expression",
+  "title": "元の記述を保ち、表現をつくる",
+  "question": "断片を伝えるとき、何を残し、何を加えるか。",
+  "takeaway": "元のノートを入力として保持し、比較と編集によって仮説の記録と記事をつくる。",
+  "alt": "元のノートを、比較し関係を記す活動へ入力する。その活動は接続仮説の記録と、読む人に伝える記事を生成する。元のノートは残る。接続仮説は未確認であり、活動の効果を実証した図ではない。",
+  "caption": "教材用の制作モデル。比較と編集を一つの活動として示す。元の記述は保持し、仮説を事実へ格上げしない。",
+  "figure_number": 1,
+  "pattern": "transformation",
+  "representation": "conceptual",
+  "profile": "default",
+  "layout": {
+    "direction": "LR"
+  },
+  "epistemic": {
+    "claim": "definition",
+    "status": "not_applicable",
+    "sources": []
+  },
+  "nodes": [
+    {
+      "id": "original-notes",
+      "label": "元のノート",
+      "kind": "artifact"
+    },
+    {
+      "id": "compare-and-edit",
+      "label": "比較し関係を記す",
+      "kind": "activity"
+    },
+    {
+      "id": "hypothesis-record",
+      "label": "接続仮説の記録",
+      "kind": "artifact"
+    },
+    {
+      "id": "article",
+      "label": "読む人に伝える記事",
+      "kind": "artifact"
+    }
+  ],
+  "relations": [
+    {
+      "id": "read-original",
+      "source": "original-notes",
+      "target": "compare-and-edit",
+      "type": "input",
+      "label": "原文を入力"
+    },
+    {
+      "id": "write-hypothesis",
+      "source": "compare-and-edit",
+      "target": "hypothesis-record",
+      "type": "produces",
+      "label": "仮説を記録"
+    },
+    {
+      "id": "write-article",
+      "source": "compare-and-edit",
+      "target": "article",
+      "type": "produces",
+      "label": "記事を生成"
+    }
+  ],
+  "sources": [],
+  "notes": [
+    "原文は共通ストーリーの N01〜N04。接続仮説は H01（未確認）。すべて教材用の架空データ。",
+    "元のノートは残る。成果物として仮説を記録したことは、その内容の正しさの証明ではない。",
+    "矢印は入力・生成を示す。因果関係、所要時間、効果量は表さない。"
+  ]
+}

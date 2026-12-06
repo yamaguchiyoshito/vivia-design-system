@@ -1,0 +1,189 @@
+{
+  "version": "0.1.0",
+  "base_rules": [
+    "governance/current-spec.md",
+    "foundations/principles.md",
+    "foundations/information.md",
+    "foundations/color.md",
+    "foundations/typography.md",
+    "foundations/layout.md",
+    "foundations/accessibility.md",
+    "foundations/visual-roles.md",
+    "foundations/motion.md"
+  ],
+  "artifacts": {
+    "website": {
+      "deliveries": [
+        "browser"
+      ],
+      "formats": [
+        "html"
+      ],
+      "review": [
+        "ナビゲーションと最初の操作を確認する",
+        "390/768/1440pxで主要内容とページ幅を確認する",
+        "背景停止と軽減設定を確認する"
+      ],
+      "rules": [
+        "media/website.md"
+      ]
+    },
+    "ui": {
+      "deliveries": [
+        "browser"
+      ],
+      "formats": [
+        "html"
+      ],
+      "review": [
+        "キーボード・タッチで目的の操作を完了する",
+        "loading/empty/error/selected/disabled/focusの必要な状態を確認する",
+        "390/768/1440pxでページ幅とスクロール領域を確認する"
+      ],
+      "rules": [
+        "media/ui.md"
+      ]
+    },
+    "article": {
+      "deliveries": [
+        "browser",
+        "chat",
+        "print"
+      ],
+      "formats": [
+        "html",
+        "md"
+      ],
+      "review": [
+        "読者の問いと読む順序を確認する",
+        "引用・事実・解釈・仮説を区別する",
+        "図の代替説明と必要な出典を確認する"
+      ],
+      "rules": [
+        "media/article.md"
+      ]
+    },
+    "document": {
+      "deliveries": [
+        "browser",
+        "chat",
+        "print"
+      ],
+      "formats": [
+        "html",
+        "md"
+      ],
+      "review": [
+        "判断に必要な結論・根拠・条件を照合する",
+        "長い表・注記・印刷時の改ページを確認する",
+        "元資料の必要事項が抜けていないか確認する"
+      ],
+      "rules": [
+        "media/document.md"
+      ]
+    },
+    "slides": {
+      "deliveries": [
+        "browser",
+        "projection",
+        "print"
+      ],
+      "formats": [
+        "html"
+      ],
+      "review": [
+        "各ページを最終寸法で確認する",
+        "ページ間の論理と投影時の文字を確認する",
+        "矢印キー・ボタン・印刷時の静止表示を確認する"
+      ],
+      "rules": [
+        "media/slides.md"
+      ]
+    },
+    "brand-asset": {
+      "deliveries": [
+        "browser",
+        "print"
+      ],
+      "formats": [
+        "svg"
+      ],
+      "review": [
+        "ロゴ原本と使用目的を照合する",
+        "縦横比・クリアスペース・切抜きを確認する",
+        "画像の由来と採用状態を確認する"
+      ],
+      "rules": [
+        "media/brand-asset.md"
+      ]
+    },
+    "figure": {
+      "deliveries": [
+        "browser",
+        "chat",
+        "projection",
+        "print"
+      ],
+      "formats": [
+        "svg",
+        "mermaid",
+        "md"
+      ],
+      "review": [
+        "FIG-IRの構造・参照を検査する",
+        "図と代替表で同じ関係・根拠が保たれているか確認する",
+        "実画像で文字・線・包含境界を確認する"
+      ],
+      "rules": [
+        "media/figure.md",
+        "integrations/fig/README.md"
+      ]
+    }
+  },
+  "delivery_conditions": {
+    "browser": [
+      "最終ブラウザ表示を確認する",
+      "動きを減らしても内容と操作を失わない"
+    ],
+    "chat": [
+      "表示可能な形式を確認する",
+      "URL参照だけで読んだと見なさず必要資料を渡す"
+    ],
+    "projection": [
+      "投影時の可読性とページ単位の情報量を確認する"
+    ],
+    "print": [
+      "印刷プレビューで改ページ・余白・白黒表示を確認する"
+    ]
+  },
+  "unsupported_automation": [
+    "PPTXの自動生成",
+    "動画の自動生成",
+    "印刷入稿データの自動生成",
+    "複数AI製品の実機横断評価"
+  ],
+  "delivery_formats": {
+    "browser": [
+      "html",
+      "svg",
+      "md",
+      "mermaid"
+    ],
+    "chat": [
+      "md",
+      "svg",
+      "mermaid"
+    ],
+    "projection": [
+      "html",
+      "svg",
+      "md",
+      "mermaid"
+    ],
+    "print": [
+      "html",
+      "svg",
+      "md"
+    ]
+  }
+}

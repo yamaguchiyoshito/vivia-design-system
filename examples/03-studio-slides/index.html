@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>断片から、伝える形へ。— studio.</title>
+    <meta name="description" content="元のノートを保ちながら、比較と仮説を記事へ変える。編集可能なHTMLスライドの基準作例。">
+    <link rel="icon" href="../../assets/brand/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../assets/vds.css">
+    <link rel="stylesheet" href="../common.css">
+    <link rel="stylesheet" href="slides.css">
+    <script src="slides.js" defer></script>
+  </head>
+  <body data-brand="studio">
+    <a class="skip" href="#deck">スライドへ移動</a>
+    <header class="deck-header">
+      <a class="wordmark" href="../../index.html">studio.</a>
+      <nav aria-label="資料の操作">
+        <a href="../02-play-article/index.html">記事</a>
+        <button id="print" type="button">印刷・PDF</button>
+        <button id="overview" type="button" aria-pressed="false">全ページ</button>
+      </nav>
+    </header>
+    <main class="deck" id="deck" aria-label="断片から、伝える形へ。全5ページ">
+      <section class="slide cover" id="slide-1" aria-labelledby="title-1">
+        <div class="slide-content">
+          <div class="cover-copy">
+            <p class="kicker">CREATION / NOTES TO EXPRESSION</p>
+            <h1 id="title-1" tabindex="-1">断片から、<br>伝える形へ。</h1>
+            <p class="cover-subtitle">元の記述を保ちながら、<br>比較と仮説を記事へ変える。</p>
+          </div>
+          <svg class="cover-art" viewbox="0 0 560 620" aria-hidden="true">
+            <defs>
+              <pattern id="grid" width="38" height="38" patternunits="userSpaceOnUse">
+                <path d="M38 0 H0 V38" fill="none" stroke="#657B8E" stroke-opacity=".16" stroke-width="1"></path>
+              </pattern>
+            </defs>
+            <rect width="560" height="620" fill="url(#grid)"></rect>
+            <path d="M60 200 L260 100 L460 200 L260 300Z" fill="none" stroke="#B9CBD8" stroke-width="1.4"></path>
+            <path d="M60 200 V420 L260 520 L460 420 V200 M260 300 V520" fill="none" stroke="#B9CBD8" stroke-width="1.4"></path>
+            <path d="M150 185 L350 185 L350 400 L150 400Z" fill="#303D4A" stroke="#B9CBD8" stroke-width="1.4"></path>
+            <path d="M200 240 H300 M200 275 H300 M200 310 H273" stroke="#B9CBD8" stroke-width="1.5"></path>
+            <circle cx="350" cy="400" r="35" fill="#C6AC73"></circle>
+          </svg>
+        </div>
+        <footer class="slide-footer">
+          <span>教材用の制作モデル</span>
+          <span>vivia Design System 0.1.0</span>
+        </footer>
+      </section>
+      <section class="slide" id="slide-2" aria-labelledby="title-2" hidden>
+        <div class="slide-content">
+          <p class="kicker">01 / OBSERVE</p>
+          <h2 id="title-2" tabindex="-1">元の記述を、そのまま残す</h2>
+          <p class="subtitle">接続を考えた後も、最初の言葉へ戻れるようにする。</p>
+          <div class="slide-columns notes">
+            <div>
+              <p class="note-label">N02 / 地図の縮尺</p>
+              <blockquote>同じ街も、歩くための地図と路線図では残す情報が違う。</blockquote>
+              <p class="qualification">教材用の解釈</p>
+            </div>
+            <div>
+              <p class="note-label">N03 / 舞台の照明</p>
+              <blockquote>照らす場所を変えると、同じ場面でも注目する場所が変わる。</blockquote>
+              <p class="qualification">架空の観察記録</p>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <img src="../../assets/brand/logo-icon-ivory.svg" alt="vivia." width="30" height="30">
+          <span>原文：共通ストーリー N02・N03</span>
+          <span>02</span>
+        </footer>
+      </section>
+      <section class="slide" id="slide-3" aria-labelledby="title-3" hidden>
+        <div class="slide-content">
+          <p class="kicker">02 / CONTRAST</p>
+          <h2 id="title-3" tabindex="-1">同じ観点で並べる</h2>
+          <p class="subtitle">題材の違いを保ち、情報を選ぶ場所を比べる。</p>
+          <table class="slide-table">
+            <caption class="sr-only">地図と照明の比較</caption>
+            <thead>
+              <tr>
+                <th scope="col">比較の問い</th>
+                <th scope="col">地図の縮尺</th>
+                <th scope="col">舞台の照明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">残すもの</th>
+                <td>同じ街</td>
+                <td>同じ場面</td>
+              </tr>
+              <tr class="focus-row">
+                <th scope="row">見る軸</th>
+                <td>移動の目的</td>
+                <td>照明を向ける場所</td>
+              </tr>
+              <tr>
+                <th scope="row">背景に置くもの</th>
+                <td>その目的に<br>使わない情報</td>
+                <td>暗がりに<br>残る部分</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <footer class="slide-footer">
+          <img src="../../assets/brand/logo-icon-ivory.svg" alt="vivia." width="30" height="30">
+          <span>比較軸：N02・N03の同じ属性</span>
+          <span>03</span>
+        </footer>
+      </section>
+      <section class="slide hypothesis-slide" id="slide-4" aria-labelledby="title-4" hidden>
+        <div class="slide-content">
+          <p class="kicker">03 / CONNECT</p>
+          <h2 id="title-4" tabindex="-1">接続は、仮説として記す</h2>
+          <div class="hypothesis-block">
+            <p class="hypothesis-state">H01 / 接続仮説・未確認</p>
+            <p class="hypothesis-statement">対象そのものを変えず、<br>注目する軸を変えると、<br>別の関係に気づけるかもしれない。</p>
+          </div>
+          <p class="limitation">共通点を見つけたという編集上の仮説です。<br>異なる現象が同じ仕組みで起きるとは証明していません。</p>
+        </div>
+        <footer class="slide-footer">
+          <img src="../../assets/brand/logo-icon-ivory.svg" alt="vivia." width="30" height="30">
+          <span>仮説：共通ストーリー H01</span>
+          <span>04</span>
+        </footer>
+      </section>
+      <section class="slide" id="slide-5" aria-labelledby="title-5" hidden>
+        <div class="slide-content">
+          <p class="kicker">04 / TRANSFORM</p>
+          <h2 id="title-5" tabindex="-1">読み手に合わせて組み立てる</h2>
+          <p class="subtitle">元の記述、比較の観点、仮説を分けて伝える。</p>
+          <div class="expression-rows">
+            <div>
+              <span class="row-number">01</span>
+              <h3>記事</h3>
+              <p>対象を示し、問いを置き、読む順序をつくる。</p>
+            </div>
+            <div>
+              <span class="row-number">02</span>
+              <h3>図解</h3>
+              <p>入力と活動、新しくつくる成果物の関係を示す。</p>
+            </div>
+            <div>
+              <span class="row-number">03</span>
+              <h3>操作</h3>
+              <p>読者が比較軸を切り替え、自分で確かめられるようにする。</p>
+            </div>
+          </div>
+          <a class="article-link" href="../02-play-article/index.html">完成した記事を読む <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <footer class="slide-footer">
+          <img src="../../assets/brand/logo-icon-ivory.svg" alt="vivia." width="30" height="30">
+          <span>教材用の概念モデル。効果の実測値は含まない。</span>
+          <span>05</span>
+        </footer>
+      </section>
+    </main>
+    <nav class="deck-controls" aria-label="スライド移動">
+      <button id="previous" type="button" aria-label="前のスライド">←</button>
+      <p id="page-status" role="status" aria-live="polite">1 / 5</p>
+      <button id="next" type="button" aria-label="次のスライド">→</button>
+      <p class="key-note">← → キーで移動</p>
+    </nav>
+    <noscript>
+      <p class="noscript">JavaScriptが無効な場合も、印刷では全ページを表示します。<a href="../02-play-article/index.html">同じ内容の記事</a>も参照できます。</p>
+    </noscript>
+    <div class="deck-source">
+      <a href="../story.json">原文</a>
+      <span>HTMLを編集して再利用できます。印刷時は全5ページを出力します。</span>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,44 @@
+# トークンの正本と出力
+
+`baseline-v0.4.18.json` は、受領した `vivia-v0.4.18/rules/tokens.json` の変更していない写しです。`design-tokens.json` は、その値を制作時の役割へ割り当てる v0.1.0 の正本です。基準ファイルの SHA-256 を保持し、基準の4ブランドの値が変わっていないことを `scripts/check.py` で確認します。
+
+## 値と意味を分ける
+
+| 層 | 例 | 用途 |
+| --- | --- | --- |
+| primitives.brands | vivia.base = `#192822` | 基準版のブランド値。名称から操作や根拠を推測しない |
+| roles.ui | action.primary、text.primary | 操作・文字・機能境界に値を割り当てる |
+| roles.document | heading、body、note | 長文の読み順と階層を表す |
+| roles.identity | forest、ivory | 承認済み原本の識別。形状の再描画には使わない |
+| roles.atmosphere | base、accent、rule | ブランドの背景と装飾。情報の状態を表さない |
+| roles.figure | embedding.surface、embedding.text | 図を埋め込む白い面。図の内部の意味色は固定FIGの規格を参照する |
+
+`$brand.ink` などの参照は、`resolve` で選んだブランドの具体値に解決されます。基準版の淡い境界線は `border.decorative` に限定し、機能境界とフォーカスには十分なコントラストを持つ別の役割を使います。通常文字は4.5:1以上、機能境界とフォーカスは3:1以上を検査します。
+
+基準の `accents.discovery = #B95740` と最終CSSの `--red = #D47C63` は別々に保持します。後者は暗い面の `surface_accents.vivia` として選びます。この違いの根拠は[基準監査](../governance/baseline-audit.md)に記録しています。
+
+## CSSを生成する
+
+```sh
+python scripts/build.py --tokens
+```
+
+出力は `dist/vds.css` です。`:root` の既定値はviviaで、`data-brand="atlas"`、`play`、`studio` によりブランドを指定できます。
+
+| CSS変数 | 役割 |
+| --- | --- |
+| `--vds-color-bg` / `--vds-color-panel` | 背景 / パネル |
+| `--vds-color-text` / `--vds-color-muted` | 本文 / 補助文字 |
+| `--vds-color-primary` / `--vds-color-on-primary` | 操作面 / 操作面の文字 |
+| `--vds-color-border` / `--vds-color-control-border` | 装飾境界 / 機能境界 |
+| `--vds-color-focus` | フォーカス表示 |
+| `--vds-color-accent` | 雰囲気のアクセント。エラー等の意味には流用しない |
+| `--vds-space-1`〜`--vds-space-12` | 8px刻みの余白 |
+| `--vds-font-body` / `--vds-font-display` / `--vds-font-mono` | 本文 / 見出し / コードの書体候補 |
+| `--vds-motion-response` | UIの応答時間。静止・軽減では0ms |
+
+CSSは変数と図の埋め込み面を提供します。文字サイズ、フォーカス形状、アニメーションの停止と終了状態は、[媒体規則](../media/website.md)と[モーション](../foundations/motion.md)に従って実装・確認してください。CSSを読んだだけで任意の制作物が自動的に適合するわけではありません。
+
+## 値の由来
+
+8pxの余白単位とレビュー幅390/768/1440pxは基準版から引き継ぎます。ブラウザー本文18px・注釈14px・読み幅780px・最大幅1360pxは、基準版の設計目安の範囲からこの体系で選んだ既定値です。投影本文24pt、印刷本文11pt、UI応答160ms、操作部品の角丸2pxは、VDS 0.1.0で追加した制作既定値です。ブランドごとの演出は基準の現在のタイムラインを保持し、UI応答時間と分けて扱います。

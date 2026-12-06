@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>地図と照明を、同じ問いで読む。— play.</title>
+    <meta name="description" content="何を残し、何を背景にするか。架空のノートを共通の問いで比べる、play.の記事見本。">
+    <link rel="icon" href="../../assets/brand/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../assets/vds.css">
+    <link rel="stylesheet" href="../common.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="article.js" defer></script>
+  </head>
+  <body data-brand="play">
+    <a href="#content" class="skip">本文へ移動</a>
+    <header class="masthead">
+      <div class="shell">
+        <a class="wordmark" href="../../index.html">play.</a>
+        <nav aria-label="参照先">
+          <a href="../01-atlas-ui/index.html">ノートをひらく</a>
+          <a href="../../index.html">制作体系</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      <header class="article-opening shell">
+        <div>
+          <p class="kicker">同じ問いで、遊ぶ。 / EDITORIAL EXAMPLE</p>
+          <h1>地図と照明を、<br>同じ問いで読む。</h1>
+          <p class="lead">何を残し、<br>何を背景にするか。</p>
+          <p class="small muted">教材用の架空ノートから</p>
+        </div>
+        <svg class="opening-art" viewbox="0 0 520 440" aria-hidden="true">
+          <circle cx="180" cy="180" r="116" fill="#B95740"></circle>
+          <path d="M234 130 L428 350 H40 Z" fill="#263D30"></path>
+          <rect x="313" y="25" width="140" height="140" fill="#3759A4" transform="rotate(16 383 95)"></rect>
+          <circle cx="418" cy="286" r="65" fill="none" stroke="#70552E" stroke-width="1.5"></circle>
+          <path d="M53 395 H462" stroke="#70552E" stroke-width="1"></path>
+        </svg>
+      </header>
+      <article class="article-body">
+        <p class="intro">街の地図と、舞台の照明。題材だけを見ると遠くにある二つのノートを、一つの問いで並べてみます。</p>
+        <p>「何を残し、何を背景にするか」。その問いを置くと、道具と表現のあいだに、比較できる場所が生まれます。</p>
+        <section class="chapter" aria-labelledby="chapter-one">
+          <p class="kicker">01 / OBSERVE</p>
+          <h2 id="chapter-one">まず、それぞれの記述を残す。</h2>
+          <div class="note-pair">
+            <blockquote>
+              <span class="note-id">N02 / 地図の縮尺</span>
+              <p>同じ街も、歩くための地図と路線図では残す情報が違う。</p>
+              <cite>教材用の解釈</cite>
+            </blockquote>
+            <blockquote>
+              <span class="note-id">N03 / 舞台の照明</span>
+              <p>照らす場所を変えると、同じ場面でも注目する場所が変わる。</p>
+              <cite>架空の観察記録</cite>
+            </blockquote>
+          </div>
+          <p>ここで保存したいのは、最初の言葉です。後から共通点を見つけても、この二つを一つの記述に置き換えません。</p>
+        </section>
+        <section class="chapter" aria-labelledby="chapter-two">
+          <p class="kicker">02 / CONTRAST</p>
+          <h2 id="chapter-two">見る軸を、切り替えてみる。</h2>
+          <p>題材の違いから、選び方の違いへ。下の切替で、同じノートの読み方を変えられます。</p>
+          <div class="reading-experiment">
+            <div class="reading-switch" role="group" aria-label="比較の観点">
+              <button type="button" data-mode="subjects" aria-pressed="true">題材で見る</button>
+              <button type="button" data-mode="lens" aria-pressed="false">同じ問いで見る</button>
+            </div>
+            <div id="subject-view" class="subject-view">
+              <div>
+                <span class="kicker">MAP</span>
+                <h3>街を読む道具</h3>
+                <p>移動に使う情報を選ぶ。</p>
+                <span class="subject-number">N02</span>
+              </div>
+              <div>
+                <span class="kicker">LIGHT</span>
+                <h3>場面を見せる表現</h3>
+                <p>照らす場所を選ぶ。</p>
+                <span class="subject-number">N03</span>
+              </div>
+            </div>
+            <div id="lens-view" class="lens-view" hidden>
+              <table>
+                <caption class="sr-only">地図と照明を共通の観点で比較</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">問い</th>
+                    <th scope="col">地図の縮尺</th>
+                    <th scope="col">舞台の照明</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">何を残す？</th>
+                    <td>同じ街</td>
+                    <td>同じ場面</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">何を変える？</th>
+                    <td>移動の目的</td>
+                    <td>照明を向ける場所</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">何が背景になる？</th>
+                    <td>その目的に使わない情報</td>
+                    <td>暗がりに残る部分</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="experiment-caption" id="experiment-caption">題材は異なります。それぞれ、何を選んでいるでしょうか。</p>
+            <p class="sr-only" id="reading-status" role="status" aria-live="polite"></p>
+          </div>
+          <noscript>
+            <p class="noscript">共通の問いは「何を残すか／何を変えるか／何が背景になるか」です。地図は移動の目的、照明は照らす場所を変えて比べられます。</p>
+          </noscript>
+          <p>似ている点が見つかっても、光の現象と情報の編集は異なります。その違いを残したまま、比較できる構造を取り出します。</p>
+        </section>
+        <section class="chapter" aria-labelledby="chapter-three">
+          <p class="kicker">03 / CONNECT</p>
+          <h2 id="chapter-three">関係が見えたら、仮説として置く。</h2>
+          <aside class="hypothesis">
+            <div class="hypothesis-label">
+              <span class="kicker">H01</span>
+              <span>接続仮説・未確認</span>
+            </div>
+            <p>対象そのものを変えず、注目する軸を変えると、別の関係に気づけるかもしれない。</p>
+          </aside>
+          <p>これは、ノートを比較して置いた編集上の仮説です。異なる現象が同じ仕組みで起きることや、この読み方が必ず発見を生むことを証明してはいません。</p>
+          <p>元の記述、比べた観点、新しく置いた関係。この区別を残しておくと、後から読み直すときに、どこから考え直せるかが分かります。</p>
+        </section>
+        <section class="chapter" aria-labelledby="chapter-four">
+          <p class="kicker">04 / TRANSFORM</p>
+          <h2 id="chapter-four">読む人に、考えた道筋を渡す。</h2>
+          <p>断片を記事へ変えるときは、説明する順序を組み立てます。先に二つの対象を示し、比較の観点を置き、仮説と残る違いを伝えます。</p>
+          <figure>
+            <div class="figure-scroll" tabindex="0" role="region" aria-label="制作モデルの図。横方向へスクロールできます">
+              <img src="../05-figure/figure.svg" alt="元のノートを比較し関係を記す活動から、接続仮説の記録と記事を生成する概念モデル。元の記述は保持する。" loading="lazy">
+            </div>
+            <figcaption>FIG.01 / 元の記述と、新しくつくる表現を区別する。教材用の制作モデル。比較と編集を一つの活動として示しています。<a href="../05-figure/figure.table.html">関係表</a>
+            </figcaption>
+          </figure>
+          <p>文章、図、操作。それぞれに役割を持たせながら、同じ原文へ戻れるようにする。それが、この制作見本で保っている条件です。</p>
+        </section>
+        <aside class="closing-note">
+          <p class="kicker">A QUESTION TO KEEP</p>
+          <h2>あなたのノートなら、<br>何を同じ欄に置きますか。</h2>
+          <a class="link-arrow" href="../01-atlas-ui/index.html">ノートを比較してみる <span aria-hidden="true">↗</span>
+          </a>
+        </aside>
+        <details class="source-details">
+          <summary>原文と、この作例の表現上の判断</summary>
+          <p>原文は<a href="../story.json">共通ストーリー</a>のN01〜N04、仮説はH01です。すべて教材用の架空データで、効果の測定値を含みません。比較表の語句はN02とN03の同じ属性に対応しています。</p>
+          <p>冒頭の幾何学コラージュはplay.の雰囲気表現です。面積、重なり、距離に数量的な意味はありません。FIG.01は図解規格に従う情報表現として分けています。</p>
+        </details>
+      </article>
+    </main>
+    <footer class="page-footer">
+      <div class="shell">
+        <p class="wordmark">play.</p>
+        <p>知性で、遊ぶ。<br>vivia Design System 0.1.0</p>
+      </div>
+    </footer>
+  </body>
+</html>

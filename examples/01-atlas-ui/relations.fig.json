@@ -1,0 +1,77 @@
+{
+  "spec_version": "0.1.0",
+  "id": "notes-associations",
+  "title": "ノートを比較の観点で結ぶ",
+  "question": "どのノートを、何の観点で比べるか。",
+  "takeaway": "関係線は編集上の比較対象を示し、因果関係や類似度を示さない。",
+  "alt": "街路樹の影と舞台の照明は光の向きで比較する。地図の縮尺と舞台の照明は残す情報で比較する。比較のための問いを街路樹の影と地図の縮尺へ関係付ける。すべて方向のない編集上の関連である。",
+  "caption": "教材用の架空ノートを探索するために定義した関連。UIではノートを操作ボタンとして表示する。位置と線の長さに数量的な意味はない。",
+  "pattern": "network",
+  "representation": "conceptual",
+  "profile": "default",
+  "layout": {
+    "direction": "LR"
+  },
+  "epistemic": {
+    "claim": "definition",
+    "status": "not_applicable",
+    "sources": []
+  },
+  "nodes": [
+    {
+      "id": "n01",
+      "label": "街路樹の影",
+      "kind": "artifact"
+    },
+    {
+      "id": "n02",
+      "label": "地図の縮尺",
+      "kind": "artifact"
+    },
+    {
+      "id": "n03",
+      "label": "舞台の照明",
+      "kind": "artifact"
+    },
+    {
+      "id": "n04",
+      "label": "比較のための問い",
+      "kind": "artifact"
+    }
+  ],
+  "relations": [
+    {
+      "id": "association-1",
+      "source": "n01",
+      "target": "n03",
+      "type": "association",
+      "label": "光の向きで比べる"
+    },
+    {
+      "id": "association-2",
+      "source": "n02",
+      "target": "n03",
+      "type": "association",
+      "label": "残す情報で比べる"
+    },
+    {
+      "id": "association-3",
+      "source": "n04",
+      "target": "n01",
+      "type": "association",
+      "label": "比較の問いを置く"
+    },
+    {
+      "id": "association-4",
+      "source": "n04",
+      "target": "n02",
+      "type": "association",
+      "label": "比較の問いを置く"
+    }
+  ],
+  "sources": [],
+  "notes": [
+    "原文と関係の正本は examples/story.json。ノートの ID は FIG-IR の文字規則に合わせて小文字に写像する。",
+    "UIのボタン形状と選択色は操作状態を示す。情報を述べる関連は FIG の association を保持する。"
+  ]
+}

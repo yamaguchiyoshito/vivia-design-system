@@ -1,0 +1,314 @@
+{
+  "schema_version": "1.0",
+  "version": "0.1.0",
+  "brand_baseline": "vivia-v0.4.18",
+  "baseline_tokens_sha256": "8f60c6b52d711f331dd220189b182831ff3a8fb6b587a1a1894f2ddba8973c00",
+  "status": "normative-runtime-source",
+  "primitives": {
+    "brands": {
+      "vivia": {
+        "base": "#192822",
+        "ink": "#F1EEE5",
+        "panel": "#263D30",
+        "muted": "#B9C8AE",
+        "line": "#465A4B",
+        "active": "#354C3D",
+        "onActive": "#F1EEE5",
+        "depth": [
+          "#101C16",
+          "#192822",
+          "#263D30",
+          "#354C3D",
+          "#7D967E",
+          "#B9C8AE",
+          "#F1EEE5"
+        ]
+      },
+      "atlas": {
+        "base": "#DCE4D4",
+        "bg": "#E9EEE3",
+        "ink": "#263D30",
+        "panel": "#F5F5ED",
+        "muted": "#46614C",
+        "line": "#849889",
+        "active": "#354C3D",
+        "onActive": "#FFFFFF"
+      },
+      "play": {
+        "base": "#E9CF87",
+        "bg": "#F3E5BD",
+        "ink": "#382F24",
+        "panel": "#FAF1D8",
+        "muted": "#70552E",
+        "line": "#AA8D54",
+        "active": "#785025",
+        "onActive": "#FFFFFF"
+      },
+      "studio": {
+        "base": "#303943",
+        "bg": "#252E39",
+        "ink": "#F1EEE5",
+        "panel": "#303D4A",
+        "muted": "#B9CBD8",
+        "line": "#657B8E",
+        "active": "#B9CBD8",
+        "onActive": "#252E39"
+      }
+    },
+    "accents": {
+      "discovery": "#B95740",
+      "possibility": "#C6AC73",
+      "play": "#3759A4"
+    },
+    "surface_accents": {
+      "vivia": "#D47C63",
+      "atlas": "#46614C",
+      "play": "#70552E",
+      "studio": "#C6AC73"
+    }
+  },
+  "roles": {
+    "ui": {
+      "surface.background": "$brand.bg",
+      "surface.panel": "$brand.panel",
+      "text.primary": "$brand.ink",
+      "text.secondary": "$brand.muted",
+      "border.decorative": "$brand.line",
+      "border.control": "$brand.muted",
+      "focus.ring": "$brand.muted",
+      "action.primary": "$brand.active",
+      "action.on_primary": "$brand.onActive",
+      "state.selected": "$brand.active",
+      "state.on_selected": "$brand.onActive"
+    },
+    "document": {
+      "surface": "$brand.bg",
+      "heading": "$brand.ink",
+      "body": "$brand.ink",
+      "note": "$brand.muted",
+      "rule": "$brand.line"
+    },
+    "figure": {
+      "embedding.surface": "#FFFFFF",
+      "embedding.text": "#24332C"
+    },
+    "identity": {
+      "forest": "#192822",
+      "ivory": "#F1EEE5"
+    },
+    "atmosphere": {
+      "base": "$brand.base",
+      "accent": "$brand.accent",
+      "rule": "$brand.line"
+    }
+  },
+  "spacing": {
+    "1": {
+      "value": 8,
+      "unit": "px"
+    },
+    "2": {
+      "value": 16,
+      "unit": "px"
+    },
+    "3": {
+      "value": 24,
+      "unit": "px"
+    },
+    "4": {
+      "value": 32,
+      "unit": "px"
+    },
+    "5": {
+      "value": 40,
+      "unit": "px"
+    },
+    "6": {
+      "value": 48,
+      "unit": "px"
+    },
+    "7": {
+      "value": 56,
+      "unit": "px"
+    },
+    "8": {
+      "value": 64,
+      "unit": "px"
+    },
+    "9": {
+      "value": 72,
+      "unit": "px"
+    },
+    "10": {
+      "value": 80,
+      "unit": "px"
+    },
+    "11": {
+      "value": 88,
+      "unit": "px"
+    },
+    "12": {
+      "value": 96,
+      "unit": "px"
+    }
+  },
+  "typography": {
+    "font_body": "system-ui, \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", sans-serif",
+    "font_display": "Georgia, \"Yu Mincho\", \"Noto Serif CJK JP\", serif",
+    "font_mono": "ui-monospace, SFMono-Regular, Consolas, monospace",
+    "browser": {
+      "body": {
+        "value": 18,
+        "unit": "px"
+      },
+      "caption": {
+        "value": 14,
+        "unit": "px"
+      },
+      "measure": {
+        "value": 780,
+        "unit": "px"
+      }
+    },
+    "projection": {
+      "title": {
+        "value": 36,
+        "unit": "pt"
+      },
+      "body": {
+        "value": 24,
+        "unit": "pt"
+      },
+      "note": {
+        "value": 12,
+        "unit": "pt"
+      }
+    },
+    "print": {
+      "body": {
+        "value": 11,
+        "unit": "pt"
+      },
+      "note": {
+        "value": 9,
+        "unit": "pt"
+      }
+    },
+    "new_values_note": "Webの本文18px・注釈14px・読み幅780pxは基準版の設計目安から選定。投影・印刷のpt値はVDS 0.1.0で追加した制作基準。Webのpx値をそのまま換算しない。"
+  },
+  "geometry": {
+    "control_radius_px": 2,
+    "content_max_px": 1360
+  },
+  "motion": {
+    "interface": {
+      "responseMs": 160,
+      "origin": "vds-0.1.0; new interface response token, not baseline brand-animation duration"
+    },
+    "atmosphere": {
+      "openingMs": 700,
+      "sceneCount": 3,
+      "sceneIntervalMs": 7000,
+      "crossfadeMs": 1500,
+      "cycleMs": 21000,
+      "scaleStart": 1.02,
+      "scaleEnd": 1.065,
+      "subpageEnterMs": 450,
+      "homeScrollTransitionMs": 550,
+      "otherScrollTransitionMs": 1300
+    },
+    "identity": {
+      "symbol": "B01-R1",
+      "routes": [
+        "home",
+        "concept"
+      ],
+      "leadMs": 300,
+      "fiveDotCount": 5,
+      "dotFadeMs": 260,
+      "dotStaggerMs": 40,
+      "fastMs": 420,
+      "breathMs": 330,
+      "sixthStartMs": 1050,
+      "slowMs": 1400,
+      "totalMs": 2450,
+      "properties": [
+        "opacity"
+      ],
+      "loop": false,
+      "holdFinal": true,
+      "settleOnPause": true,
+      "settleOnReducedMotion": true
+    },
+    "cards": {
+      "play": {
+        "fastMs": 420,
+        "breathMs": 330,
+        "slowMs": 1400,
+        "returnMs": 700,
+        "loop": false
+      },
+      "studio": {
+        "fastMs": 420,
+        "breathMs": 330,
+        "slowMs": 1400,
+        "returnMs": 700,
+        "loop": false,
+        "translateY": -42,
+        "rotateDeg": 45,
+        "scale": 1.12
+      },
+      "atlas": {
+        "edgeCount": 12,
+        "edgeStartMs": 80,
+        "edgeStaggerMs": 48,
+        "edgeDrawMs": 240,
+        "edgeLastCompleteMs": 848,
+        "edgeOpacityMs": 700,
+        "emergenceStartMs": 1150,
+        "emergenceDurationMs": 1400,
+        "ahaStartMs": 1700,
+        "ahaDurationMs": 180,
+        "totalMs": 2550,
+        "ahaMode": "crystallization",
+        "ahaHold": true,
+        "fieldStartMs": 1150,
+        "fieldDurationMs": 550,
+        "fieldFillOpacity": 0.22,
+        "ahaReturnMs": 500
+      }
+    }
+  },
+  "identity": {
+    "version": "1.1",
+    "icon": "A01",
+    "conceptSymbol": "B01-R1",
+    "viewBox": [
+      0,
+      0,
+      128,
+      128
+    ],
+    "colors": {
+      "forest": "#192822",
+      "ivory": "#F1EEE5"
+    },
+    "iconMinPx": 16,
+    "symbolMinPx": 48,
+    "homeSymbolPx": 72,
+    "homeSymbolMobilePx": 56,
+    "conceptSymbolPx": 88,
+    "conceptSymbolMobilePx": 64,
+    "clearSpaceRatio": 0.125
+  },
+  "review_viewports": [
+    390,
+    768,
+    1440
+  ],
+  "notes": [
+    "色の基礎値は基準版の値を保持する。viviaの暗背景用accent #D47C63は現行HTMLの--red由来。",
+    "decorative borderは文字色・操作境界の最低コントラストを保証しない。操作境界はborder.controlを使う。",
+    "figure.*は中立の埋め込み面だけを定義する。FIG内の主題色・形・線は固定FIG規格のプロファイルを使う。"
+  ]
+}

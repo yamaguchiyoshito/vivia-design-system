@@ -1,0 +1,19 @@
+{
+  "version": "0.1.0",
+  "brand_baseline": "vivia-v0.4.18",
+  "brand": "studio",
+  "artifact": "slides",
+  "delivery": "projection",
+  "intent": "transform",
+  "motion": "static",
+  "title": "断片から、伝える形へ。",
+  "audience": "ノートの観測から記事制作までの考え方を短い発表で共有したいチーム",
+  "goal": "原文、比較軸、接続仮説、表現の役割を5枚の編集可能なHTMLスライドで説明する。",
+  "outputs": [
+    "html"
+  ],
+  "identity": {
+    "symbol": "A01",
+    "purpose": "identification"
+  }
+}

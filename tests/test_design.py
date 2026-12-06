@@ -1,0 +1,211 @@
+"""Behavioral checks for scope, portable input and immutable design dependencies."""
+
+from __future__ import annotations
+
+import copy
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from designlib.core import (BASELINE, VERSION, DesignError, contrast_report, fig_integrity_issues,
+                            generate_css, load_brief, local_file, read_json, registry_issues,
+                            resolve_brief, resolve_tokens, sha256, validate_brief)
+
+BRIEF = {"version": VERSION, "brand_baseline": BASELINE, "brand": "atlas", "artifact": "ui",
+         "delivery": "browser", "intent": "connect", "title": "断片をつなぐ", "audience": "編集者",
+         "goal": "関係を選び、内容を失わずに表現を組み立てる"}
+
+
+def brief(**changes: object) -> dict:
+    return dict(copy.deepcopy(BRIEF), **changes)
+
+
+class ScopeTests(unittest.TestCase):
+    def test_artifact_delivery_contract(self):
+        allowed = {"website": {"browser"}, "ui": {"browser"},
+                   "article": {"browser", "chat", "print"}, "document": {"browser", "chat", "print"},
+                   "slides": {"browser", "projection", "print"}, "brand-asset": {"browser", "print"},
+                   "figure": {"browser", "chat", "projection", "print"}}
+        for artifact, deliveries in allowed.items():
+            for delivery in {"browser", "chat", "projection", "print"}:
+                with self.subTest(artifact=artifact, delivery=delivery):
+                    codes = {issue.code for issue in validate_brief(brief(artifact=artifact, delivery=delivery), integrity=False)}
+                    self.assertEqual("VD-DELIVERY-001" in codes, delivery not in deliveries)
+
+    def test_versions_unknown_fields_and_empty_content_fail(self):
+        for changes in [{"version": "0.2.0"}, {"brand_baseline": "vivia-v0.4.17"}, {"brand": "custom"},
+                        {"theme": "red"}, {"title": "  "}, {"motion": "slow"}]:
+            with self.subTest(changes=changes):
+                self.assertIn("VD-SCHEMA-001", {issue.code for issue in validate_brief(brief(**changes), integrity=False)})
+
+    def test_scope_uses_only_selected_brand_artifact_and_intent(self):
+        resolved = resolve_brief(brief())
+        self.assertEqual(Path(resolved["reference_root"]), ROOT)
+        paths = [entry["path"] for entry in resolved["references"]]
+        self.assertEqual([path for path in paths if path.startswith("brands/")], ["brands/atlas.md"])
+        self.assertEqual([path for path in paths if path.startswith("media/")], ["media/ui.md"])
+        self.assertEqual([path for path in paths if path.startswith("recipes/")], ["recipes/connect.md"])
+        self.assertFalse(any(path.startswith("integrations/") for path in paths))
+        self.assertNotIn("figure", resolved)
+        self.assertTrue(resolved["assets"])
+        self.assertTrue(all(asset["symbol"] == "A01" for asset in resolved["assets"]))
+
+    def test_figure_opt_in_keeps_semantics_and_delivery_profile(self):
+        for delivery, profile in {"browser": "default", "chat": "inline-chat", "projection": "presentation", "print": "editorial"}.items():
+            with self.subTest(delivery=delivery):
+                resolved = resolve_brief(brief(artifact="figure", delivery=delivery))
+                self.assertEqual(resolved["figure"]["spec"], "fig-design-system@0.1.0")
+                self.assertEqual(resolved["figure"]["profile"], profile)
+                self.assertEqual(resolved["figure"]["embedding_surface"], "#FFFFFF")
+                self.assertIn(f"integrations/fig/vendor/profiles/{profile}.md", [r["path"] for r in resolved["references"]])
+        self.assertIn("figure", resolve_brief(brief(contains_figure=True)))
+        self.assertIn("VD-FIG-001", {v.code for v in validate_brief(brief(figure_profile="vivia"), integrity=False)})
+
+    def test_identity_roles_and_concept_scope(self):
+        concept = {"symbol": "B01-R1", "purpose": "concept"}
+        self.assertIn("VD-IDENTITY-001", {v.code for v in validate_brief(brief(identity=concept), integrity=False)})
+        self.assertIn("VD-IDENTITY-001", {v.code for v in validate_brief(brief(brand="vivia", artifact="website", identity={"symbol": "A01", "purpose": "concept"}), integrity=False)})
+        resolved = resolve_brief(brief(brand="vivia", artifact="website", identity=concept))
+        self.assertEqual({asset["symbol"] for asset in resolved["assets"]}, {"B01-R1"})
+        self.assertEqual(resolve_brief(brief(identity={"symbol": "none", "purpose": "none"}))["assets"], [])
+
+    def test_formats_are_constrained_by_both_artifact_and_delivery(self):
+        cases = [("article", "chat", "html", False), ("slides", "projection", "html", True),
+                 ("brand-asset", "print", "svg", True), ("ui", "browser", "svg", False),
+                 ("figure", "projection", "mermaid", True)]
+        for artifact, delivery, output, expected in cases:
+            with self.subTest(artifact=artifact, delivery=delivery, output=output):
+                self.assertEqual(not validate_brief(brief(artifact=artifact, delivery=delivery, outputs=[output]), integrity=False), expected)
+        self.assertTrue(validate_brief(brief(outputs=["pptx"]), integrity=False))
+
+    def test_static_delivery_preserves_final_identity_state(self):
+        for delivery in ["print", "chat"]:
+            with self.subTest(delivery=delivery):
+                resolved = resolve_brief(brief(artifact="document", delivery=delivery, motion="standard"))
+                self.assertEqual(resolved["motion"]["effective"], "static")
+                self.assertTrue(resolved["motion"]["identity_final_state"])
+        self.assertEqual(resolve_brief(brief())["motion"]["effective"], "reduced")
+        self.assertEqual(resolve_brief(brief(motion="standard"))["motion"]["effective"], "standard")
+
+
+class InputTests(unittest.TestCase):
+    def test_ambiguous_or_executable_yaml_and_json_are_rejected(self):
+        cases = [("json", '{"brand":"atlas","brand":"play"}'), ("yaml", "brand: atlas\nbrand: play\n"),
+                 ("yaml", "a: &a hello\nb: *a\n"), ("yaml", "a: {<<: {x: y}}\n"),
+                 ("yaml", "1: invalid\n"), ("yaml", "a: !!python/object/apply:os.system [echo]\n"),
+                 ("json", '{"a":NaN}'), ("json", '[]'), ("json", '{"a":"\\u0000"}')]
+        with tempfile.TemporaryDirectory() as directory:
+            for extension, text in cases:
+                with self.subTest(text=text):
+                    path = Path(directory) / ("brief." + extension)
+                    path.write_text(text, encoding="utf-8")
+                    with self.assertRaises(DesignError):
+                        load_brief(path)
+
+    def test_valid_json_yaml_match_and_resource_limits_fail(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            j, y = root / "brief.json", root / "brief.yaml"
+            j.write_text(json.dumps(BRIEF, ensure_ascii=False), encoding="utf-8")
+            y.write_text("\n".join(f"{key}: {json.dumps(value, ensure_ascii=False)}" for key, value in BRIEF.items()), encoding="utf-8")
+            self.assertEqual(load_brief(j), load_brief(y))
+            j.write_text('{"large":"' + "x" * (256 * 1024) + '"}', encoding="utf-8")
+            with self.assertRaises(DesignError):
+                load_brief(j)
+            j.write_text('{"x":' * 34 + '0' + '}' * 34, encoding="utf-8")
+            with self.assertRaises(DesignError):
+                load_brief(j)
+
+    def test_cli_invalid_input_has_nonzero_exit_and_json_diagnostic(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "bad.json"
+            path.write_text(json.dumps(brief(artifact="ui", delivery="print")), encoding="utf-8")
+            result = subprocess.run([sys.executable, str(ROOT / "scripts/design.py"), "validate", str(path), "--json"], cwd=directory, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 1)
+            report = json.loads(result.stdout)
+            self.assertFalse(report["valid"])
+            self.assertIn("VD-DELIVERY-001", {issue["code"] for issue in report["issues"]})
+
+
+class IntegrityTests(unittest.TestCase):
+    def test_missing_changed_or_escaping_approved_asset_fails(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "assets").mkdir()
+            asset = root / "assets/original.svg"
+            asset.write_text('<svg xmlns="http://www.w3.org/2000/svg"/>')
+            registry = {"version": VERSION, "baseline": BASELINE, "assets": [{"id": "original", "path": "assets/original.svg", "sha256": sha256(asset), "status": "approved"}]}
+            (root / "assets/registry.json").write_text(json.dumps(registry))
+            self.assertEqual(registry_issues(root), [])
+            asset.write_text("changed")
+            self.assertIn("VD-HASH-001", {issue.code for issue in registry_issues(root)})
+            asset.unlink()
+            self.assertIn("VD-ASSET-001", {issue.code for issue in registry_issues(root)})
+            registry["assets"][0]["path"] = "../outside.svg"
+            (root / "assets/registry.json").write_text(json.dumps(registry))
+            self.assertIn("VD-ASSET-001", {issue.code for issue in registry_issues(root)})
+
+    def test_reference_symlink_cannot_escape_distribution(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            root = base / "reference"
+            root.mkdir()
+            outside = base / "outside.md"
+            outside.write_text("outside")
+            (root / "escape.md").symlink_to(outside)
+            for relative in ["../outside.md", "escape.md", str(outside)]:
+                with self.subTest(relative=relative), self.assertRaises(DesignError):
+                    local_file(root, relative)
+
+    def test_pinned_figure_runtime_detects_hash_drift(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            shutil.copytree(ROOT / "integrations/fig", root / "integrations/fig", ignore=shutil.ignore_patterns("__pycache__"))
+            self.assertEqual(fig_integrity_issues(root), [])
+            file = root / "integrations/fig/vendor/tokens/design-tokens.json"
+            file.write_text(file.read_text() + "\n")
+            self.assertIn("VD-HASH-001", {issue.code for issue in fig_integrity_issues(root)})
+
+    def test_brand_values_stay_exact_and_text_roles_are_readable(self):
+        source = read_json(ROOT / "tokens/design-tokens.json")
+        baseline = read_json(ROOT / "tokens/baseline-v0.4.18.json")
+        self.assertEqual(source["primitives"]["brands"], baseline["brands"])
+        self.assertEqual(source["baseline_tokens_sha256"], sha256(ROOT / "tokens/baseline-v0.4.18.json"))
+        report = contrast_report()
+        self.assertEqual({row["brand"] for row in report}, {"vivia", "atlas", "play", "studio"})
+        self.assertTrue(all(row["pass"] for row in report), [row for row in report if not row["pass"]])
+        self.assertEqual(resolve_tokens("vivia")["roles"]["identity"], {"forest": "#192822", "ivory": "#F1EEE5"})
+        self.assertEqual(source["primitives"]["accents"]["discovery"], "#B95740")
+        self.assertEqual(resolve_tokens("vivia")["roles"]["atmosphere"]["accent"], "#D47C63")
+
+    def test_css_preserves_four_brand_scopes_and_reduced_motion(self):
+        css = generate_css()
+        for brand in ["vivia", "atlas", "play", "studio"]:
+            self.assertIn(f'[data-brand="{brand}"]', css)
+        for property in ["bg", "text", "muted", "panel", "primary", "on-primary", "border", "control-border", "focus"]:
+            self.assertIn(f"--vds-color-{property}:", css)
+        self.assertIn("--vds-space-3: 24px", css)
+        self.assertIn("prefers-reduced-motion: reduce", css)
+        self.assertIn("--vds-motion-response: 0ms", css)
+
+    def test_installer_will_not_overwrite_existing_directory(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "skills"
+            existing = target / "design-create"
+            existing.mkdir(parents=True)
+            marker = existing / "keep.txt"
+            marker.write_text("user content")
+            result = subprocess.run([sys.executable, str(ROOT / "scripts/install_skill.py"), "--skill", "design-create", "--target", str(target)], capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(marker.read_text(), "user content")
+            self.assertEqual(list(existing.iterdir()), [marker])
+
+
+if __name__ == "__main__":
+    unittest.main()
