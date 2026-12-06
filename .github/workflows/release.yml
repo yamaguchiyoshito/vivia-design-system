@@ -1,8 +1,16 @@
 name: Publish release
 on:
+  push:
+    branches: [main]
+    paths:
+      - VERSION
+      - .github/workflows/release.yml
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: publish-release
+  cancel-in-progress: false
 jobs:
   release:
     if: github.ref == 'refs/heads/main'
@@ -28,4 +36,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           VDS_VERSION="$(cat VERSION)"
+          if gh release view "v${VDS_VERSION}" --json tagName >/dev/null 2>&1; then
+            echo "Release v${VDS_VERSION} already exists; keeping its published assets."
+            exit 0
+          fi
           gh release create "v${VDS_VERSION}" dist/vivia-reference.md dist/vds.css dist/design-create.skill.zip dist/design-review.skill.zip dist/manifest.json dist/SHA256SUMS --target "${GITHUB_SHA}" --title "vivia Design System v${VDS_VERSION}" --notes-file CHANGELOG.md
