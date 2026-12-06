@@ -199,7 +199,7 @@
     {
       "id": "M02",
       "key": "strata",
-      "title": "断層面",
+      "title": "地層断面",
       "en": "Section",
       "metaphor": "地質・堆積",
       "question": "ある時点までに何が記録されたか",
@@ -221,7 +221,7 @@
       "question": "独立した系列はどこで交差するか",
       "encoding": "横糸＝ノート、縦糸＝明示タグ。交点の四角はタグ付与あり。",
       "limits": "共通タグだけで意味的同一性や因果を断定しない。",
-      "interaction": "縦糸を選び、交点を絞る",
+      "interaction": "縦糸を選び、交点を強調する",
       "fields": [
         "note.id",
         "tags"
