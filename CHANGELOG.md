@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.14.0 — 2026-12-12
+
+- Epistemic Resonance（VDS-EPI-124〜131）を追加。AIを使わない原文採集・播種・偶然の共在・選択理由・来歴・余韻を規定。
+- motion.epistemicResonance、レビュー条件、テストを追加。ブリーフversionを0.14.0へ更新。
+
+
 ## 0.13.0 — 2026-12-12
 
 - Effortless Wandering（VDS-WLD-121〜126）を追加。連続前進、任意の寄り道、疎な分岐、操作の一貫性、風景内の誘い、最小限の操作を規定。

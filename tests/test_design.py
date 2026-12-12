@@ -223,6 +223,15 @@ class IntegrityTests(unittest.TestCase):
         self.assertEqual(p["motion"], "existing-wind-only")
         self.assertEqual(p["reducedMotion"], "static-periphery")
 
+    def test_epistemic_resonance_tokens(self):
+        p = resolve_tokens("atlas")["motion"]["epistemicResonance"]
+        self.assertEqual(p["generation"], "none")
+        self.assertEqual(sum(v for k, v in p["encounter"].items() if k != "minAgeGapDays"), 100)
+        self.assertEqual(sum(p["age"][k] for k in ("seeded", "recent", "middle", "old")), 100)
+        self.assertEqual(p["selection"]["explicitPage"], "波紋の種子")
+        self.assertEqual(p["selection"]["minChars"], 12)
+        self.assertEqual(p["selection"]["maxChars"], 80)
+
     def test_epistemic_fragment_tokens(self):
         p = resolve_tokens("atlas")["motion"]["epistemicFragment"]
         self.assertEqual(p["selection"]["sourcePriority"], ["stored-body", "stored-excerpt"])

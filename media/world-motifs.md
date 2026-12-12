@@ -1,6 +1,6 @@
 # Modes of Encounter — 邂逅の形式
 
-**規格版：0.13.0。適用：散策・波際・投瓶を使用するUI。** [World Continuity](../foundations/world-continuity.md)、[Quiet Instruments](ui.md)、[Ambient Temporality](../foundations/motion.md)の個別プロファイル。既存の地図・雨景・波紋・外乱を改変する条件ではない。記事ではなく、出会うまでの過程をデザインする。
+**規格版：0.14.0。適用：散策・波際・投瓶を使用するUI。** [World Continuity](../foundations/world-continuity.md)、[Quiet Instruments](ui.md)、[Ambient Temporality](../foundations/motion.md)の個別プロファイル。既存の地図・雨景・波紋・外乱を改変する条件ではない。記事ではなく、出会うまでの過程をデザインする。
 
 <section class="reference-example" aria-labelledby="encounter-views">
 <h2 id="encounter-views">同じ世界、異なる出会い</h2>
@@ -111,7 +111,7 @@
 
 必須：同じ場所の地形・目印・記事を保持し、視線・進路・注意の差によって異なる発見を許容する。読まなかった記事を再訪で失わせない。時間の変化は光・雰囲気に限定し、目印や記事を不用意に移動しない。明示リセットとページ再読込のみ世界を作り直す。
 
-空間型の初期値は `motion.wanderingWorld`。既存の `motion.wandering` の書体・表示上限・補間等は維持し、空間生成に関する旧逐次方式を置換する。0.11.0の初期世界は9×9地点、地点間基準5単位。0.13.0の連続歩行型ではこれを主経路と疎な小径へ置換する。6話題領域、主経路幅0.65〜1.05単位、知覚15単位・題名開示7.5単位は維持する。抽選方式と生成形状は実体験で調整する。
+空間型の初期値は `motion.wanderingWorld`。既存の `motion.wandering` の書体・表示上限・補間等は維持し、空間生成に関する旧逐次方式を置換する。0.11.0の初期世界は9×9地点、地点間基準5単位。0.14.0の連続歩行型ではこれを主経路と疎な小径へ置換する。6話題領域、主経路幅0.65〜1.05単位、知覚15単位・題名開示7.5単位は維持する。抽選方式と生成形状は実体験で調整する。
 
 ## Effortless Wandering — 選択を要求しない散策
 

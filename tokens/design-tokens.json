@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "brand_baseline": "vivia-v0.4.18",
   "baseline_tokens_sha256": "8f60c6b52d711f331dd220189b182831ff3a8fb6b587a1a1894f2ddba8973c00",
   "status": "normative-runtime-source",
@@ -806,6 +806,50 @@
       "defaultContinuation": "main-or-current-detour",
       "gazeControls": "on-demand",
       "settleMaxMs": 250
+    },
+    "epistemicResonance": {
+      "scope": "interface.contemplative.pond-gaze.seed",
+      "selection": {
+        "minChars": 12,
+        "maxChars": 80,
+        "explicitPage": "波紋の種子",
+        "origins": [
+          "extraction",
+          "seeding"
+        ],
+        "avoidRecent": 7,
+        "nearDuplicateJaccard": 0.85,
+        "ngram": 3,
+        "kinds": [
+          "inquiry",
+          "inversion",
+          "hypothesis",
+          "analogy",
+          "definition",
+          "unclassified"
+        ]
+      },
+      "encounter": {
+        "link": 25,
+        "tag": 25,
+        "time": 25,
+        "random": 25,
+        "minAgeGapDays": 14
+      },
+      "age": {
+        "seeded": 20,
+        "recent": 20,
+        "middle": 20,
+        "old": 40,
+        "recentDays": 7,
+        "middleDays": 30
+      },
+      "generation": "none",
+      "identity": "seed-id-source-text",
+      "provenance": "source-location-and-version",
+      "fallback": "validated-previous-or-explicit-bootstrap",
+      "scopeOfSync": "public-project",
+      "display": "epistemicFragment"
     }
   },
   "identity": {

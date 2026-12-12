@@ -86,3 +86,7 @@ motion.materialExpressionは池の造形プロファイル。motion.peripheralWo
 ## 0.13.0 — 選択を要求しない散策
 
 motion.wanderingFlowは主経路と小径、入口間隔、誘いの距離、分岐停止なしを規定する。motion.wanderingWorldの値を保持し、連続歩行型のみ上書きする。
+
+## 0.14.0 — 認識の共鳴
+
+motion.epistemicResonanceは認識の種子の候補長、播種、句法分類、選択配分、来歴、同期失敗時の扱いを規定する。

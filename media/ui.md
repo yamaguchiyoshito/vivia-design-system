@@ -1,6 +1,6 @@
 # 操作するUIを制作する
 
-**規格版：0.13.0。指定：`artifact: ui`。** 検索、比較、選択、編集、保存など、利用者の行動を支える画面に適用する。
+**規格版：0.14.0。指定：`artifact: ui`。** 検索、比較、選択、編集、保存など、利用者の行動を支える画面に適用する。
 
 <section class="reference-example" aria-labelledby="ex-media-ui">
 <p class="sample-label">状態の見本 · 検索結果が0件のとき</p>
@@ -112,3 +112,7 @@ Pond Gazeの周縁には[Material Expression](../foundations/world-continuity.md
 ## Effortless Wandering / 選択を要求しない散策
 
 [個別規則](world-motifs.md)（VDS-WLD-121〜126）は、散策の既定継続、疎な小径、合流、環境内の誘い、最小限の操作を規定する。分岐停止・複数選択ボタンを置換し、他のモチーフには強制しない。
+
+## 認識の共鳴を持つ波紋
+
+[Epistemic Resonance](../foundations/information.md)（VDS-EPI-124〜131）を適用する場合、原文の種子・播種、偶然の共在、選択理由、来歴、余韻を区別する。記事リンクのみを必須としない。既存の切片型と世界観を維持する。
