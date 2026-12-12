@@ -1,6 +1,6 @@
 # Modes of Encounter — 邂逅の形式
 
-**規格版：0.15.0。適用：散策・波際・投瓶を使用するUI。** [World Continuity](../foundations/world-continuity.md)、[Quiet Instruments](ui.md)、[Ambient Temporality](../foundations/motion.md)の個別プロファイル。既存の地図・雨景・波紋・外乱を改変する条件ではない。記事ではなく、出会うまでの過程をデザインする。
+**規格版：0.16.0。適用：散策・波際・投瓶を使用するUI。** [World Continuity](../foundations/world-continuity.md)、[Quiet Instruments](ui.md)、[Ambient Temporality](../foundations/motion.md)の個別プロファイル。既存の地図・雨景・波紋・外乱を改変する条件ではない。記事ではなく、出会うまでの過程をデザインする。
 
 <section class="reference-example" aria-labelledby="encounter-views">
 <h2 id="encounter-views">同じ世界、異なる出会い</h2>
@@ -36,11 +36,11 @@
 
 ## VDS-WLD-107 — Oscillating Boundary / 揺れる境界
 
-必須：波際は斜めの境界を固定視点で見る。波の寄せ引きは16〜24秒、画面高3〜6%の振幅、細線4〜7本。連続的に変化し、周期境界で飛ばない。クリックで着水や伝播を起こさない。水面と地面を低彩度で区別する。
+必須：波際は斜めの境界を固定視点で見る。波の寄せ引きは16〜24秒、画面高3〜6%の振幅、細線4〜7本。連続的に変化し、周期境界で飛ばない。クリックで着水や伝播を起こさない。水面と地面を低彩度で区別する。Liminal Presence（VDS-WLD-135〜168）採用時は、単純な往復線ではなく非対称な寄せ引きと幅のある境界を使い、旧周期・振幅の値を保持する。
 
 ## VDS-WLD-108 — Independent Residue / 独立した余韻
 
-必須：波の寿命と言葉の寿命を独立させる。出現2.5秒、滞在10秒、消失6.5秒。初期の出現確率65%、1〜2件。表示上限PC4/狭幅3。ホバー・フォーカス・選択で消失を止め、消えた記事は最大42件の要求時の余韻から読める。選択で新しい波を発生させない。
+必須：波の寿命と言葉の寿命を独立させる。出現2.5秒、滞在10秒、消失6.5秒。初期の出現確率65%、1〜2件。表示上限PC4/狭幅3。ホバー・フォーカス・選択で消失を止め、Liminal Presenceでは経過年齢を保存して再開し、寿命を引き直さない。消えた記事は最大42件の要求時の余韻から読める。選択で新しい波を発生させない。
 
 ## VDS-WLD-109 — Passive Contemplation / 受動的観照
 
@@ -111,7 +111,7 @@
 
 必須：同じ場所の地形・目印・記事を保持し、視線・進路・注意の差によって異なる発見を許容する。読まなかった記事を再訪で失わせない。時間の変化は光・雰囲気に限定し、目印や記事を不用意に移動しない。明示リセットとページ再読込のみ世界を作り直す。
 
-空間型の初期値は `motion.wanderingWorld`。既存の `motion.wandering` の書体・表示上限・補間等は維持し、空間生成に関する旧逐次方式を置換する。0.11.0の初期世界は9×9地点、地点間基準5単位。0.15.0の連続歩行型ではこれを主経路と疎な小径へ置換する。6話題領域、主経路幅0.65〜1.05単位、知覚15単位・題名開示7.5単位は維持する。抽選方式と生成形状は実体験で調整する。
+空間型の初期値は `motion.wanderingWorld`。既存の `motion.wandering` の書体・表示上限・補間等は維持し、空間生成に関する旧逐次方式を置換する。0.11.0の初期世界は9×9地点、地点間基準5単位。0.16.0の連続歩行型ではこれを主経路と疎な小径へ置換する。6話題領域、主経路幅0.65〜1.05単位、知覚15単位・題名開示7.5単位は維持する。抽選方式と生成形状は実体験で調整する。
 
 ## Effortless Wandering — 選択を要求しない散策
 
@@ -143,7 +143,7 @@
 
 必須：前後移動と全画面など必要な直接操作を残し、視線ボタンやリセットは必要時に開く補助操作に移す。道の選択を画面下部に並べない。元記事と近くの言葉へのアクセス、フォーカス、操作領域、停止・軽減を保持する。
 
-初期値は `motion.wanderingFlow`。既存 `motion.wanderingWorld` の値は履歴・互換用に保持し、連続歩行型ではトポロジーと分岐停止だけを上書きする。0.13.0では48地点の主経路、6地点間隔の入口、3地点先への合流を初期設計とした。0.15.0のLandscape Continuityは地形・植生・遠近による自然な不可視性と長い小径に置換する。操作可能な入口は引き続き最大1件とする。
+初期値は `motion.wanderingFlow`。既存 `motion.wanderingWorld` の値は履歴・互換用に保持し、連続歩行型ではトポロジーと分岐停止だけを上書きする。0.13.0では48地点の主経路、6地点間隔の入口、3地点先への合流を初期設計とした。0.16.0のLandscape Continuityは地形・植生・遠近による自然な不可視性と長い小径に置換する。操作可能な入口は引き続き最大1件とする。
 
 ## Landscape Continuity — 風景の連続性
 
@@ -190,3 +190,157 @@
 ### 適用値と実装参照
 
 正本は[トークン](../tokens/design-tokens.json)の motion.wanderingLandscape。64地点の主経路・4か所の小径・7地点先への合流、視点高1.42、地平43%、遠近36単位、記事開示7.5単位は初期値であり、遮蔽制約と知覚品質を満たすため調整可能。旧wanderingWorld / wanderingFlowは互換用に保持する。詳細な実装手順と計測方法は[散策の実装計画](../docs/wandering-landscape-implementation.md)を参照する。Readerの実装・知覚評価は別の成果物であり、この規則追加だけでは完了しない。
+
+## 波際の洗練 — 物理的な余韻と知覚の穏やかさ
+
+波際では自分は動かず、世界の変化によって気づきが生まれる。抽象化するのは見た目であって、現象間の関係ではない。固定観察者、連続した水際、白波の形態、濡れの記憶、言葉の独立寿命を統合する。
+
+<section class="reference-example" aria-labelledby="shoreline-liminal"><h2 id="shoreline-liminal">乳白色の面と、疎らな泡が共存する水際</h2><svg viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="淡い青緑の水、斜めの柔らかな白波、濡れた砂、疎らな小さな泡。密集した閉曲線はない。" style="width:100%;height:auto"><defs><linearGradient id="liminal-water" x2=".5" y2="1"><stop stop-color="#8FAFA9"/><stop offset="1" stop-color="#CCD6C8"/></linearGradient><linearGradient id="liminal-foam" x2=".2" y2="1"><stop stop-color="#FAF8EE" stop-opacity=".08"/><stop offset="1" stop-color="#FAF8EE"/></linearGradient></defs><rect width="480" height="270" rx="10" fill="#EAE4D5"/><path d="M0 241C123 226 175 151 290 136S405 91 480 69V0H0Z" fill="#B9B8A7" opacity=".65"/><path d="M0 214C123 199 175 124 290 109S405 64 480 42V0H0Z" fill="url(#liminal-water)"/><g fill="none" stroke="#668C7C" opacity=".22" stroke-width=".8"><path d="M0 150Q133 120 244 66T480 5"/><path d="M0 104Q123 72 230 27"/></g><path d="M0 214Q56 207 111 176T230 127T350 90T480 42L480 34Q394 43 350 68T230 106T111 147T0 181Z" fill="url(#liminal-foam)"/><g fill="none" stroke="#FAF8EE" stroke-linecap="round"><path d="M0 211Q52 206 91 186M106 177Q156 145 208 133M234 123Q275 119 306 104M322 99Q393 66 436 55" stroke-width="1.8" opacity=".9"/><path d="M12 198Q57 192 96 166M156 139Q185 126 220 121M315 88Q344 74 376 66" stroke-width="1" opacity=".6"/></g><g fill="#FAF8EE" opacity=".7"><ellipse cx="23" cy="222" rx="3.6" ry="1.6"/><ellipse cx="38" cy="226" rx="1.7" ry="1"/><ellipse cx="75" cy="210" rx="2.5" ry="1.3"/><ellipse cx="139" cy="177" rx="3.3" ry="1.2"/><ellipse cx="184" cy="164" rx="1.8" ry=".8"/><ellipse cx="259" cy="132" rx="2" ry="1"/></g></svg><p class="example-reading">構図・造形の静止概念見本。色面の縁と疎らな泡を共存させる。集合体への不快感を保証するものではない。</p></section>
+
+## Liminal Presence — 境界における存在
+
+## VDS-WLD-135 — Liminal Field / 境界の領域
+
+必須：水・薄い水膜・濡れた地面・乾いた地面を幅のある連続領域として描く。
+
+## VDS-WLD-136 — Asymmetric Recurrence / 非対称な反復
+
+必須：寄せる時間と引く時間を異ならせ、シード付きの連続的な位相差と波ごとの振幅を持たせる。周期境界で飛ばない。
+
+## VDS-WLD-137 — Advancing and Receding / 到達と後退
+
+必須：沖の波頭、遡上、後退を異なる運動として扱い、同一の平行線列を一体で往復させない。
+
+## VDS-WLD-138 — Material Residue / 物理的余韻
+
+必須：濡れた地面と残留する泡は水の到達履歴を持ち、それぞれの時間定数で減衰する。
+
+## VDS-WLD-139 — Revealed Presence / 露出による気づき
+
+必須：自然な言葉の出現は直前に覆われ、その後露出した場所を起点とする。出現後のアンカーは固定し、波に追随させない。停止・軽減時の明示的アクセスは別経路として認める。
+
+## VDS-WLD-140 — Fixed Observer / 固定観察者
+
+必須：斜め下からの観察を維持し、真上からの地図や自動カメラ運動にしない。手前と奥で波線間隔・粒度を変える。
+
+## VDS-WLD-141 — Independent Timescales / 時間の独立
+
+必須：波、水膜、湿潤、泡、言葉の寿命は分離する。記事の抽選と自然現象の乱数列を分け、選択で波を起こさない。
+
+## VDS-WLD-142 — Unoccupied Duration / 空いた時間
+
+必須：白波が少ない波、言葉が現れない波を認める。待機・閲覧・収集を強制せず、何も起きない時間も体験とする。
+
+## Foam Morphogenesis — 白波の形態生成
+
+## VDS-WLD-143 — Emergent Whiteness / 局所的な白
+
+必須：白波は砕ける領域から生じる。白い均一線を常設しない。
+
+## VDS-WLD-144 — Variable Contour / 輪郭の変化
+
+必須：太さ・濃淡・途切れ・曲率に連続した変化を持たせる。
+
+## VDS-WLD-145 — Morphological Dissipation / 形態の消散
+
+必須：白の面積・連結性・筋の長さを変化させて消散し、均等なフェードだけにしない。
+
+## VDS-WLD-146 — Foam Advection / 泡の移流
+
+必須：波頭・泡・水の速度を分離し、泡は流れと拡散に従う。形をフレーム毎に再抽選しない。
+
+## VDS-WLD-147 — Residual Anchoring / 残留泡
+
+必須：水が引いた後に少数の泡や筋がその場に残り、独立して減衰する。
+
+## VDS-WLD-148 — Foam Perspective / 泡の遠近
+
+必須：近景は細部、遠景は細線・色面とし、細部を遠方へ均一に配置しない。
+
+## VDS-WLD-149 — Sparse Whiteness / 白の疎密
+
+必須：白波が生まれない静かな部分を設ける。白を画面全域に散布しない。
+
+## Selective Realism — 選択的な写実性
+
+## VDS-WLD-150 — Optical Continuity / 光学的連続性
+
+必須：水の厚みと濡れに応じて砂の色・反射・水の色を連続的に合成する。
+
+## VDS-WLD-151 — Porous Whiteness / 内部構造
+
+必須：白の内部に薄い筋・濃淡・少数の空洞を許容するが、密集した閉曲線を主役にしない。VDS-WLD-163〜168を優先する。
+
+## VDS-WLD-152 — Wet Surface Memory / 湿潤の記憶
+
+必須：砂の湿潤状態を水の到達履歴から更新し、乾燥に時間を持たせる。
+
+## VDS-WLD-153 — Differential Motion / 運動の差
+
+必須：波形・水膜・流れる泡・取り残された泡を異なる速度で表現する。
+
+## VDS-WLD-154 — Local Complexity / 局所的な複雑さ
+
+必須：細部は境界の一部に集中し、背景に静かな余白を残す。
+
+## VDS-WLD-155 — Selective Realism / 選択的写実
+
+必須：現象間の関係と時間の自然さを優先し、写実的な気泡や砂粒を全域で描写しない。
+
+## Foam Granularity — 泡の多階層粒度
+
+## VDS-WLD-156 — Hierarchical Granularity / 階層的粒度
+
+必須：群れ・空洞・個別泡・サブピクセルを異なるスケールとして扱う。
+
+## VDS-WLD-157 — Correlated Density / 密度との相関
+
+必須：粒度・配置・年齢・流速を共通の場に関連づけ、独立した点の一様散布にしない。
+
+## VDS-WLD-158 — Negative Space / 白の余白
+
+必須：白くない領域を造形する。開いた隙間を優先し、疎らな低コントラストの閉じた空洞も認める。
+
+## VDS-WLD-159 — Temporal Coarsening / 時間的な粒度変化
+
+必須：新しい密集泡から筋・少数の個別泡・薄い色面へ変化させる。
+
+## VDS-WLD-160 — Subpixel Integration / 微細泡の統合
+
+必須：識別できない粒度を乳白色の面へ統合し、画素のちらつきにしない。
+
+## VDS-WLD-161 — Granular Continuity / 粒度の連続性
+
+必須：解像度や距離の変化で泡の集合形状が突然置換されない。
+
+## VDS-WLD-162 — Selective Resolution / 選択的解像度
+
+必須：必要な近景だけに細部を持たせ、計算品質を下げても現象の時間・位置・意味を変えない。
+
+## Perceptual Comfort — 知覚的な心地よさ
+
+## VDS-WLD-163 — Perceptual Comfort / 知覚的な心地よさ
+
+必須：泡そのものは禁止しない。自然な粒度と長時間眺められる心地よさを両立する。集合体への不快感には個人差があるため数値のみで安全を宣言しない。
+
+## VDS-WLD-164 — Open Contour / 開いた輪郭
+
+必須：水流に沿う開いた筋を優先する。疎らな円形輪郭・少数の低コントラストの空洞は許容し、同質の閉曲線の密集反復・蜂の巣状の強い縁取りは避ける。
+
+## VDS-WLD-165 — Granular Integration / 密度による統合
+
+必須：密集部は白い色面、疎な部位は大小の個別泡として描く。粒や穴が主対象にならない。
+
+## VDS-WLD-166 — Soft Dissolution / 柔らかな消散
+
+必須：筋・粒・色面が異なる寿命でほどける。増殖、強い明滅、均質な粒の大量分裂を避ける。
+
+## VDS-WLD-167 — Contrast Restraint / 内部コントラスト
+
+必須：密度が高いほど泡内部の相対輝度差を抑える。1.3:1は初期評価目標で医学的閾値ではない。テキストの可読性は別に確保する。
+
+## VDS-WLD-168 — Perceptual Abstraction / 知覚上の抽象化
+
+必須：内部の精密な密度・粒度モデルと見える形を分離する。停止・軽減・狭幅・全画面と5/30/180/600秒でレビューし、人の評価により修正する。
+
+適用時は上記の知覚制約を白波・粒度の規則より優先する。正本は [motion.shorelineLiminal](../tokens/design-tokens.json)。従来のmotion.shorelineは保持し、当該モチーフだけを上書きする。初期値はデザイン検証用で、医学的安全基準・流体物理定数ではない。[詳細実装計画](../docs/shoreline-liminal-implementation.md)を参照。

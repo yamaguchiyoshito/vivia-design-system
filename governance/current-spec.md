@@ -1,6 +1,6 @@
 # 現在有効な仕様
 
-**vivia Design System：0.15.0。基準日：2026-12-12。** ブランドの基準版は`vivia-v0.4.18`、図解規格は`fig-design-system v0.1.0`。これらは異なる成果物の版であり、一つの番号へ統合しない。
+**vivia Design System：0.16.0。基準日：2026-12-12。** ブランドの基準版は`vivia-v0.4.18`、図解規格は`fig-design-system v0.1.0`。これらは異なる成果物の版であり、一つの番号へ統合しない。
 
 ## VDS-GOV-001 — 正本と適用範囲を分ける
 
@@ -106,3 +106,7 @@ Editorial System（LP）と Interface System（Quiet Instruments）を分ける�
 ## 0.15.0 — 風景の連続性
 
 [Landscape Continuity](../media/world-motifs.md)（VDS-WLD-127〜134）とmotion.wanderingLandscapeを追加。散策の構造を露出させない遮蔽、遠近・構図・材質・風景の緩急を規定。旧0.13.0の短い小径を置換するが、旧値と連続歩行の操作、他のモチーフ・認識の共鳴・FIGを維持する。[Reader実装計画](../docs/wandering-landscape-implementation.md)を追加する。実装は未実施。
+
+## 0.16.0 — 波際の洗練
+
+[Liminal Presence / Foam Morphogenesis / Selective Realism / Foam Granularity / Perceptual Comfort](../media/world-motifs.md)（VDS-WLD-135〜168）と motion.shorelineLiminal を追加。泡自体を禁止せず、密度依存の統合・疎密・低コントラスト・時間の独立を規定する。旧トークン、Landscape Continuity、既存モチーフ、FIGを保持する。[Reader実装計画](../docs/shoreline-liminal-implementation.md)の実装および知覚レビューは別途判定する。

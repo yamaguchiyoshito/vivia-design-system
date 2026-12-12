@@ -1,6 +1,6 @@
 # 操作するUIを制作する
 
-**規格版：0.15.0。指定：`artifact: ui`。** 検索、比較、選択、編集、保存など、利用者の行動を支える画面に適用する。
+**規格版：0.16.0。指定：`artifact: ui`。** 検索、比較、選択、編集、保存など、利用者の行動を支える画面に適用する。
 
 <section class="reference-example" aria-labelledby="ex-media-ui">
 <p class="sample-label">状態の見本 · 検索結果が0件のとき</p>
@@ -120,3 +120,7 @@ Pond Gazeの周縁には[Material Expression](../foundations/world-continuity.md
 ## Landscape Continuity / 風景の連続性
 
 [散策規則](world-motifs.md)（VDS-WLD-127〜134）は、構造の不可視性・自然な遮蔽・空気遠近法・景観のリズム・材質・静かな存在を規定する。Effortless Wanderingの操作を増やさず、散策専用の視点と描画を構成する。
+
+## Liminal Presence / 波際
+
+[波際の規則](world-motifs.md) VDS-WLD-135〜168。白波・湿潤・記事の時間を分離し、自然な泡の粒度を維持しながら密集反復を抑制する。
