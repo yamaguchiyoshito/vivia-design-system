@@ -1,6 +1,6 @@
 # World Continuity — 世界の連続性
 
-**規格版：0.11.0。適用：vivia.の世界観を表現するブランド・思索／探索UI・静止表現。** 共通参照として提供するが、世界観モチーフを設計・使用する場合に限り以下の規則を適用する。通常の業務UI、記事、FIGへ風景を強制しない。各ブランド・媒体の固有規則を維持する。
+**規格版：0.12.0。適用：vivia.の世界観を表現するブランド・思索／探索UI・静止表現。** 共通参照として提供するが、世界観モチーフを設計・使用する場合に限り以下の規則を適用する。通常の業務UI、記事、FIGへ風景を強制しない。各ブランド・媒体の固有規則を維持する。
 
 vivia.は知識を操作する道具であると同時に、知識の中に滞在するための環境である。異なるUIは同じ世界に対する異なる身体の置き方を提供する。世界の一貫性は機能や外観の同一性ではなく、現象の共存可能性によって成立する。
 
@@ -170,3 +170,46 @@ motif:
 ## 先在する世界の散策
 
 [Situated Wandering](../media/world-motifs.md)（VDS-WLD-113〜120）は、記事列ではなく先在する世界の探索としてWorld Continuityを具体化する。何も発見しない散策を認める。
+
+## Material Expression — 材質の表現
+
+周縁の自然物は写実的な素材画像ではなく、形・線・色面・外乱への応答から材質を感じさせる。Pond Gaze の Peripheral World（VDS-WLD-009〜014）を造形面で具体化する。初期構成、左右の領域、石の不変性、記事・操作・環境時間を保持する。他の世界観モチーフでは任意に適用する。
+
+<section class="reference-example" aria-labelledby="material-example">
+<h2 id="material-example">少ない線で、材質の違いを感じる</h2>
+<svg viewBox="0 0 360 156" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="先細りの枝と葉、筆のような草、不規則な三つの色面を持つ石、溶ける反射。教材用概念見本。" style="width:100%;height:auto">
+<defs><linearGradient id="material-water" x2="0" y2="1"><stop stop-color="#E7EDE1"/><stop offset="1" stop-color="#C7D8CB"/></linearGradient><radialGradient id="material-reflect"><stop stop-color="#46614C" stop-opacity=".13"/><stop offset="1" stop-color="#46614C" stop-opacity="0"/></radialGradient></defs>
+<rect width="360" height="156" rx="12" fill="url(#material-water)"/>
+<g transform="translate(6 0)" fill="#637B63" opacity=".7"><path d="M-7 0C19 6 34 20 42 40S49 65 64 82C49 68 44 58 40 41S18 9 -7 4Z"/><path d="M26 24Q43 11 60 19Q43 15 27 26Z"/><path d="M42 40Q57 33 73 47Q56 36 43 42Z"/><path d="M47 55Q36 66 39 76Q33 64 47 53Z"/></g>
+<g fill="#84977B" opacity=".67"><path d="M59 18Q68 7 78 19Q66 24 59 18Z"/><path d="M72 46Q77 34 91 50Q79 54 72 46Z"/><path d="M39 75Q27 68 34 57Q43 64 39 75Z"/><path d="M65 81Q78 75 85 91Q72 93 65 81Z"/></g>
+<g transform="translate(100 0)" fill="#718B73" opacity=".6"><path d="M9 144Q3 93 36 51Q11 97 12 144Z"/><path d="M20 144Q20 103 57 78Q26 109 23 144Z"/><path d="M30 144Q34 118 65 112Q41 125 33 144Z"/></g>
+<g transform="translate(184 0)"><path d="M4 112Q0 100 11 87L33 62Q54 52 74 72L94 91Q103 105 97 115Q49 131 4 112Z" fill="#A4B4A3" opacity=".82"/><path d="M11 87L33 62 52 59 71 75 37 79Z" fill="#C3CBB9" opacity=".88"/><path d="M4 112L37 79 65 96 56 121Z" fill="#91A394" opacity=".77"/><path d="M4 112Q49 131 97 115" stroke="#718B73" stroke-width=".65" fill="none" opacity=".55"/></g>
+<g transform="translate(290 0)"><ellipse cx="10" cy="66" rx="58" ry="13" fill="url(#material-reflect)"/><ellipse cx="6" cy="83" rx="46" ry="8" fill="url(#material-reflect)"/><ellipse cx="2" cy="103" rx="38" ry="7" fill="url(#material-reflect)"/></g>
+</svg><p>造形の差を示す静止見本。個々の自然物に新しい機能や意味を割り当てない。</p>
+</section>
+
+## VDS-WLD-015 — Organic Taper / 有機的な先細り
+
+必須：枝・草は根元から先端へ幅を連続的に減らす。均一な太さの線や同じ長さの筆跡を反復しない。先端のために読解面を広げない。
+
+## VDS-WLD-016 — Selective Contour / 選択的な輪郭
+
+必須：自然物の形状を完全な縁取りで説明せず、認識に必要な輪郭・葉脈・水際だけを残す。葉脈は細く、石の輪郭は一部に限る。光沢・強いアウトライン・過剰な質感ノイズを避ける。
+
+## VDS-WLD-017 — Suggestive Materiality / 示唆的な材質
+
+必須：枝は繊維を感じる先細り、葉と草は薄い色面、石は不規則な質量と2〜3の低彩度な色面で表現する。色数を増やして主対象と競合させない。静止時も材質差が読み取れること。
+
+## VDS-WLD-018 — Organic Clustering / 自然な疎密
+
+必須：葉・草の高さ、向き、間隔に違いを持たせ、まとまりと空白を残す。現在の枝・草・石の数・左右配置を維持し、形状の洗練をオブジェクトの増加で代替しない。構図は固定し再描画で乱数を引き直さない。
+
+## VDS-WLD-019 — Differential Response / 材質別の応答
+
+必須：同じ既存の風の状態を入力に、葉・草・枝の振幅と立ち上がりに差を設ける。葉が最も敏感、草は中間、枝は小さく遅い応答、石はゼロ。別の周期・発生源を作らない。風の包絡がゼロに戻ると全て静止姿勢へ連続的に戻る。停止・軽減モーション・全画面でも既存の規則を維持する。
+
+## VDS-WLD-020 — Soft Boundary / 溶ける境界
+
+必須：反射は水平方向に広がる淡い色面とし、周縁の内側へ自然に減衰して中央へ侵入しない。左右の境界を硬い矩形や枠線にしない。既存の光・色調以外の連続動作を加えない。
+
+正本は[トークン](../tokens/design-tokens.json)の motion.materialExpression。初期値は池の線画・色面と既存風への応答のみを変更する。Peripheral Worldの領域・物体数・知識データ、External Disturbanceの時刻、Epistemic Fragmentの顕在時間は変更しない。

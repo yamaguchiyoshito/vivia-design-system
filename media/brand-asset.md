@@ -1,6 +1,6 @@
 # ブランド素材を制作する
 
-**規格版：0.11.0。指定：`artifact: brand-asset`。** 表紙、OGP、サムネイル、アイコン、ブランドの思想を伝える静止素材に適用する。
+**規格版：0.12.0。指定：`artifact: brand-asset`。** 表紙、OGP、サムネイル、アイコン、ブランドの思想を伝える静止素材に適用する。
 
 <section class="reference-example" aria-labelledby="ex-media-brand-asset">
 <p class="sample-label">素材の見本 · 識別と思想表現</p>

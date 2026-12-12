@@ -1,6 +1,6 @@
 # モーションの現行規則
 
-**規格版：0.11.0。基準版：vivia-v0.4.18。** この文書は現在有効な条件を示す。旧仕様と採用理由は[決定履歴](../governance/decisions.md)へ分離する。
+**規格版：0.12.0。基準版：vivia-v0.4.18。** この文書は現在有効な条件を示す。旧仕様と採用理由は[決定履歴](../governance/decisions.md)へ分離する。
 
 
 <section class="reference-example" aria-labelledby="fnd-motion-heading">

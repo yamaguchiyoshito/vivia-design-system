@@ -1,6 +1,6 @@
 # Modes of Encounter — 邂逅の形式
 
-**規格版：0.11.0。適用：散策・波際・投瓶を使用するUI。** [World Continuity](../foundations/world-continuity.md)、[Quiet Instruments](ui.md)、[Ambient Temporality](../foundations/motion.md)の個別プロファイル。既存の地図・雨景・波紋・外乱を改変する条件ではない。記事ではなく、出会うまでの過程をデザインする。
+**規格版：0.12.0。適用：散策・波際・投瓶を使用するUI。** [World Continuity](../foundations/world-continuity.md)、[Quiet Instruments](ui.md)、[Ambient Temporality](../foundations/motion.md)の個別プロファイル。既存の地図・雨景・波紋・外乱を改変する条件ではない。記事ではなく、出会うまでの過程をデザインする。
 
 <section class="reference-example" aria-labelledby="encounter-views">
 <h2 id="encounter-views">同じ世界、異なる出会い</h2>

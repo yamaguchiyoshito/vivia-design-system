@@ -69,7 +69,7 @@ class ScopeTests(unittest.TestCase):
                 self.assertIn("適用外", checks[0])
         text = (ROOT / path).read_text(encoding="utf-8")
         self.assertEqual(re.findall(r"^## (VDS-WLD-\d{3}) —", text, re.M),
-                         [f"VDS-WLD-{i:03d}" for i in range(1, 15)])
+                         [f"VDS-WLD-{i:03d}" for i in range(1, 21)])
         self.assertNotIn("motif", read_json(ROOT / "schema/brief.schema.json")["properties"])
 
     def test_figure_opt_in_keeps_semantics_and_delivery_profile(self):
@@ -199,6 +199,18 @@ class IntegrityTests(unittest.TestCase):
         self.assertEqual(resolve_tokens("vivia")["roles"]["identity"], {"forest": "#192822", "ivory": "#F1EEE5"})
         self.assertEqual(source["primitives"]["accents"]["discovery"], "#B95740")
         self.assertEqual(resolve_tokens("vivia")["roles"]["atmosphere"]["accent"], "#D47C63")
+
+    def test_material_expression_tokens(self):
+        p = resolve_tokens("atlas")["motion"]["materialExpression"]
+        self.assertGreater(p["taper"]["rootWidthPx"], p["taper"]["tipWidthPx"])
+        self.assertEqual(p["contour"]["stonePlanes"], 3)
+        r = p["response"]
+        self.assertGreater(r["leaf"]["gain"], r["grass"]["gain"])
+        self.assertGreater(r["grass"]["gain"], r["branch"]["gain"])
+        self.assertEqual(r["stone"]["gain"], 0)
+        self.assertLess(r["leaf"]["onsetFraction"], r["branch"]["onsetFraction"])
+        self.assertEqual(p["geometry"], "preserve-peripheral-world")
+        self.assertEqual(p["reflection"]["innerAlpha"], 0)
 
     def test_peripheral_world_tokens(self):
         p = resolve_tokens("atlas")["motion"]["peripheralWorld"]

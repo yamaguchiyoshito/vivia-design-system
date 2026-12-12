@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.0 — 2026-12-12
+
+- Material Expression（VDS-WLD-015〜020）を追加。自然物の先細り・選択的輪郭・材質・疎密・風への差異応答・溶ける境界を規定。
+- motion.materialExpression、静止見本、レビュー条件、単体テストを追加。既存の構図・数値・Situated Wanderingは保持。ブリーフversionを0.12.0へ更新。
+
+
 ## 0.11.0 — 2026-12-12
 
 - Situated Wandering（VDS-WLD-113〜120）を追加し、散策の分岐・視線・空白・段階開示・目印・局所文脈・再訪を規定。

@@ -1,6 +1,6 @@
 # 文字と読める大きさ
 
-**規格版：0.11.0。適用：全媒体。**
+**規格版：0.12.0。適用：全媒体。**
 
 
 <section class="reference-example" aria-labelledby="fnd-type-heading">

@@ -1,6 +1,6 @@
 # 操作するUIを制作する
 
-**規格版：0.11.0。指定：`artifact: ui`。** 検索、比較、選択、編集、保存など、利用者の行動を支える画面に適用する。
+**規格版：0.12.0。指定：`artifact: ui`。** 検索、比較、選択、編集、保存など、利用者の行動を支える画面に適用する。
 
 <section class="reference-example" aria-labelledby="ex-media-ui">
 <p class="sample-label">状態の見本 · 検索結果が0件のとき</p>
@@ -104,3 +104,7 @@ Pond Gazeに周縁を採用する場合は[Peripheral World](../foundations/worl
 ## Situated Wandering / 先在する世界の散策
 
 散策の空間型は[Modes of Encounter](world-motifs.md)（VDS-WLD-113〜120）を適用。分岐、視線、空白、場所の記憶、局所文脈を設計する。波際・投瓶・波紋・地図へ強制しない。
+
+## 周縁の材質表現
+
+Pond Gazeの周縁には[Material Expression](../foundations/world-continuity.md)（VDS-WLD-015〜020）を適用できる。先細りの枝・草、選択的な輪郭、淡い面、自然な疎密、材質別の風への応答、溶ける反射を用いる。周縁の幅・数・配置・中央の余白と非道具性を維持する。

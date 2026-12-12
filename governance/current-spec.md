@@ -1,6 +1,6 @@
 # 現在有効な仕様
 
-**vivia Design System：0.11.0。基準日：2026-12-12。** ブランドの基準版は`vivia-v0.4.18`、図解規格は`fig-design-system v0.1.0`。これらは異なる成果物の版であり、一つの番号へ統合しない。
+**vivia Design System：0.12.0。基準日：2026-12-12。** ブランドの基準版は`vivia-v0.4.18`、図解規格は`fig-design-system v0.1.0`。これらは異なる成果物の版であり、一つの番号へ統合しない。
 
 ## VDS-GOV-001 — 正本と適用範囲を分ける
 
@@ -90,3 +90,7 @@ Editorial System（LP）と Interface System（Quiet Instruments）を分ける�
 ## 0.11.0 — 先在する世界の散策
 
 [Situated Wandering](../media/world-motifs.md)（VDS-WLD-113〜120）とmotion.wanderingWorldを追加。旧逐次抽選（WLD-106）を世界への事前配置と局所文脈に置換し、分岐・視線・疎密・場所の記憶を規定する。旧wanderingの数値は保持し、波紋・波際・投瓶・Peripheral World・既存資産・FIGを変更しない。
+
+## 0.12.0 — 材質の表現
+
+[Material Expression](../foundations/world-continuity.md)（VDS-WLD-015〜020）を追加。motion.materialExpressionは池の先細り、色面、材質別応答、溶ける反射を規定する。Situated Wanderingを含む既存規則とトークンを保持する。

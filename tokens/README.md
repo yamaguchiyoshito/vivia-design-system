@@ -78,3 +78,7 @@ motion.peripheralWorldは池の周縁の幅、枝・草・石・反射の表現�
 ## 0.11.0 — 先在する世界の散策
 
 motion.wanderingWorldは空間型の地形・分岐・視線・距離・密度の初期値。[個別規則](../media/world-motifs.md)を参照。旧wanderingの値および他プロファイルは不変。
+
+## 0.12.0 — 材質表現
+
+motion.materialExpressionは池の造形プロファイル。motion.peripheralWorldの配置を保持し、線の幅、同系色、少数の面、風への材質別応答、反射の境界を規定する。

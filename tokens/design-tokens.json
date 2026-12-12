@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "brand_baseline": "vivia-v0.4.18",
   "baseline_tokens_sha256": "8f60c6b52d711f331dd220189b182831ff3a8fb6b587a1a1894f2ddba8973c00",
   "status": "normative-runtime-source",
@@ -715,6 +715,66 @@
       "desktopMaxArticles": 6,
       "mobileMaxArticles": 4,
       "mobileBreakpoint": 540
+    },
+    "materialExpression": {
+      "scope": "interface.contemplative.pond-gaze",
+      "style": "botanical-ink-wash",
+      "taper": {
+        "rootWidthPx": 2.5,
+        "tipWidthPx": 0.18,
+        "twigRootWidthPx": 1.15,
+        "grassRootWidthPx": [
+          1.3,
+          3.6
+        ],
+        "samples": 24
+      },
+      "palette": {
+        "branch": "#637B63",
+        "leaf": "#84977B",
+        "leafLight": "#99AA8F",
+        "grass": "#718B73",
+        "grassLight": "#98AA91",
+        "stone": "#A4B4A3",
+        "stoneLight": "#C3CBB9",
+        "stoneShade": "#91A394",
+        "reflection": "#46614C"
+      },
+      "contour": {
+        "leafVeinPx": 0.45,
+        "stoneLinePx": 0.65,
+        "stonePlanes": 3
+      },
+      "response": {
+        "leaf": {
+          "gain": 1,
+          "onsetFraction": 0,
+          "maxRotationDeg": 19
+        },
+        "grass": {
+          "gain": 0.78,
+          "onsetFraction": 0.055,
+          "maxBendDeg": 13
+        },
+        "branch": {
+          "gain": 0.38,
+          "onsetFraction": 0.12,
+          "maxTipBendRatio": 0.095
+        },
+        "stone": {
+          "gain": 0,
+          "onsetFraction": 0
+        },
+        "onsetRampFraction": 0.18
+      },
+      "reflection": {
+        "bandsPerSide": 2,
+        "innerAlpha": 0,
+        "horizontalAspectMin": 1.25
+      },
+      "geometry": "preserve-peripheral-world",
+      "reducedMotion": "static-materials",
+      "semantic": "non-instrumental"
     }
   },
   "identity": {
