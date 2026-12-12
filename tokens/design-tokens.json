@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "brand_baseline": "vivia-v0.4.18",
   "baseline_tokens_sha256": "8f60c6b52d711f331dd220189b182831ff3a8fb6b587a1a1894f2ddba8973c00",
   "status": "normative-runtime-source",
@@ -366,6 +366,67 @@
       },
       "reducedMotion": "immediate-results",
       "history": "view-session"
+    },
+    "ephemeralPresence": {
+      "scope": "interface.contemplative.pond-gaze",
+      "projection": {
+        "baseDepth": 1.25,
+        "depthSlope": 0.55,
+        "horizontalScale": 1.65,
+        "verticalOrigin": 0.08,
+        "verticalSpan": 0.92,
+        "verticalScale": 0.7,
+        "minDenominator": 0.25
+      },
+      "timingSeconds": {
+        "initialAuto": 2.5,
+        "autoMin": 18,
+        "autoMax": 32,
+        "fadeIn": 2.3,
+        "hold": 4.8,
+        "fadeOut": 5.2,
+        "originDelay": 0.75,
+        "relatedDelay": 2.6,
+        "relatedStagger": 1.5,
+        "ringDuration": 12,
+        "ringDelay": 0.78,
+        "hint": 8,
+        "manualAutoGap": 7
+      },
+      "wave": {
+        "count": 4,
+        "widthMin": 0.5,
+        "widthMax": 0.95,
+        "widthBase": 0.62,
+        "widthDepthSlope": 0.35,
+        "alpha": 0.46,
+        "initialRadius": 0.012,
+        "radiusPerSecond": 0.032
+      },
+      "display": {
+        "desktopMax": 8,
+        "mobileMax": 5,
+        "mobileBreakpoint": 540,
+        "desktopRelated": 2,
+        "mobileRelated": 1,
+        "historyMax": 42,
+        "fontMin": 14,
+        "fontMax": 18
+      },
+      "environment": {
+        "topWarm": "#E7EDE1",
+        "topCool": "#E1ECE6",
+        "midWarm": "#DDE8DB",
+        "midCool": "#D8E7E1",
+        "bottomWarm": "#C7D8CB",
+        "bottomCool": "#C7DAD8",
+        "toneSeconds": 420,
+        "lightSeconds": 240,
+        "updateMs": 250
+      },
+      "history": "view-session",
+      "reducedMotion": "static-words",
+      "semantic": "sample-direct-neighbors"
     }
   },
   "identity": {

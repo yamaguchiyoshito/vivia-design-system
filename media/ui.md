@@ -1,6 +1,6 @@
 # 操作するUIを制作する
 
-**規格版：0.4.0。指定：`artifact: ui`。** 検索、比較、選択、編集、保存など、利用者の行動を支える画面に適用する。
+**規格版：0.5.0。指定：`artifact: ui`。** 検索、比較、選択、編集、保存など、利用者の行動を支える画面に適用する。
 
 <section class="reference-example" aria-labelledby="ex-media-ui">
 <p class="sample-label">状態の見本 · 検索結果が0件のとき</p>
@@ -76,3 +76,7 @@ Environment層は分単位の自律した時間を持てる。Instrument層の�
 ## 認識の伝播を持つ思索・探索型UI
 
 波紋等のUIでは[Epistemic Propagation](../foundations/information.md)（VDS-EPI-101〜108）を適用する。環境・物理演出と接続根拠を分け、現象終了後も記事と経路を残す。停止・軽減・スキップでも候補を失わない。波紋の環境時間にはVDS-MOT-101〜108を適用する。
+
+## 池の視線と儚い顕在性
+
+思索型の波紋には[Pond Gaze / Ephemeral Presence](../foundations/information.md)（VDS-EPI-109〜116）を適用する。水面・線画・明朝の言葉を中心に、直接操作と自律着水を共存させる。常設の説明パネルを置かず、選択で定着・根拠・元記事へ、余韻のアイコンで再発見へ進める。

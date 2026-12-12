@@ -1,6 +1,6 @@
 # トークンの正本と出力
 
-`baseline-v0.4.18.json` は、受領した `vivia-v0.4.18/rules/tokens.json` の変更していない写しです。`design-tokens.json` は、その値を制作時の役割へ割り当てる v0.4.0 の正本です。基準ファイルの SHA-256 を保持し、基準の4ブランドの値が変わっていないことを `scripts/check.py` で確認します。
+`baseline-v0.4.18.json` は、受領した `vivia-v0.4.18/rules/tokens.json` の変更していない写しです。`design-tokens.json` は、その値を制作時の役割へ割り当てる v0.5.0 の正本です。基準ファイルの SHA-256 を保持し、基準の4ブランドの値が変わっていないことを `scripts/check.py` で確認します。
 
 ## 値と意味を分ける
 
@@ -54,3 +54,7 @@ motion.ambientEnvironment は思索型UI向けのJS/Canvas用の値。resolveで
 ## 0.4.0 — 認識の伝播
 
 motion.epistemicPropagationはJS/Canvas用の規範値。最大2起点、2リンク先、共通直接接続、顕在化時間、表示上限、軽減モーションの結果保持を定義する。resolveで取得できる。水面の距離は関係の尺度ではない。
+
+## 0.5.0 — 池の視線
+
+motion.ephemeralPresenceは波紋の思索型プロファイル用の値。透視投影と逆投影、細線、顕在化・滞在・減衰、着水間隔、同時表示数、環境の色調を定義する。従来のmotion.epistemicPropagationは一覧型伝播として保持。

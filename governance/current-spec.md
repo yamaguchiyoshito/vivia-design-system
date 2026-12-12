@@ -1,6 +1,6 @@
 # 現在有効な仕様
 
-**vivia Design System：0.4.0。基準日：2026-12-12。** ブランドの基準版は`vivia-v0.4.18`、図解規格は`fig-design-system v0.1.0`。これらは異なる成果物の版であり、一つの番号へ統合しない。
+**vivia Design System：0.5.0。基準日：2026-12-12。** ブランドの基準版は`vivia-v0.4.18`、図解規格は`fig-design-system v0.1.0`。これらは異なる成果物の版であり、一つの番号へ統合しない。
 
 ## VDS-GOV-001 — 正本と適用範囲を分ける
 
@@ -62,3 +62,7 @@ Editorial System（LP）と Interface System（Quiet Instruments）を分ける�
 ## 0.4.0 — 認識の伝播
 
 波紋を作例として、[Epistemic Propagation](../foundations/information.md)を規範化する。motion.epistemicPropagationは探索深さ、顕在化時間、波の描画、表示上限を定義する。環境時間と物理演出は関係の根拠から独立する。既存のブランド、FIG、環境時間の値は不変。
+
+## 0.5.0 — 池の視線と儚い顕在性
+
+[ VDS-EPI-109〜116 ](../foundations/information.md)を追加し、保持と常時表示を分離する。EPI-102〜105の適用範囲を明確化。motion.ephemeralPresenceは思索型波紋の投影、線幅、時間、表示数、余韻を定義する。既存の一覧型伝播・LP・環境時間の規範値は保持する。

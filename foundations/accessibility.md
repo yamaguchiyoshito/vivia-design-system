@@ -1,6 +1,6 @@
 # 読解と操作へのアクセス
 
-**規格版：0.4.0。適用：全媒体。**
+**規格版：0.5.0。適用：全媒体。**
 
 
 <section class="reference-example" aria-labelledby="fnd-access-heading">

@@ -93,7 +93,7 @@ def build_cover(story: dict) -> None:
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="cover-title cover-desc">
 <title id="cover-title">{html.escape(story["title"])} — vivia.</title>
 <desc id="cover-desc">濃いForestの背景に、断片のあいだに、問いを置く。という見出し。右側に採用済みB01-R1思想シンボル。ノートを観測し比較して表現する教材の表紙。シンボルの点はデータを表さない。</desc>
-<metadata>vivia Design System 0.4.0; brand baseline vivia-v0.4.18; story notes-to-expression; original assets/brand/concept-symbol-ivory.svg; sha256 {digest}; size 1200x630; safe area 64px.</metadata>
+<metadata>vivia Design System 0.5.0; brand baseline vivia-v0.4.18; story notes-to-expression; original assets/brand/concept-symbol-ivory.svg; sha256 {digest}; size 1200x630; safe area 64px.</metadata>
 <rect width="1200" height="630" fill="#192822"/>
 <g fill="none" stroke="#526050" stroke-width="1" opacity="0.40" aria-hidden="true">
 <ellipse cx="1138" cy="361" rx="270" ry="362" transform="rotate(21 1138 361)"/>
