@@ -1,6 +1,6 @@
 # Webサイトを制作する
 
-**規格版：0.8.0。指定：`artifact: website`。** ブランドを体験し、記事・機能・詳細へ進むサイトに適用する。長文の読解は[記事](article.md)、継続的な操作は[UI](ui.md)も参照する。
+**規格版：0.9.0。指定：`artifact: website`。** ブランドを体験し、記事・機能・詳細へ進むサイトに適用する。長文の読解は[記事](article.md)、継続的な操作は[UI](ui.md)も参照する。
 
 <section class="reference-example" aria-labelledby="ex-media-website">
 <p class="sample-label">構成見本 · Webの入口</p>

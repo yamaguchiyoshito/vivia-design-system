@@ -49,7 +49,7 @@ class ScopeTests(unittest.TestCase):
         self.assertEqual(Path(resolved["reference_root"]), ROOT)
         paths = [entry["path"] for entry in resolved["references"]]
         self.assertEqual([path for path in paths if path.startswith("brands/")], ["brands/atlas.md"])
-        self.assertEqual([path for path in paths if path.startswith("media/")], ["media/ui.md"])
+        self.assertEqual([path for path in paths if path.startswith("media/")], ["media/ui.md", "media/world-motifs.md"])
         self.assertEqual([path for path in paths if path.startswith("recipes/")], ["recipes/connect.md"])
         self.assertFalse(any(path.startswith("integrations/") for path in paths))
         self.assertNotIn("figure", resolved)
@@ -63,7 +63,7 @@ class ScopeTests(unittest.TestCase):
             with self.subTest(brand=brand):
                 resolved = resolve_brief(brief(brand=brand))
                 self.assertIn(path, [entry["path"] for entry in resolved["references"]])
-                checks = [v for v in resolved["review_checklist"] if "VDS-WLD" in v]
+                checks = [v for v in resolved["review_checklist"] if "VDS-WLD-001" in v]
                 self.assertEqual(len(checks), 1)
                 self.assertIn("世界観モチーフを使う場合", checks[0])
                 self.assertIn("適用外", checks[0])
@@ -209,6 +209,19 @@ class IntegrityTests(unittest.TestCase):
         self.assertEqual(p["display"]["desktopMax"], 3)
         self.assertEqual(p["display"]["mobileMax"], 2)
         self.assertEqual(p["identity"], "article-id-and-fragment-location")
+
+    def test_modes_of_encounter(self):
+        import re
+        path = "media/world-motifs.md"
+        result = resolve_brief(brief())
+        self.assertIn(path, [r["path"] for r in result["references"]])
+        self.assertTrue(any("VDS-WLD-101" in r for r in result["review_checklist"]))
+        self.assertEqual(re.findall(r"^## (VDS-WLD-\d{3}) —", (ROOT / path).read_text(encoding="utf-8"), re.M),
+                         [f"VDS-WLD-{i:03d}" for i in range(101, 113)])
+        motion = resolve_tokens("atlas")["motion"]
+        self.assertEqual(motion["wandering"]["settleMaxMs"], 250)
+        self.assertEqual(motion["shoreline"]["historyMax"], 42)
+        self.assertEqual(motion["bottleArrival"]["maxConcurrent"], 1)
 
     def test_external_disturbance_tokens(self):
         p = resolve_tokens("atlas")["motion"]["externalDisturbance"]

@@ -1,6 +1,6 @@
 # 情報の構造と読む順序
 
-**規格版：0.8.0。適用：情報を伝える画面・記事・文書・スライド。**
+**規格版：0.9.0。適用：情報を伝える画面・記事・文書・スライド。**
 
 
 <section class="reference-example" aria-labelledby="fnd-information-heading">

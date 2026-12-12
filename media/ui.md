@@ -1,6 +1,6 @@
 # 操作するUIを制作する
 
-**規格版：0.8.0。指定：`artifact: ui`。** 検索、比較、選択、編集、保存など、利用者の行動を支える画面に適用する。
+**規格版：0.9.0。指定：`artifact: ui`。** 検索、比較、選択、編集、保存など、利用者の行動を支える画面に適用する。
 
 <section class="reference-example" aria-labelledby="ex-media-ui">
 <p class="sample-label">状態の見本 · 検索結果が0件のとき</p>
@@ -92,3 +92,7 @@ VDS-WLD-006の具体化として、Pond Gazeでは[External Disturbance](../foun
 ## 思考の切片を持つ思索型UI
 
 切片型の波紋には[Epistemic Fragment](../foundations/information.md)（VDS-EPI-117〜123）を適用する。本文の一文を先に見せ、出典を選択時に開く。原文性、切片単位の余韻、文章量に応じた顕在時間、少数表示、軽減時の可読性を維持する。
+
+## Modes of Encounter / 邂逅の形式
+
+散策は探索と局所的な思索、波際と投瓶は思索型。[個別UI規則](world-motifs.md)（VDS-WLD-101〜112）を適用する。既存の地図・道筋・波紋・外乱を置換しない。原文の切片を使う場合はEpistemic Fragmentを併用する。

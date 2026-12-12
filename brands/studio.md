@@ -1,6 +1,6 @@
 # studio. — 思考に、形を与える
 
-**規格版：0.8.0。基準版：vivia-v0.4.18。** `brand: studio` に適用する。
+**規格版：0.9.0。基準版：vivia-v0.4.18。** `brand: studio` に適用する。
 
 <section class="reference-example" aria-labelledby="ex-brand-studio">
 <p class="sample-label">表現見本 · 制作と再利用</p>

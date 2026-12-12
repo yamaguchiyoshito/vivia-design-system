@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0 — 2026-12-12
+
+- Modes of Encounter（VDS-WLD-101〜112）を追加。散策・波際・投瓶の主体性・空間・時間・回復可能性を規定。
+- motion.wandering / shoreline / bottleArrival、概念見本、制作・レビューSkill、参照解決、テストを追加。Epistemic Fragmentと既存値、ブランド資産、FIG固定版は保持。
+- ブリーフのversionを0.9.0に更新する。Reader本体は別リポジトリで実装・検証する。
+
 ## 0.8.0 — 2026-12-12
 
 - Epistemic Fragment（VDS-EPI-117〜123）を追加。原文の一文、同一記事の可変提示、出典、読解時間、少数表示を規範化。

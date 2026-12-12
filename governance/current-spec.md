@@ -1,6 +1,6 @@
 # 現在有効な仕様
 
-**vivia Design System：0.8.0。基準日：2026-12-12。** ブランドの基準版は`vivia-v0.4.18`、図解規格は`fig-design-system v0.1.0`。これらは異なる成果物の版であり、一つの番号へ統合しない。
+**vivia Design System：0.9.0。基準日：2026-12-12。** ブランドの基準版は`vivia-v0.4.18`、図解規格は`fig-design-system v0.1.0`。これらは異なる成果物の版であり、一つの番号へ統合しない。
 
 ## VDS-GOV-001 — 正本と適用範囲を分ける
 
@@ -78,3 +78,7 @@ Editorial System（LP）と Interface System（Quiet Instruments）を分ける�
 ## 0.8.0 — 思考の切片
 
 [Epistemic Fragment](../foundations/information.md)（VDS-EPI-117〜123）を追加。原文の切片と記事の同一性、文脈の遅延開示、読解時間、少数表示を規範化する。motion.epistemicFragmentは思索型の任意プロファイルで、既存のPond Gaze・環境・外乱トークンは保持する。
+
+## 0.9.0 — 邂逅の形式
+
+[Modes of Encounter](../media/world-motifs.md)（VDS-WLD-101〜112）と motion.wandering / shoreline / bottleArrival を追加。散策・波際・投瓶の主体性、時間、状態、記事選択と復帰を規定。既存のWorld Continuity、Epistemic Fragment、波紋・外乱・FIG・トークン値は維持。

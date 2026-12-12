@@ -7,7 +7,7 @@ description: viviaのWeb・UI・記事・文書・スライド・ブランド素
 ## 対象を確定する
 
 1. 対象の編集ソース、実際の表示、制作ブリーフを読む。既存の依頼からブランド・成果物・出力先を決め、分かる条件を再質問しない。
-2. [現在有効な規則](../../governance/current-spec.md)を読み、基準版vivia-v0.4.18と体系0.8.0を確認する。ユーザーによる明示的な変更がある場合は採用条件として記録する。
+2. [現在有効な規則](../../governance/current-spec.md)を読み、基準版vivia-v0.4.18と体系0.9.0を確認する。ユーザーによる明示的な変更がある場合は採用条件として記録する。
 3. ブリーフがあれば`python scripts/design.py resolve brief.json --output resolved.json`を実行し、必要な規則・資産・検査を特定する。コード実行ができなければ[選択ガイド](../../docs/getting-started.md)を用い、機械検査は未実施とする。
 4. [共通原則](../../foundations/principles.md)、[表現の役割](../../foundations/visual-roles.md)、該当する[ブランド](../../brands/vivia.md)と媒体だけを読む。全制作物に図解の囲い・矢印規則を適用しない。
 
@@ -39,30 +39,34 @@ description: viviaのWeb・UI・記事・文書・スライド・ブランド素
 
 人間向けの参照資料では、[図説と具体例](../../docs/visual-guide.md)と照合し、抽象的な説明だけで実際の適用形を読者に推測させていないか確認する。
 
-## Editorial / Interface (0.8.0)
+## Editorial / Interface (0.9.0)
 
 LPはEditorial System、操作するUIはQuiet Instrumentsを適用する。認識対象（明朝）・認識手段（ゴシック）・認識尺度（等幅数字）を区別し、systems.editorial / systems.interfaceを正本にする。試読・雨景の本文は明朝を維持する。UIの曲率・余白・状態・44px操作領域を確認し、実表示の未検証を明記する。
 
-## Ambient Temporality (0.8.0)
+## Ambient Temporality (0.9.0)
 
 思索型UIの環境時間はVDS-MOT-101〜108と motion.ambientEnvironmentを参照。前景の速度・操作と独立させ、固定地形・連続揺らぎ・停止と非表示・軽減モーションを確認する。画素差と知覚評価は区別する。
 
-## Epistemic Propagation (0.8.0)
+## Epistemic Propagation (0.9.0)
 
 認識の伝播を扱うUIではVDS-EPI-101〜108とmotion.epistemicPropagationを参照し、関係の根拠・顕在化・物理演出を分離する。方向、探索上限、積集合、余韻、再起点化、軽減モーションを確認する。
 
-## Pond Gaze / Ephemeral Presence (0.8.0)
+## Pond Gaze / Ephemeral Presence (0.9.0)
 
 思索型の波紋にはVDS-EPI-109〜116とmotion.ephemeralPresenceを参照する。静かな池の視点、線画、能動・自律着水、言葉の顕在と消失、定着、必要時の根拠と余韻の再発見を確認する。常時表示と情報の保持を区別し、軽減モーション・停止・キーボードでもアクセスを維持する。
 
-## World Continuity (0.8.0)
+## World Continuity (0.9.0)
 
 世界観モチーフを使用する場合は[World Continuity](../../foundations/world-continuity.md)（VDS-WLD-001〜008）を参照し、共存可能性、視点の独立、認識のスケール、意味の疎結合、元記事の不変性、非線形性、静けさ、拡張可能性を確認する。世界観の暗示を理由に操作・根拠・出典を隠さない。現象を機能と誤認させない。静止見本の確認と動作検証を分け、未実装・未検証は not_tested、モチーフを使わない成果物は not_applicable とする。
 
-## External Disturbance (0.8.0)
+## External Disturbance (0.9.0)
 
 外乱を採用する思索型UIにはVDS-MOT-109〜115とmotion.externalDisturbanceを参照する。風は観察者の周囲、遠方波は視界の外、漂流物は水面、水面下の存在は見えない深さ。希少性、静寂、記事と操作の非干渉、停止と軽減を確認する。外乱を推薦や関係の尺度にしない。
 
-## Epistemic Fragment (0.8.0)
+## Epistemic Fragment (0.9.0)
 
 切片型思索UIではVDS-EPI-117〜123とmotion.epistemicFragmentを参照する。原文の完結文、位置・出典、同一記事からの可変提示、切片単位の余韻、文章量に応じた時間、少数表示を確認する。抽出品質と読解時間の知覚評価を自動検査と区別する。
+
+## Modes of Encounter (0.9.0)
+
+[Modes of Encounter](../../media/world-motifs.md)の逆移動、余韻、封入ID、待機不要、停止・軽減・キーボード、元記事、データ欠落と回帰を確認する。未実施は not_tested。
