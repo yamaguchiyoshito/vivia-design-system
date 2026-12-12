@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.0 — 2026-12-12
+
+- Effortless Wandering（VDS-WLD-121〜126）を追加。連続前進、任意の寄り道、疎な分岐、操作の一貫性、風景内の誘い、最小限の操作を規定。
+- WLD-114の分岐停止を置換。motion.wanderingFlowを追加し、旧トークンとMaterial Expression等は維持。
+- ブリーフversionを0.13.0へ更新。Readerは別リポジトリで実装・検証。
+
 ## 0.12.0 — 2026-12-12
 
 - Material Expression（VDS-WLD-015〜020）を追加。自然物の先細り・選択的輪郭・材質・疎密・風への差異応答・溶ける境界を規定。

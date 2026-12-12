@@ -240,12 +240,17 @@ class IntegrityTests(unittest.TestCase):
         self.assertIn(path, [r["path"] for r in result["references"]])
         self.assertTrue(any("VDS-WLD-101" in r for r in result["review_checklist"]))
         self.assertEqual(re.findall(r"^## (VDS-WLD-\d{3}) —", (ROOT / path).read_text(encoding="utf-8"), re.M),
-                         [f"VDS-WLD-{i:03d}" for i in range(101, 121)])
+                         [f"VDS-WLD-{i:03d}" for i in range(101, 127)])
         motion = resolve_tokens("atlas")["motion"]
         self.assertEqual(motion["wandering"]["settleMaxMs"], 250)
         self.assertEqual(motion["wanderingWorld"]["gridSize"], 9)
         self.assertEqual(motion["wanderingWorld"]["lookMaxDeg"], 60)
         self.assertEqual(motion["wanderingWorld"]["quietEdgeFraction"], 0.38)
+        flow = motion["wanderingFlow"]
+        self.assertFalse(flow["junctionStop"])
+        self.assertEqual(flow["maxOutgoingAlternatives"], 1)
+        self.assertEqual(flow["maxVisibleChoices"], 1)
+        self.assertTrue(any("VDS-WLD-121" in r for r in result["review_checklist"]))
         self.assertTrue(any("VDS-WLD-113" in r for r in result["review_checklist"]))
         self.assertEqual(motion["shoreline"]["historyMax"], 42)
         self.assertEqual(motion["bottleArrival"]["maxConcurrent"], 1)

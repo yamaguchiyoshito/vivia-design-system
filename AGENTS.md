@@ -18,18 +18,22 @@
 
 Python 3.11以上。JSONを正本とし、Markdownは人間とAIが同じ文書を参照する。site/、dist/、build/は生成物。既存FIGリポジトリとvivia基準版は変更しない。外部解析サービスやCDNに依存しない閲覧サイトを作る。
 
-## Editorial / Interface (0.12.0)
+## Editorial / Interface (0.13.0)
 
 LPはEditorial System、操作するUIはQuiet Instrumentsを適用する。認識対象（明朝）・認識手段（ゴシック）・認識尺度（等幅数字）を区別し、systems.editorial / systems.interfaceを正本にする。試読・雨景の本文は明朝を維持する。UIの曲率・余白・状態・44px操作領域を確認し、実表示の未検証を明記する。
 
-## World Continuity (0.12.0)
+## World Continuity (0.13.0)
 
 世界観モチーフを扱う場合は[世界の連続性](foundations/world-continuity.md)（VDS-WLD-001〜008）を読む。空間・時間・身体・主体性を独立に扱い、風景の共存と知識の実接続を分離する。固定順序や海洋テーマを強制しない。元記事と根拠へ戻れるようにする。通常の成果物は適用外。
 
-## Modes of Encounter (0.12.0)
+## Modes of Encounter (0.13.0)
 
 散策・波際・投瓶は[個別UI規則](media/world-motifs.md)とmotion.wandering / shoreline / bottleArrivalを読む。主体性、出典、回復、停止を区別する。
 
-## Situated Wandering (0.12.0)
+## Situated Wandering (0.13.0)
 
 散策は[個別規則](media/world-motifs.md) VDS-WLD-113〜120 と motion.wanderingWorld を読む。先在する世界、分岐、視線、空白、場所の記憶を維持する。
+
+## Effortless Wandering (0.13.0)
+
+散策は[個別規則](media/world-motifs.md) VDS-WLD-121〜126 と motion.wanderingFlow を優先する。分岐で歩行を止めず、小径の誘いを一つに絞る。
