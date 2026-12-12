@@ -200,6 +200,16 @@ class IntegrityTests(unittest.TestCase):
         self.assertEqual(source["primitives"]["accents"]["discovery"], "#B95740")
         self.assertEqual(resolve_tokens("vivia")["roles"]["atmosphere"]["accent"], "#D47C63")
 
+    def test_epistemic_fragment_tokens(self):
+        p = resolve_tokens("atlas")["motion"]["epistemicFragment"]
+        self.assertEqual(p["selection"]["sourcePriority"], ["stored-body", "stored-excerpt"])
+        self.assertEqual(p["selection"]["fallback"], "skip")
+        self.assertLessEqual(p["selection"]["minChars"], p["selection"]["maxChars"])
+        self.assertEqual(p["timingSeconds"]["charsPerSecond"], 6)
+        self.assertEqual(p["display"]["desktopMax"], 3)
+        self.assertEqual(p["display"]["mobileMax"], 2)
+        self.assertEqual(p["identity"], "article-id-and-fragment-location")
+
     def test_external_disturbance_tokens(self):
         p = resolve_tokens("atlas")["motion"]["externalDisturbance"]
         self.assertEqual(p["maxConcurrent"], 1)

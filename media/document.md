@@ -1,6 +1,6 @@
 # 文書・報告書を制作する
 
-**規格版：0.7.0。指定：`artifact: document`。** 報告、提案、設計資料、比較資料、手順書に適用する。
+**規格版：0.8.0。指定：`artifact: document`。** 報告、提案、設計資料、比較資料、手順書に適用する。
 
 <section class="reference-example" aria-labelledby="ex-media-document">
 <p class="sample-label">文書の見本 · 判断と根拠</p>

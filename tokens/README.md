@@ -1,6 +1,6 @@
 # トークンの正本と出力
 
-`baseline-v0.4.18.json` は、受領した `vivia-v0.4.18/rules/tokens.json` の変更していない写しです。`design-tokens.json` は、その値を制作時の役割へ割り当てる v0.7.0 の正本です。基準ファイルの SHA-256 を保持し、基準の4ブランドの値が変わっていないことを `scripts/check.py` で確認します。
+`baseline-v0.4.18.json` は、受領した `vivia-v0.4.18/rules/tokens.json` の変更していない写しです。`design-tokens.json` は、その値を制作時の役割へ割り当てる v0.8.0 の正本です。基準ファイルの SHA-256 を保持し、基準の4ブランドの値が変わっていないことを `scripts/check.py` で確認します。
 
 ## 値と意味を分ける
 
@@ -62,3 +62,7 @@ motion.ephemeralPresenceは波紋の思索型プロファイル用の値。透�
 ## 0.7.0 — 外乱
 
 motion.externalDisturbanceはPond Gazeの独立した外乱の間隔・継続・空間層・最大同時数・静寂・線幅等を定義する。発生可能間隔と実際の間隔を区別する。物理層のみで、記事や接続には対応しない。
+
+## 0.8.0 — 思考の切片
+
+motion.epistemicFragmentは原文候補の文字数、出典種別、顕在化・文字数に応じた滞在・消失、少数表示、切片単位の履歴を定義する。Ephemeral Presenceの既存値は維持する。

@@ -4,7 +4,7 @@
 
 vivia-v0.4.18を基準に、Web、UI、記事、文書、HTMLスライド、ブランド素材を制作する共通規格です。ブランド・成果物・出力先を別々に指定し、人間とAIが同じ正本を参照します。図解はFIG Design System v0.1.0へ接続します。
 
-**体系版 0.7.0 / ブランド基準 vivia-v0.4.18 / FIG規格 0.1.0。**
+**体系版 0.8.0 / ブランド基準 vivia-v0.4.18 / FIG規格 0.1.0。**
 
 [閲覧サイト](https://yamaguchiyoshito.github.io/vivia-design-system/) · [配布版](https://github.com/yamaguchiyoshito/vivia-design-system/releases) · [利用開始](docs/getting-started.md)
 
@@ -44,6 +44,10 @@ Editorial System（LP）と Interface System（Quiet Instruments）を分離す�
 
 [External Disturbance](foundations/motion.md)（VDS-MOT-109〜115）は、World Continuityの非道具的な存在を思索型UIで具体化する。風・遠方波・漂流物・水面下の存在、希少性と静寂を扱う。
 
+## 思考の切片
+
+[Epistemic Fragment](foundations/information.md)（VDS-EPI-117〜123）は、原文の一文との出会い、可変の現れ、遅延する文脈、読解時間と少数表示を扱う。
+
 ## 共通化すること
 
 規則は「情報の説明」「操作」「ブランド識別」「雰囲気」の役割を区別します。図の関係線、UIの境界、思想シンボルを同じ意味で扱いません。採用済みのロゴ資産は原本を使い、意味・座標・半径・比率を変えずに配置します。
@@ -76,7 +80,7 @@ macOSではGraphvizとPandocを既存のパッケージ管理から導入し、�
 
 ## 実装範囲
 
-| 領域 | 0.7.0 |
+| 領域 | 0.8.0 |
 | --- | --- |
 | 規格 | 共通原則、4ブランド、7成果物、6制作パターン |
 | 制作条件 | JSON/YAMLブリーフの検査、適用規則・トークン・資産・検査項目の解決 |
@@ -86,7 +90,7 @@ macOSではGraphvizとPandocを既存のパッケージ管理から導入し、�
 | 図解 | 固定FIG規格とオフラインの検査・SVG/Mermaid/表生成 |
 | 配布 | 閲覧サイト、参照Markdown、制作・レビューの自己完結Skill |
 
-PPTX・動画・印刷入稿データの専用自動生成は0.7.0の対象外です。HTMLスライドは編集可能なソースと印刷用表示を提供します。制作条件を解決するCLIは、任意の依頼から完成デザインを自動生成するAI本体ではありません。各AIが規格と素材を参照して制作し、実際の表示を確認します。
+PPTX・動画・印刷入稿データの専用自動生成は0.8.0の対象外です。HTMLスライドは編集可能なソースと印刷用表示を提供します。制作条件を解決するCLIは、任意の依頼から完成デザインを自動生成するAI本体ではありません。各AIが規格と素材を参照して制作し、実際の表示を確認します。
 
 ## 基準版と更新
 

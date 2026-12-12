@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "brand_baseline": "vivia-v0.4.18",
   "baseline_tokens_sha256": "8f60c6b52d711f331dd220189b182831ff3a8fb6b587a1a1894f2ddba8973c00",
   "status": "normative-runtime-source",
@@ -506,6 +506,41 @@
       "audio": "none",
       "reducedMotion": "no-disturbance",
       "scheduler": "per-motif-eligibility-after-end-with-global-quiet-gap"
+    },
+    "epistemicFragment": {
+      "scope": "interface.contemplative.fragment",
+      "selection": {
+        "minChars": 18,
+        "maxChars": 60,
+        "unit": "unicode-code-point",
+        "sourcePriority": [
+          "stored-body",
+          "stored-excerpt"
+        ],
+        "fallback": "skip",
+        "completeSentence": true,
+        "avoidRecent": 7
+      },
+      "timingSeconds": {
+        "fadeIn": 2.3,
+        "minHold": 4.8,
+        "charsPerSecond": 6,
+        "fadeOut": 5.2
+      },
+      "display": {
+        "desktopMax": 3,
+        "mobileMax": 2,
+        "mobileBreakpoint": 540,
+        "desktopRelated": 2,
+        "mobileRelated": 1,
+        "desktopWidthPx": 340,
+        "mobileWidthRatio": 0.78,
+        "historyMax": 42
+      },
+      "identity": "article-id-and-fragment-location",
+      "history": "view-session",
+      "reducedMotion": "static-fragments",
+      "semantic": "article-links-not-sentence-links"
     }
   },
   "identity": {

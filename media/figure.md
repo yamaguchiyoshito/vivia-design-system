@@ -1,6 +1,6 @@
 # 図解と数値表現を制作する
 
-**規格版：0.7.0。指定：`artifact: figure`。** 他媒体内にFIGを置く場合も適用する。
+**規格版：0.8.0。指定：`artifact: figure`。** 他媒体内にFIGを置く場合も適用する。
 
 <section class="reference-example" aria-labelledby="ex-media-figure">
 <p class="sample-label">完成図の読み方 · 型と関係</p>

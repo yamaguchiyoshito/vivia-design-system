@@ -1,6 +1,6 @@
 # 操作するUIを制作する
 
-**規格版：0.7.0。指定：`artifact: ui`。** 検索、比較、選択、編集、保存など、利用者の行動を支える画面に適用する。
+**規格版：0.8.0。指定：`artifact: ui`。** 検索、比較、選択、編集、保存など、利用者の行動を支える画面に適用する。
 
 <section class="reference-example" aria-labelledby="ex-media-ui">
 <p class="sample-label">状態の見本 · 検索結果が0件のとき</p>
@@ -88,3 +88,7 @@ Environment層は分単位の自律した時間を持てる。Instrument層の�
 ## 外乱を持つ思索型UI
 
 VDS-WLD-006の具体化として、Pond Gazeでは[External Disturbance](../foundations/motion.md)（VDS-MOT-109〜115）を任意に導入できる。視界の外・水面下・水面・観察者側の空間から訪れる出来事を、利用者の意図や知識提供と分離する。操作面・可読性・余韻を維持し、現象の希少性と静寂を守る。
+
+## 思考の切片を持つ思索型UI
+
+切片型の波紋には[Epistemic Fragment](../foundations/information.md)（VDS-EPI-117〜123）を適用する。本文の一文を先に見せ、出典を選択時に開く。原文性、切片単位の余韻、文章量に応じた顕在時間、少数表示、軽減時の可読性を維持する。

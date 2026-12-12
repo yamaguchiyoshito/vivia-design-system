@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0 — 2026-12-12
+
+- Epistemic Fragment（VDS-EPI-117〜123）を追加。原文の一文、同一記事の可変提示、出典、読解時間、少数表示を規範化。
+- motion.epistemicFragment、概念見本、レビュー条件と単体テストを追加。既存値は保持。ブリーフversionを0.8.0へ更新。
+
+
 ## 0.7.0 — 2026-12-12
 
 - External Disturbance（VDS-MOT-109〜115）を追加。風、遠方波、漂流物、水面下の存在を異なる空間の出来事として定義。
