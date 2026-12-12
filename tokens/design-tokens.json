@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "brand_baseline": "vivia-v0.4.18",
   "baseline_tokens_sha256": "8f60c6b52d711f331dd220189b182831ff3a8fb6b587a1a1894f2ddba8973c00",
   "status": "normative-runtime-source",
@@ -679,6 +679,42 @@
       "reducedMotion": "static-periphery",
       "semantic": "non-instrumental",
       "central": "open-water"
+    },
+    "wanderingWorld": {
+      "scope": "interface.mixed.wandering.spatial-world",
+      "gridSize": 9,
+      "nodeSpacing": 5,
+      "extraEdgeProbability": 0.27,
+      "junctionStop": true,
+      "moveStep": 1.15,
+      "lookMaxDeg": 60,
+      "lookStepDeg": 30,
+      "settleMaxMs": 250,
+      "fieldOfViewDeg": 86,
+      "nearPlane": 0.45,
+      "visibleDepth": 23,
+      "articleRevealDistance": 7.5,
+      "articleNoticeDistance": 15,
+      "quietEdgeFraction": 0.38,
+      "globalSelectionProbability": 0.3,
+      "articleCountPerEdge": [
+        1,
+        2
+      ],
+      "landmarkKinds": [
+        "tree",
+        "stone",
+        "water",
+        "meadow"
+      ],
+      "regionCount": 6,
+      "pathWidth": [
+        0.65,
+        1.05
+      ],
+      "desktopMaxArticles": 6,
+      "mobileMaxArticles": 4,
+      "mobileBreakpoint": 540
     }
   },
   "identity": {

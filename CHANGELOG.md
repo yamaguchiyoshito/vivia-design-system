@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.0 — 2026-12-12
+
+- Situated Wandering（VDS-WLD-113〜120）を追加し、散策の分岐・視線・空白・段階開示・目印・局所文脈・再訪を規定。
+- WLD-104〜106の逐次抽選・固定視点を空間型に整合。motion.wanderingWorldを追加し、旧トークン値とPeripheral World、波紋・波際・投瓶、FIGを保持。
+- ブリーフversionを0.11.0へ更新。Readerは別リポジトリで実装・検証。
+
 ## 0.10.0 — 2026-12-12
 
 - Peripheral World（VDS-WLD-009〜014）を追加。周縁の持続的存在、非対称、部分、外乱への応答、中央の余白を規範化。

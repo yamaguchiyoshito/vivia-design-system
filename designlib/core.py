@@ -13,7 +13,7 @@ import yaml
 from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.10.0"
+VERSION = "0.11.0"
 BASELINE = "vivia-v0.4.18"
 FIG_VERSION = "fig-design-system@0.1.0"
 MAX_INPUT_BYTES = 256 * 1024
