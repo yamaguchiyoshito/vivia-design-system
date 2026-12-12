@@ -1,6 +1,6 @@
 # 現在有効な仕様
 
-**vivia Design System：0.6.0。基準日：2026-12-12。** ブランドの基準版は`vivia-v0.4.18`、図解規格は`fig-design-system v0.1.0`。これらは異なる成果物の版であり、一つの番号へ統合しない。
+**vivia Design System：0.7.0。基準日：2026-12-12。** ブランドの基準版は`vivia-v0.4.18`、図解規格は`fig-design-system v0.1.0`。これらは異なる成果物の版であり、一つの番号へ統合しない。
 
 ## VDS-GOV-001 — 正本と適用範囲を分ける
 
@@ -70,3 +70,7 @@ Editorial System（LP）と Interface System（Quiet Instruments）を分ける�
 ## 0.6.0 — 世界の連続性
 
 [World Continuity](../foundations/world-continuity.md)（VDS-WLD-001〜008）を追加。世界の共存、認識のスケール、意味の疎結合、暗黙的な連続性、非線形な体験、非道具的な存在、認識対象の不変性、生成的な世界を規定する。世界観モチーフに限定して適用し、ブランド・媒体の固有規則、FIG固定版、既存トークンの値を保持する。投瓶などのUI実装や世界シミュレーションを含めない。
+
+## 0.7.0 — 外乱
+
+[External Disturbance](../foundations/motion.md)を追加。外乱の独立した時間・空間・意味、周辺で感じる風、希少性と有界な変形を規範化する。motion.externalDisturbanceはPond Gazeの任意プロファイル。既存のトークンは保持する。

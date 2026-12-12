@@ -200,6 +200,19 @@ class IntegrityTests(unittest.TestCase):
         self.assertEqual(source["primitives"]["accents"]["discovery"], "#B95740")
         self.assertEqual(resolve_tokens("vivia")["roles"]["atmosphere"]["accent"], "#D47C63")
 
+    def test_external_disturbance_tokens(self):
+        p = resolve_tokens("atlas")["motion"]["externalDisturbance"]
+        self.assertEqual(p["maxConcurrent"], 1)
+        self.assertEqual(p["quietGapSeconds"], 30)
+        self.assertEqual(p["semantic"], "independent-no-article-or-link")
+        self.assertEqual(p["reducedMotion"], "no-disturbance")
+        self.assertEqual(p["motifs"]["wind"]["layer"], "observer-periphery")
+        self.assertEqual(len(p["motifs"]), 4)
+        for motif in p["motifs"].values():
+            self.assertLessEqual(*motif["intervalSeconds"])
+            self.assertLessEqual(*motif["durationSeconds"])
+            self.assertLessEqual(motif.get("ringDeformationMaxPx", 0), 2.4)
+
     def test_ephemeral_presence_tokens(self):
         p = resolve_tokens("atlas")["motion"]["ephemeralPresence"]
         t = p["timingSeconds"]

@@ -1,6 +1,6 @@
 # 操作するUIを制作する
 
-**規格版：0.6.0。指定：`artifact: ui`。** 検索、比較、選択、編集、保存など、利用者の行動を支える画面に適用する。
+**規格版：0.7.0。指定：`artifact: ui`。** 検索、比較、選択、編集、保存など、利用者の行動を支える画面に適用する。
 
 <section class="reference-example" aria-labelledby="ex-media-ui">
 <p class="sample-label">状態の見本 · 検索結果が0件のとき</p>
@@ -84,3 +84,7 @@ Environment層は分単位の自律した時間を持てる。Instrument層の�
 ## 世界の連続性を持つUI
 
 世界観モチーフを扱う思索・探索型UIには[World Continuity](../foundations/world-continuity.md)（VDS-WLD-001〜008）を適用する。Environment・Content・Instrumentの役割を保ち、空間・時間・身体・主体性の違いを記録する。独立した入口、元記事への復帰、利用者が選択した状態、必要時の根拠、操作と非道具的な環境の区別を保つ。既存Pond Gazeの視点・数値を変更せず、通常の機能UIに風景や体験順序を追加しない。
+
+## 外乱を持つ思索型UI
+
+VDS-WLD-006の具体化として、Pond Gazeでは[External Disturbance](../foundations/motion.md)（VDS-MOT-109〜115）を任意に導入できる。視界の外・水面下・水面・観察者側の空間から訪れる出来事を、利用者の意図や知識提供と分離する。操作面・可読性・余韻を維持し、現象の希少性と静寂を守る。
