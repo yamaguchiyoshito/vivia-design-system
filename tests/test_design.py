@@ -69,7 +69,7 @@ class ScopeTests(unittest.TestCase):
                 self.assertIn("適用外", checks[0])
         text = (ROOT / path).read_text(encoding="utf-8")
         self.assertEqual(re.findall(r"^## (VDS-WLD-\d{3}) —", text, re.M),
-                         [f"VDS-WLD-{i:03d}" for i in range(1, 9)])
+                         [f"VDS-WLD-{i:03d}" for i in range(1, 15)])
         self.assertNotIn("motif", read_json(ROOT / "schema/brief.schema.json")["properties"])
 
     def test_figure_opt_in_keeps_semantics_and_delivery_profile(self):

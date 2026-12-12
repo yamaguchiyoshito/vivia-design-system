@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - VERSION
+      # Retry an unpublished version after a validation-test correction; published releases stay immutable.
+      - tests/test_design.py
       - .github/workflows/release.yml
   workflow_dispatch:
 permissions:
