@@ -87,6 +87,10 @@ motion.materialExpressionは池の造形プロファイル。motion.peripheralWo
 
 motion.wanderingFlowは主経路と小径、入口間隔、誘いの距離、分岐停止なしを規定する。motion.wanderingWorldの値を保持し、連続歩行型のみ上書きする。
 
-## 0.14.0 — 認識の共鳴
+## 0.15.0 — 認識の共鳴
 
 motion.epistemicResonanceは認識の種子の候補長、播種、句法分類、選択配分、来歴、同期失敗時の扱いを規定する。
+
+## 0.15.0 — 風景の連続性
+
+motion.wanderingLandscapeは散策のトポロジー・カメラ・遮蔽・風景・配色・検証の初期値。[規則](../media/world-motifs.md)と[実装計画](../docs/wandering-landscape-implementation.md)を参照。旧wanderingWorld / wanderingFlowを保持する。

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.15.0 — 2026-12-12
+
+- Landscape Continuity（VDS-WLD-127〜134）を追加。分岐と合流の不可視性、地形による遮蔽、遠近、景観のリズム、材質、非道具的な風景を規定。
+- motion.wanderingLandscapeを追加し、旧プロファイルの数値とEpistemic Resonanceを保持。WLD-123の分岐間隔を新プロファイルへ整合。
+- Reader向け実装計画、概念図、検査条件、Skillを更新。Reader実装は未実施。
+- ブリーフversionを0.15.0へ更新。
+
 ## 0.14.0 — 2026-12-12
 
 - Epistemic Resonance（VDS-EPI-124〜131）を追加。AIを使わない原文採集・播種・偶然の共在・選択理由・来歴・余韻を規定。

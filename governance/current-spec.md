@@ -1,6 +1,6 @@
 # 現在有効な仕様
 
-**vivia Design System：0.14.0。基準日：2026-12-12。** ブランドの基準版は`vivia-v0.4.18`、図解規格は`fig-design-system v0.1.0`。これらは異なる成果物の版であり、一つの番号へ統合しない。
+**vivia Design System：0.15.0。基準日：2026-12-12。** ブランドの基準版は`vivia-v0.4.18`、図解規格は`fig-design-system v0.1.0`。これらは異なる成果物の版であり、一つの番号へ統合しない。
 
 ## VDS-GOV-001 — 正本と適用範囲を分ける
 
@@ -102,3 +102,7 @@ Editorial System（LP）と Interface System（Quiet Instruments）を分ける�
 ## 0.14.0 — 認識の共鳴
 
 [Epistemic Resonance](../foundations/information.md)（VDS-EPI-124〜131）を追加。規則ベースの採集・播種、出会いの選択、来歴、余韻を定義する。motion.epistemicResonanceを種子型に限定し、既存の切片型規則と各世界観を保持する。
+
+## 0.15.0 — 風景の連続性
+
+[Landscape Continuity](../media/world-motifs.md)（VDS-WLD-127〜134）とmotion.wanderingLandscapeを追加。散策の構造を露出させない遮蔽、遠近・構図・材質・風景の緩急を規定。旧0.13.0の短い小径を置換するが、旧値と連続歩行の操作、他のモチーフ・認識の共鳴・FIGを維持する。[Reader実装計画](../docs/wandering-landscape-implementation.md)を追加する。実装は未実施。

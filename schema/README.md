@@ -1,10 +1,10 @@
 # 制作ブリーフ
 
-[brief.schema.json](brief.schema.json) は入力の構造、[routing.json](routing.json) は媒体・出力先の対応と必須参照を定義する。規格版は0.14.0、ブランド基準版はvivia-v0.4.18。
+[brief.schema.json](brief.schema.json) は入力の構造、[routing.json](routing.json) は媒体・出力先の対応と必須参照を定義する。規格版は0.15.0、ブランド基準版はvivia-v0.4.18。
 
 ```json
 {
-  "version": "0.14.0",
+  "version": "0.15.0",
   "brand_baseline": "vivia-v0.4.18",
   "brand": "play",
   "artifact": "article",
@@ -23,7 +23,7 @@
 
 `motion`省略時はreduced。print/chatでは静止が有効になる。停止や軽減の設定でも最終情報を保持する。`identity`省略時はA01/identification。シンボル不要なら`{"symbol":"none","purpose":"none"}`。B01-R1はviviaのwebsite/brand-asset/slidesのconcept用途だけに指定できる。ロゴ原本の形状は変えない。
 
-`outputs`はhtml/md/svg/mermaidの部分集合。利用可能な形式はartifactとdelivery双方の条件を満たす必要がある。PPTX・動画・印刷入稿データの自動生成は0.14.0に含めない。`contains_figure`をtrueにするとFIGの必須資料と固定runtimeも解決する。`figure_profile`は既存FIGの値を明示指定できる。
+`outputs`はhtml/md/svg/mermaidの部分集合。利用可能な形式はartifactとdelivery双方の条件を満たす必要がある。PPTX・動画・印刷入稿データの自動生成は0.15.0に含めない。`contains_figure`をtrueにするとFIGの必須資料と固定runtimeも解決する。`figure_profile`は既存FIGの値を明示指定できる。
 
 ```bash
 python3 scripts/design.py validate examples/02-play-article/brief.json --json
@@ -41,3 +41,5 @@ UIの参照解決に [Modes of Encounter](../media/world-motifs.md) を含める
 空間型散策のレビューは [Situated Wandering](../media/world-motifs.md)（VDS-WLD-113〜120）を参照する。
 
 連続歩行型散策のレビューは [Effortless Wandering](../media/world-motifs.md)（VDS-WLD-121〜126）を参照する。
+
+Landscape Continuity採用時のレビューは [VDS-WLD-127〜134](../media/world-motifs.md) を参照。Readerの実装計画は規格と実装の間をつなぐ参考資料であり、実装済みの証明ではない。

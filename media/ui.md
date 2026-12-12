@@ -1,6 +1,6 @@
 # 操作するUIを制作する
 
-**規格版：0.14.0。指定：`artifact: ui`。** 検索、比較、選択、編集、保存など、利用者の行動を支える画面に適用する。
+**規格版：0.15.0。指定：`artifact: ui`。** 検索、比較、選択、編集、保存など、利用者の行動を支える画面に適用する。
 
 <section class="reference-example" aria-labelledby="ex-media-ui">
 <p class="sample-label">状態の見本 · 検索結果が0件のとき</p>
@@ -116,3 +116,7 @@ Pond Gazeの周縁には[Material Expression](../foundations/world-continuity.md
 ## 認識の共鳴を持つ波紋
 
 [Epistemic Resonance](../foundations/information.md)（VDS-EPI-124〜131）を適用する場合、原文の種子・播種、偶然の共在、選択理由、来歴、余韻を区別する。記事リンクのみを必須としない。既存の切片型と世界観を維持する。
+
+## Landscape Continuity / 風景の連続性
+
+[散策規則](world-motifs.md)（VDS-WLD-127〜134）は、構造の不可視性・自然な遮蔽・空気遠近法・景観のリズム・材質・静かな存在を規定する。Effortless Wanderingの操作を増やさず、散策専用の視点と描画を構成する。

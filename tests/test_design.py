@@ -249,7 +249,7 @@ class IntegrityTests(unittest.TestCase):
         self.assertIn(path, [r["path"] for r in result["references"]])
         self.assertTrue(any("VDS-WLD-101" in r for r in result["review_checklist"]))
         self.assertEqual(re.findall(r"^## (VDS-WLD-\d{3}) —", (ROOT / path).read_text(encoding="utf-8"), re.M),
-                         [f"VDS-WLD-{i:03d}" for i in range(101, 127)])
+                         [f"VDS-WLD-{i:03d}" for i in range(101, 135)])
         motion = resolve_tokens("atlas")["motion"]
         self.assertEqual(motion["wandering"]["settleMaxMs"], 250)
         self.assertEqual(motion["wanderingWorld"]["gridSize"], 9)
@@ -260,6 +260,12 @@ class IntegrityTests(unittest.TestCase):
         self.assertEqual(flow["maxOutgoingAlternatives"], 1)
         self.assertEqual(flow["maxVisibleChoices"], 1)
         self.assertTrue(any("VDS-WLD-121" in r for r in result["review_checklist"]))
+        landscape = motion["wanderingLandscape"]
+        self.assertEqual(landscape["topology"]["maxDetours"], 4)
+        self.assertEqual(landscape["topology"]["detourSpanNodes"], 7)
+        self.assertEqual(landscape["composition"]["maxVisibleDetourControls"], 1)
+        self.assertEqual(landscape["visibility"]["articleVisibleMin"], 4)
+        self.assertTrue(any("VDS-WLD-127" in r for r in result["review_checklist"]))
         self.assertTrue(any("VDS-WLD-113" in r for r in result["review_checklist"]))
         self.assertEqual(motion["shoreline"]["historyMax"], 42)
         self.assertEqual(motion["bottleArrival"]["maxConcurrent"], 1)
