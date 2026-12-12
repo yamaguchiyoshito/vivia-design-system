@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "brand_baseline": "vivia-v0.4.18",
   "baseline_tokens_sha256": "8f60c6b52d711f331dd220189b182831ff3a8fb6b587a1a1894f2ddba8973c00",
   "status": "normative-runtime-source",
@@ -334,6 +334,38 @@
         180,
         600
       ]
+    },
+    "epistemicPropagation": {
+      "scope": "interface.contemplative-exploratory",
+      "maxHops": 2,
+      "maxOrigins": 2,
+      "shared": "direct-neighbor-intersection",
+      "timingSeconds": {
+        "impact": 0.8,
+        "directStart": 1.6,
+        "directEnd": 3.4,
+        "sharedStart": 3.8,
+        "sharedEnd": 5,
+        "secondaryStart": 4.4,
+        "secondaryEnd": 6,
+        "residue": 7
+      },
+      "wave": {
+        "frontSpeed": 0.135,
+        "packetWidth": 0.18,
+        "attenuation": 1.8,
+        "phase": 180,
+        "fadeStart": 5.7,
+        "originDelay": 0.35
+      },
+      "display": {
+        "desktopMax": 10,
+        "mobileMax": 6,
+        "mobileBreakpoint": 540,
+        "historyMax": 12
+      },
+      "reducedMotion": "immediate-results",
+      "history": "view-session"
     }
   },
   "identity": {

@@ -1,6 +1,6 @@
 # トークンの正本と出力
 
-`baseline-v0.4.18.json` は、受領した `vivia-v0.4.18/rules/tokens.json` の変更していない写しです。`design-tokens.json` は、その値を制作時の役割へ割り当てる v0.3.0 の正本です。基準ファイルの SHA-256 を保持し、基準の4ブランドの値が変わっていないことを `scripts/check.py` で確認します。
+`baseline-v0.4.18.json` は、受領した `vivia-v0.4.18/rules/tokens.json` の変更していない写しです。`design-tokens.json` は、その値を制作時の役割へ割り当てる v0.4.0 の正本です。基準ファイルの SHA-256 を保持し、基準の4ブランドの値が変わっていないことを `scripts/check.py` で確認します。
 
 ## 値と意味を分ける
 
@@ -50,3 +50,7 @@ systems.editorial と systems.interface は独立した名前空間。生成CSS�
 ## 0.3.0 — 環境時間
 
 motion.ambientEnvironment は思索型UI向けのJS/Canvas用の値。resolveで取得できる。更新間隔、時間尺度、変化範囲、連続ノイズのシード・位相、反射の相関を保持する。CSSのLP背景切替やUI応答時間には流用しない。
+
+## 0.4.0 — 認識の伝播
+
+motion.epistemicPropagationはJS/Canvas用の規範値。最大2起点、2リンク先、共通直接接続、顕在化時間、表示上限、軽減モーションの結果保持を定義する。resolveで取得できる。水面の距離は関係の尺度ではない。

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 — 2026-12-12
+
+- Epistemic Propagation（VDS-EPI-101〜108）を追加。根拠付き伝播・干渉・余韻・再起点化と物理表現の独立を規範化。
+- motion.epistemicPropagation、概念見本、制作・レビュー条件、単体テストを追加。
+- 既存の環境時間・UI・LP・ブランド値は不変。ブリーフversionを0.4.0へ更新。
+
 ## 0.3.0 — 2026-12-12
 
 - 思索型UIのAmbient Temporality（VDS-MOT-101〜108）を追加。時間階層・不変量・連続揺らぎ・自律性・停止を規範化。

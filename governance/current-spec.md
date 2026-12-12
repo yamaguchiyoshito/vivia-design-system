@@ -1,6 +1,6 @@
 # 現在有効な仕様
 
-**vivia Design System：0.3.0。基準日：2026-12-12。** ブランドの基準版は`vivia-v0.4.18`、図解規格は`fig-design-system v0.1.0`。これらは異なる成果物の版であり、一つの番号へ統合しない。
+**vivia Design System：0.4.0。基準日：2026-12-12。** ブランドの基準版は`vivia-v0.4.18`、図解規格は`fig-design-system v0.1.0`。これらは異なる成果物の版であり、一つの番号へ統合しない。
 
 ## VDS-GOV-001 — 正本と適用範囲を分ける
 
@@ -58,3 +58,7 @@ Editorial System（LP）と Interface System（Quiet Instruments）を分ける�
 ## 0.3.0 — 環境の時間性
 
 思索型UIのAmbient Temporalityを規範化する。環境時間の独立、時間階層、不変量、連続ノイズ、注意の非競合、連続性、自律性、静止を[モーション規則](../foundations/motion.md)で定義する。motion.ambientEnvironmentはLPのatmosphereおよびUIのinterfaceと別スコープである。
+
+## 0.4.0 — 認識の伝播
+
+波紋を作例として、[Epistemic Propagation](../foundations/information.md)を規範化する。motion.epistemicPropagationは探索深さ、顕在化時間、波の描画、表示上限を定義する。環境時間と物理演出は関係の根拠から独立する。既存のブランド、FIG、環境時間の値は不変。

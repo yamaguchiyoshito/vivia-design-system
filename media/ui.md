@@ -1,6 +1,6 @@
 # 操作するUIを制作する
 
-**規格版：0.3.0。指定：`artifact: ui`。** 検索、比較、選択、編集、保存など、利用者の行動を支える画面に適用する。
+**規格版：0.4.0。指定：`artifact: ui`。** 検索、比較、選択、編集、保存など、利用者の行動を支える画面に適用する。
 
 <section class="reference-example" aria-labelledby="ex-media-ui">
 <p class="sample-label">状態の見本 · 検索結果が0件のとき</p>
@@ -72,3 +72,7 @@
 ## 時間的共在を持つ思索型UI
 
 Environment層は分単位の自律した時間を持てる。Instrument層の即時応答、Content層の利用者自身の速度とは独立させる。雨景等には[Ambient Temporality](../foundations/motion.md)（VDS-MOT-101〜108）を適用する。停止と軽減モーションは現在状態を保持する。
+
+## 認識の伝播を持つ思索・探索型UI
+
+波紋等のUIでは[Epistemic Propagation](../foundations/information.md)（VDS-EPI-101〜108）を適用する。環境・物理演出と接続根拠を分け、現象終了後も記事と経路を残す。停止・軽減・スキップでも候補を失わない。波紋の環境時間にはVDS-MOT-101〜108を適用する。

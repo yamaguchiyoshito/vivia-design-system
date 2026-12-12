@@ -1,6 +1,6 @@
 # 色の役割
 
-**規格版：0.3.0。適用：全ブランド・全媒体。** 色の値は`tokens/`を正本とし、この文書は使い方を定義する。
+**規格版：0.4.0。適用：全ブランド・全媒体。** 色の値は`tokens/`を正本とし、この文書は使い方を定義する。
 
 
 <section class="reference-example" aria-labelledby="fnd-color-heading">
