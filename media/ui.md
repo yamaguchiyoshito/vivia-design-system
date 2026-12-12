@@ -1,6 +1,6 @@
 # 操作するUIを制作する
 
-**規格版：0.16.0。指定：`artifact: ui`。** 検索、比較、選択、編集、保存など、利用者の行動を支える画面に適用する。
+**規格版：0.17.0。指定：`artifact: ui`。** 検索、比較、選択、編集、保存など、利用者の行動を支える画面に適用する。
 
 <section class="reference-example" aria-labelledby="ex-media-ui">
 <p class="sample-label">状態の見本 · 検索結果が0件のとき</p>

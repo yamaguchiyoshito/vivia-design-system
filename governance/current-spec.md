@@ -110,3 +110,7 @@ Editorial System（LP）と Interface System（Quiet Instruments）を分ける�
 ## 0.16.0 — 波際の洗練
 
 [Liminal Presence / Foam Morphogenesis / Selective Realism / Foam Granularity / Perceptual Comfort](../media/world-motifs.md)（VDS-WLD-135〜168）と motion.shorelineLiminal を追加。泡自体を禁止せず、密度依存の統合・疎密・低コントラスト・時間の独立を規定する。旧トークン、Landscape Continuity、既存モチーフ、FIGを保持する。[Reader実装計画](../docs/shoreline-liminal-implementation.md)の実装および知覚レビューは別途判定する。
+
+## 0.17.0 — 波際と投瓶の統合
+
+VDS-WLD-169〜176 と motion.shorelineBottle を追加。旧値は維持。統合型のみ独立した投瓶画面を波際へ統合する。

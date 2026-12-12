@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.17.0 — 2026-12-13
+
+- Shoreline Drift（VDS-WLD-169〜176）、motion.shorelineBottleを追加。波際の環境と投瓶の偶発的到来を統合。旧プロファイル保持。
+
 ## 0.16.0 — 2026-12-13
 
 - 波際の34規則 VDS-WLD-135〜168、motion.shorelineLiminal を追加。寄せ引き、湿潤、白波の生成・移流・減衰、粒度と知覚品質、露出した言葉を規定。
