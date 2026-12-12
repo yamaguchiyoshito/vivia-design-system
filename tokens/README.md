@@ -1,6 +1,6 @@
 # トークンの正本と出力
 
-`baseline-v0.4.18.json` は、受領した `vivia-v0.4.18/rules/tokens.json` の変更していない写しです。`design-tokens.json` は、その値を制作時の役割へ割り当てる v0.5.0 の正本です。基準ファイルの SHA-256 を保持し、基準の4ブランドの値が変わっていないことを `scripts/check.py` で確認します。
+`baseline-v0.4.18.json` は、受領した `vivia-v0.4.18/rules/tokens.json` の変更していない写しです。`design-tokens.json` は、その値を制作時の役割へ割り当てる v0.6.0 の正本です。基準ファイルの SHA-256 を保持し、基準の4ブランドの値が変わっていないことを `scripts/check.py` で確認します。
 
 ## 値と意味を分ける
 

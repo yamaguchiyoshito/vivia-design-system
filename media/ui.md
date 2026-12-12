@@ -1,6 +1,6 @@
 # 操作するUIを制作する
 
-**規格版：0.5.0。指定：`artifact: ui`。** 検索、比較、選択、編集、保存など、利用者の行動を支える画面に適用する。
+**規格版：0.6.0。指定：`artifact: ui`。** 検索、比較、選択、編集、保存など、利用者の行動を支える画面に適用する。
 
 <section class="reference-example" aria-labelledby="ex-media-ui">
 <p class="sample-label">状態の見本 · 検索結果が0件のとき</p>
@@ -80,3 +80,7 @@ Environment層は分単位の自律した時間を持てる。Instrument層の�
 ## 池の視線と儚い顕在性
 
 思索型の波紋には[Pond Gaze / Ephemeral Presence](../foundations/information.md)（VDS-EPI-109〜116）を適用する。水面・線画・明朝の言葉を中心に、直接操作と自律着水を共存させる。常設の説明パネルを置かず、選択で定着・根拠・元記事へ、余韻のアイコンで再発見へ進める。
+
+## 世界の連続性を持つUI
+
+世界観モチーフを扱う思索・探索型UIには[World Continuity](../foundations/world-continuity.md)（VDS-WLD-001〜008）を適用する。Environment・Content・Instrumentの役割を保ち、空間・時間・身体・主体性の違いを記録する。独立した入口、元記事への復帰、利用者が選択した状態、必要時の根拠、操作と非道具的な環境の区別を保つ。既存Pond Gazeの視点・数値を変更せず、通常の機能UIに風景や体験順序を追加しない。

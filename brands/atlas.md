@@ -1,6 +1,6 @@
 # atlas. — 認識を観測し、接続する
 
-**規格版：0.5.0。基準版：vivia-v0.4.18。** `brand: atlas` に適用する。
+**規格版：0.6.0。基準版：vivia-v0.4.18。** `brand: atlas` に適用する。
 
 <section class="reference-example" aria-labelledby="ex-brand-atlas">
 <p class="sample-label">表現見本 · 観測と探索</p>
@@ -51,3 +51,7 @@
 **正例**：検索結果の対象を保ちながらカードと比較表示を切り替える。**反例**：装飾ネットワークを根拠なしに「理解度の地図」と呼ぶ。
 
 **基準版の根拠**：`rules/01-brand.md`、`02-website.md`、`04-design-system.md`、`05-motion.md`、`07-content.md`。v0.1.0の基準作例は架空のノートを用いた制作見本であり、Cosense連携製品の置換ではない。
+
+## 世界の連続性
+
+世界観モチーフを用いる知識探索UIには[World Continuity](../foundations/world-continuity.md)を適用する。世界の共存は実データの関係を意味しない。異なる視点でも記事の同一性を保持し、地図・路線・書架等の固有の表現を揃えない。

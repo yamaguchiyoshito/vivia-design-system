@@ -1,6 +1,6 @@
 # 現在有効な仕様
 
-**vivia Design System：0.5.0。基準日：2026-12-12。** ブランドの基準版は`vivia-v0.4.18`、図解規格は`fig-design-system v0.1.0`。これらは異なる成果物の版であり、一つの番号へ統合しない。
+**vivia Design System：0.6.0。基準日：2026-12-12。** ブランドの基準版は`vivia-v0.4.18`、図解規格は`fig-design-system v0.1.0`。これらは異なる成果物の版であり、一つの番号へ統合しない。
 
 ## VDS-GOV-001 — 正本と適用範囲を分ける
 
@@ -66,3 +66,7 @@ Editorial System（LP）と Interface System（Quiet Instruments）を分ける�
 ## 0.5.0 — 池の視線と儚い顕在性
 
 [ VDS-EPI-109〜116 ](../foundations/information.md)を追加し、保持と常時表示を分離する。EPI-102〜105の適用範囲を明確化。motion.ephemeralPresenceは思索型波紋の投影、線幅、時間、表示数、余韻を定義する。既存の一覧型伝播・LP・環境時間の規範値は保持する。
+
+## 0.6.0 — 世界の連続性
+
+[World Continuity](../foundations/world-continuity.md)（VDS-WLD-001〜008）を追加。世界の共存、認識のスケール、意味の疎結合、暗黙的な連続性、非線形な体験、非道具的な存在、認識対象の不変性、生成的な世界を規定する。世界観モチーフに限定して適用し、ブランド・媒体の固有規則、FIG固定版、既存トークンの値を保持する。投瓶などのUI実装や世界シミュレーションを含めない。

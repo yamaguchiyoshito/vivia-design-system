@@ -18,7 +18,7 @@ NAV = [
     ("はじめる", [("index.html", "vivia Design System"), ("docs/visual-guide.html", "図で学ぶデザイン規則"), ("docs/preview.html", "画面幅で見比べる"), ("docs/getting-started.html", "利用開始"), ("examples/index.html", "5媒体の基準作例"), ("docs/visual-dictionary.html", "視覚言語の辞書")]),
     ("制作条件", [("brands/vivia.html", "vivia."), ("brands/atlas.html", "atlas."), ("brands/play.html", "play."), ("brands/studio.html", "studio."), ("recipes/index.html", "認識を変える6つの操作")]),
     ("媒体から読む", [("media/website.html", "Webサイト"), ("media/ui.html", "製品UI"), ("media/article.html", "記事"), ("media/document.html", "文書"), ("media/slides.html", "スライド"), ("media/brand-asset.html", "ブランド素材"), ("media/figure.html", "図解")]),
-    ("基盤を読む", [("foundations/visual-roles.html", "表現の4つの役割"), ("foundations/color.html", "色とトークン"), ("foundations/typography.html", "文字"), ("foundations/layout.html", "レイアウト"), ("foundations/motion.html", "モーション"), ("foundations/accessibility.html", "アクセシビリティ"), ("assets/README.html", "原本資産")]),
+    ("基盤を読む", [("foundations/visual-roles.html", "表現の4つの役割"), ("foundations/color.html", "色とトークン"), ("foundations/typography.html", "文字"), ("foundations/layout.html", "レイアウト"), ("foundations/motion.html", "モーション"), ("foundations/world-continuity.html", "世界の連続性"), ("foundations/accessibility.html", "アクセシビリティ"), ("assets/README.html", "原本資産")]),
     ("AIと運用", [("AGENTS.html", "AIの入口"), ("adapters/README.html", "AIへの導入"), ("skills/design-create/SKILL.html", "design-create"), ("skills/design-review/SKILL.html", "design-review"), ("integrations/fig/README.html", "FIGの固定版連携"), ("governance/current-spec.html", "現在有効な仕様"), ("governance/baseline-audit.html", "基準版の監査"), ("docs/verification.html", "検証記録"), ("CHANGELOG.html", "変更履歴")]),
 ]
 

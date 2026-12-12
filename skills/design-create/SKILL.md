@@ -7,11 +7,11 @@ description: vivia Design Systemに従い、vivia・atlas・play・studioのWeb�
 ## 制作条件を解決する
 
 1. ユーザーの目的・読者・出力先を読み、ブランドと成果物を選ぶ。既に指定された条件を再質問しない。不足が表現を左右する場合だけ確認し、軽微な選択は根拠とともに進める。
-2. [現在有効な規則](../../governance/current-spec.md)と[共通原則](../../foundations/principles.md)を読む。基準はvivia-v0.4.18、体系は0.5.0。ユーザーの明示指示を優先し、基準からの変更を記録する。
+2. [現在有効な規則](../../governance/current-spec.md)と[共通原則](../../foundations/principles.md)を読む。基準はvivia-v0.4.18、体系は0.6.0。ユーザーの明示指示を優先し、基準からの変更を記録する。
 3. 以下のJSONを出発点に制作ブリーフを作り、`python scripts/design.py resolve brief.json --output resolved.json`を実行する。Skill外側のscriptsを使う。必要なら同梱system/requirements.txtを実行環境へ導入する。
 
 ```json
-{"version":"0.5.0","brand_baseline":"vivia-v0.4.18","brand":"play","artifact":"article","delivery":"browser","intent":"contrast","motion":"reduced","title":"比較から接続を発見する","audience":"知的探究を楽しむ読者","goal":"同じ軸で並べることで違いと新しい問いに気づく"}
+{"version":"0.6.0","brand_baseline":"vivia-v0.4.18","brand":"play","artifact":"article","delivery":"browser","intent":"contrast","motion":"reduced","title":"比較から接続を発見する","audience":"知的探究を楽しむ読者","goal":"同じ軸で並べることで違いと新しい問いに気づく"}
 ```
 
 4. 解決結果の規則・資産・出力形式を読む。Pythonを使えない環境では[選択ガイド](../../docs/getting-started.md)、該当するブランドと媒体を読み、機械検査は未実行と記録する。未対応形式の生成を実行済みと報告しない。
@@ -33,7 +33,7 @@ description: vivia Design Systemに従い、vivia・atlas・play・studioのWeb�
 
 図解は[FIG連携](../../integrations/fig/README.md)を読む。利用可能ならfig-createを使い、同梱固定版のCLIでFIG-IRを検査する。図の意味をブランドテーマで変更しない。FIGのv0.1.0はグラフ系7パターンをSVG/Mermaidへ描画し、時系列・比較・マトリクスは自動描画しない。図を手制作する場合も意味規格とレビューを適用する。
 
-HTML、文章、SVG等の編集可能なソースを保持する。v0.5.0のスライド基準作例はHTMLデッキ。PPTX・動画の専用自動生成機能があるとは扱わない。他の制作ツールが利用できる場合も対応能力と実検証を記録する。
+HTML、文章、SVG等の編集可能なソースを保持する。v0.6.0のスライド基準作例はHTMLデッキ。PPTX・動画の専用自動生成機能があるとは扱わない。他の制作ツールが利用できる場合も対応能力と実検証を記録する。
 
 ## 表示を確認し渡す
 
@@ -42,18 +42,22 @@ HTML、文章、SVG等の編集可能なソースを保持する。v0.5.0のス�
 3. 利用可能ならdesign-reviewへ成果物と制作ブリーフを渡す。未実施のチェックを合格にしない。
 4. 完成物と編集ソース、適用版、参照元、確認した範囲、残る制約を渡す。公開や外部送信はユーザーが依頼した範囲で行う。
 
-## Editorial / Interface (0.5.0)
+## Editorial / Interface (0.6.0)
 
 LPはEditorial System、操作するUIはQuiet Instrumentsを適用する。認識対象（明朝）・認識手段（ゴシック）・認識尺度（等幅数字）を区別し、systems.editorial / systems.interfaceを正本にする。試読・雨景の本文は明朝を維持する。UIの曲率・余白・状態・44px操作領域を確認し、実表示の未検証を明記する。
 
-## Ambient Temporality (0.5.0)
+## Ambient Temporality (0.6.0)
 
 思索型UIの環境時間はVDS-MOT-101〜108と motion.ambientEnvironmentを参照。前景の速度・操作と独立させ、固定地形・連続揺らぎ・停止と非表示・軽減モーションを確認する。画素差と知覚評価は区別する。
 
-## Epistemic Propagation (0.5.0)
+## Epistemic Propagation (0.6.0)
 
 認識の伝播を扱うUIではVDS-EPI-101〜108とmotion.epistemicPropagationを参照し、関係の根拠・顕在化・物理演出を分離する。方向、探索上限、積集合、余韻、再起点化、軽減モーションを確認する。
 
-## Pond Gaze / Ephemeral Presence (0.5.0)
+## Pond Gaze / Ephemeral Presence (0.6.0)
 
 思索型の波紋にはVDS-EPI-109〜116とmotion.ephemeralPresenceを参照する。静かな池の視点、線画、能動・自律着水、言葉の顕在と消失、定着、必要時の根拠と余韻の再発見を確認する。常時表示と情報の保持を区別し、軽減モーション・停止・キーボードでもアクセスを維持する。
+
+## World Continuity (0.6.0)
+
+世界観モチーフを設計する場合は[World Continuity](../../foundations/world-continuity.md)（VDS-WLD-001〜008）の設計記録を使い、現象・空間・時間・身体・主体性・体験・不変量を明示する。必須遷移や根拠のない知識接続を加えない。機能を持たない現象を許容し、元記事・根拠・アクセシビリティを保つ。海洋テーマへの統一、実行時の世界モデル、新規トークン、新規タブを必須としない。通常の成果物は適用外。

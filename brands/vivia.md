@@ -1,6 +1,6 @@
 # vivia. — 世界を感じる方法をひらく
 
-**規格版：0.5.0。基準版：vivia-v0.4.18。** `brand: vivia` に適用する。
+**規格版：0.6.0。基準版：vivia-v0.4.18。** `brand: vivia` に適用する。
 
 <section class="reference-example" aria-labelledby="ex-brand-vivia">
 <p class="sample-label">表現見本 · マスターブランド</p>
@@ -54,3 +54,7 @@ A01のfaviconは16px以上、通常使用は24px以上。B01-R1は通常48px以�
 **正例**：採用済みのB01-R1と編集可能なタイトルを思想表紙へ配置する。**反例**：任意の六点グリッドをB01-R1の代わりに使う。
 
 **基準版の根拠**：`rules/01-brand.md`、`03-art-direction.md`、`08-logo-identity.md`、`assets/brand/`。独立した新ロゴや写真シリーズの生成は本規格の同梱資産には含めない。
+
+## 世界の連続性
+
+世界観のモチーフは[World Continuity](../foundations/world-continuity.md)に従う。島、散策、波際、投瓶は同じ世界を異なる距離・時間・身体から観測する例である。既存の文化施設・森の比喩を置き換えず、自然と人工物の共存、物語を強制しない独立した体験を認める。

@@ -39,7 +39,7 @@ class ScopeTests(unittest.TestCase):
                     self.assertEqual("VD-DELIVERY-001" in codes, delivery not in deliveries)
 
     def test_versions_unknown_fields_and_empty_content_fail(self):
-        for changes in [{"version": "0.6.0"}, {"brand_baseline": "vivia-v0.4.17"}, {"brand": "custom"},
+        for changes in [{"version": "0.5.0"}, {"brand_baseline": "vivia-v0.4.17"}, {"brand": "custom"},
                         {"theme": "red"}, {"title": "  "}, {"motion": "slow"}]:
             with self.subTest(changes=changes):
                 self.assertIn("VD-SCHEMA-001", {issue.code for issue in validate_brief(brief(**changes), integrity=False)})
@@ -55,6 +55,22 @@ class ScopeTests(unittest.TestCase):
         self.assertNotIn("figure", resolved)
         self.assertTrue(resolved["assets"])
         self.assertTrue(all(asset["symbol"] == "A01" for asset in resolved["assets"]))
+
+    def test_world_continuity_is_resolved_without_forcing_motifs(self):
+        import re
+        path = "foundations/world-continuity.md"
+        for brand in ("atlas", "vivia", "play", "studio"):
+            with self.subTest(brand=brand):
+                resolved = resolve_brief(brief(brand=brand))
+                self.assertIn(path, [entry["path"] for entry in resolved["references"]])
+                checks = [v for v in resolved["review_checklist"] if "VDS-WLD" in v]
+                self.assertEqual(len(checks), 1)
+                self.assertIn("世界観モチーフを使う場合", checks[0])
+                self.assertIn("適用外", checks[0])
+        text = (ROOT / path).read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r"^## (VDS-WLD-\d{3}) —", text, re.M),
+                         [f"VDS-WLD-{i:03d}" for i in range(1, 9)])
+        self.assertNotIn("motif", read_json(ROOT / "schema/brief.schema.json")["properties"])
 
     def test_figure_opt_in_keeps_semantics_and_delivery_profile(self):
         for delivery, profile in {"browser": "default", "chat": "inline-chat", "projection": "presentation", "print": "editorial"}.items():
