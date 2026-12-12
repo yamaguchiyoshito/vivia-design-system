@@ -1,6 +1,6 @@
 # トークンの正本と出力
 
-`baseline-v0.4.18.json` は、受領した `vivia-v0.4.18/rules/tokens.json` の変更していない写しです。`design-tokens.json` は、その値を制作時の役割へ割り当てる v0.2.0 の正本です。基準ファイルの SHA-256 を保持し、基準の4ブランドの値が変わっていないことを `scripts/check.py` で確認します。
+`baseline-v0.4.18.json` は、受領した `vivia-v0.4.18/rules/tokens.json` の変更していない写しです。`design-tokens.json` は、その値を制作時の役割へ割り当てる v0.3.0 の正本です。基準ファイルの SHA-256 を保持し、基準の4ブランドの値が変わっていないことを `scripts/check.py` で確認します。
 
 ## 値と意味を分ける
 
@@ -46,3 +46,7 @@ CSSは変数と図の埋め込み面を提供します。文字サイズ、フ�
 ## 0.2.0 — 役割別トークン
 
 systems.editorial と systems.interface は独立した名前空間。生成CSSでは --vds-editorial-* / --vds-interface-* に展開する。例：--vds-interface-radius-panel: 16px、--vds-interface-profiles-contemplative-measure: 600px。data-system="interface" / data-system="editorial" で旧radius-controlの互換値を局所指定できる。新規制作は役割別の値を使う。
+
+## 0.3.0 — 環境時間
+
+motion.ambientEnvironment は思索型UI向けのJS/Canvas用の値。resolveで取得できる。更新間隔、時間尺度、変化範囲、連続ノイズのシード・位相、反射の相関を保持する。CSSのLP背景切替やUI応答時間には流用しない。

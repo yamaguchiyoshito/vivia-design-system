@@ -1,6 +1,6 @@
 # 余白と構図
 
-**規格版：0.2.0。適用：全媒体。**
+**規格版：0.3.0。適用：全媒体。**
 
 
 <section class="reference-example" aria-labelledby="fnd-layout-heading">

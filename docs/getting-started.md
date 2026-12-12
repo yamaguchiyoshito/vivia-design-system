@@ -1,6 +1,6 @@
 # 制作を始める
 
-**規格版：0.2.0。ブランド基準版：vivia-v0.4.18。** 人間とAIは、同じ正本から制作条件を選ぶ。会話の記憶やAI製品固有の設定は参照の入口として使い、規格そのものはこのリポジトリの版へ固定する。
+**規格版：0.3.0。ブランド基準版：vivia-v0.4.18。** 人間とAIは、同じ正本から制作条件を選ぶ。会話の記憶やAI製品固有の設定は参照の入口として使い、規格そのものはこのリポジトリの版へ固定する。
 
 
 <section class="reference-example">
@@ -31,7 +31,7 @@
 
 ```json
 {
-  "version": "0.2.0",
+  "version": "0.3.0",
   "brand_baseline": "vivia-v0.4.18",
   "brand": "studio",
   "artifact": "slides",
@@ -82,7 +82,7 @@ python3 scripts/design.py resolve brief.json --output build/context.json
 依頼例：
 
 ```text
-vivia Design System 0.2.0、ブランド基準版vivia-v0.4.18を使う。
+vivia Design System 0.3.0、ブランド基準版vivia-v0.4.18を使う。
 添付のbrief.jsonと解決結果に従い、referencesの必須文書を読んで制作する。
 共通題材は「観測→接続→表現」。教材用の例と実測値を区別する。
 ブランド、媒体、出力先を混同せず、ロゴは採用済みSVGを使う。

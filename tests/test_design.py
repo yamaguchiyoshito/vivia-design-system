@@ -39,7 +39,7 @@ class ScopeTests(unittest.TestCase):
                     self.assertEqual("VD-DELIVERY-001" in codes, delivery not in deliveries)
 
     def test_versions_unknown_fields_and_empty_content_fail(self):
-        for changes in [{"version": "0.3.0"}, {"brand_baseline": "vivia-v0.4.17"}, {"brand": "custom"},
+        for changes in [{"version": "0.4.0"}, {"brand_baseline": "vivia-v0.4.17"}, {"brand": "custom"},
                         {"theme": "red"}, {"title": "  "}, {"motion": "slow"}]:
             with self.subTest(changes=changes):
                 self.assertIn("VD-SCHEMA-001", {issue.code for issue in validate_brief(brief(**changes), integrity=False)})
@@ -183,6 +183,20 @@ class IntegrityTests(unittest.TestCase):
         self.assertEqual(resolve_tokens("vivia")["roles"]["identity"], {"forest": "#192822", "ivory": "#F1EEE5"})
         self.assertEqual(source["primitives"]["accents"]["discovery"], "#B95740")
         self.assertEqual(resolve_tokens("vivia")["roles"]["atmosphere"]["accent"], "#D47C63")
+
+    def test_ambient_environment_is_separate_from_lp_and_interaction(self):
+        motion = resolve_tokens("atlas")["motion"]
+        env = motion["ambientEnvironment"]
+        self.assertEqual(env["scope"], "interface.contemplative")
+        self.assertEqual(env["clock"], "visible-active-time")
+        self.assertEqual(env["updateIntervalMs"], 250)
+        self.assertEqual(env["horizonRatio"], .79)
+        self.assertEqual(env["lightPosition"]["scaleSeconds"], 240)
+        self.assertEqual(env["fog"]["scaleSeconds"], 180)
+        self.assertAlmostEqual(sum(env["noise"]["weights"]), 1)
+        self.assertAlmostEqual(env["reflection"]["lightWeight"] + env["reflection"]["fogWeight"], 1)
+        self.assertEqual(motion["atmosphere"]["sceneIntervalMs"], 7000)
+        self.assertEqual(motion["interface"]["responseMs"], 160)
 
     def test_independent_systems_and_semantic_type(self):
         systems = resolve_tokens("atlas")["systems"]

@@ -1,6 +1,6 @@
 # 操作するUIを制作する
 
-**規格版：0.2.0。指定：`artifact: ui`。** 検索、比較、選択、編集、保存など、利用者の行動を支える画面に適用する。
+**規格版：0.3.0。指定：`artifact: ui`。** 検索、比較、選択、編集、保存など、利用者の行動を支える画面に適用する。
 
 <section class="reference-example" aria-labelledby="ex-media-ui">
 <p class="sample-label">状態の見本 · 検索結果が0件のとき</p>
@@ -68,3 +68,7 @@
 ## VDS-UIX-103 — Quiet Controls / 操作の形と状態
 
 必須：タブは丸い選択面と文字状態、アイコンボタンは円形、パネルは必要な場合のみ角丸面。選択・フォーカス・無効・読込・失敗を識別可能にする。アイコンのみの操作にはアクセシブルな名前を付ける。操作領域は44pxを基準とし、軽減設定に従う。
+
+## 時間的共在を持つ思索型UI
+
+Environment層は分単位の自律した時間を持てる。Instrument層の即時応答、Content層の利用者自身の速度とは独立させる。雨景等には[Ambient Temporality](../foundations/motion.md)（VDS-MOT-101〜108）を適用する。停止と軽減モーションは現在状態を保持する。

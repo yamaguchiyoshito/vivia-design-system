@@ -1,6 +1,6 @@
 # 記事を制作する
 
-**規格版：0.2.0。指定：`artifact: article`。** 解説、比較、発見、読み物に適用する。
+**規格版：0.3.0。指定：`artifact: article`。** 解説、比較、発見、読み物に適用する。
 
 <section class="reference-example" aria-labelledby="ex-media-article">
 <p class="sample-label">紙面の見本 · 比較から発見へ</p>

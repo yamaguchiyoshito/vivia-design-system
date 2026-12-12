@@ -1,6 +1,6 @@
 # 視覚表現の4つの役割
 
-**規格版：0.2.0。適用：全媒体。** 見た目が同じでも、担う役割によって適用規則が変わる。
+**規格版：0.3.0。適用：全媒体。** 見た目が同じでも、担う役割によって適用規則が変わる。
 
 
 <section class="reference-example" aria-labelledby="fnd-roles-heading">

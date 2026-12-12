@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "brand_baseline": "vivia-v0.4.18",
   "baseline_tokens_sha256": "8f60c6b52d711f331dd220189b182831ff3a8fb6b587a1a1894f2ddba8973c00",
   "status": "normative-runtime-source",
@@ -277,6 +277,63 @@
         "fieldFillOpacity": 0.22,
         "ahaReturnMs": 500
       }
+    },
+    "ambientEnvironment": {
+      "scope": "interface.contemplative",
+      "clock": "visible-active-time",
+      "updateIntervalMs": 250,
+      "terrainSeed": 428,
+      "horizonRatio": 0.79,
+      "noise": {
+        "kind": "seeded-quintic-value",
+        "weights": [
+          0.7,
+          0.3
+        ],
+        "secondaryScale": 1.73
+      },
+      "lightPosition": {
+        "min": 0.52,
+        "max": 0.64,
+        "scaleSeconds": 240,
+        "seed": 11,
+        "phaseSeconds": 1680
+      },
+      "lightStrength": {
+        "min": 0.24,
+        "max": 0.42,
+        "scaleSeconds": 300,
+        "seed": 31,
+        "phaseSeconds": 1800
+      },
+      "fog": {
+        "min": 0.1,
+        "max": 0.26,
+        "scaleSeconds": 180,
+        "seed": 17,
+        "phaseSeconds": 1620
+      },
+      "skyTone": {
+        "min": 0,
+        "max": 1,
+        "scaleSeconds": 420,
+        "seed": 47,
+        "phaseSeconds": 540,
+        "warm": "#F5F5E9",
+        "cool": "#E4F0EC"
+      },
+      "reflection": {
+        "min": 0.12,
+        "max": 0.26,
+        "lightWeight": 0.75,
+        "fogWeight": 0.25
+      },
+      "reviewSeconds": [
+        5,
+        30,
+        180,
+        600
+      ]
     }
   },
   "identity": {

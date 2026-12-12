@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 — 2026-12-12
+
+- 思索型UIのAmbient Temporality（VDS-MOT-101〜108）を追加。時間階層・不変量・連続揺らぎ・自律性・停止を規範化。
+- motion.ambientEnvironmentに雨景の時間尺度・範囲・シード・位相・反射の相関・更新間隔を追加。LPと操作モーションは不変。
+- 規則の概念見本、トークン単体テスト、制作・レビュー条件を追加。移行時はブリーフversionを0.3.0へ更新。
+
 ## 0.2.0 — 2026-12-12
 
 - Editorial / Interface Systemを分離し、Quiet Instruments、曲率・余白・書体の意味を規範化。

@@ -1,6 +1,6 @@
 # モーションの現行規則
 
-**規格版：0.2.0。基準版：vivia-v0.4.18。** この文書は現在有効な条件を示す。旧仕様と採用理由は[決定履歴](../governance/decisions.md)へ分離する。
+**規格版：0.3.0。基準版：vivia-v0.4.18。** この文書は現在有効な条件を示す。旧仕様と採用理由は[決定履歴](../governance/decisions.md)へ分離する。
 
 
 <section class="reference-example" aria-labelledby="fnd-motion-heading">
@@ -53,3 +53,63 @@
 これらは基準版の演出を再現するための値であり、すべての制作物の標準速度ではない。v0.1.0は値と制作規則を配布し、元サイト全体のモーションエンジンを置換しない。
 
 **基準版の根拠**：`rules/05-motion.md`のv0.4.12、13、15、16、18、`rules/tokens.json`の`motion`。
+
+## Ambient Temporality — 環境の時間性
+
+思索型UIの環境は、利用者が操作しなくても同じ世界で時間が経過することを感じさせる。LPの背景写真切替や操作応答とは独立したモーションである。変化の過程を見ることより、記憶との差に気づくことを目的とする（Temporal Coexistence／時間的共在）。
+
+<section class="reference-example" aria-labelledby="ambient-example">
+<h2 id="ambient-example">同じ場所、異なる時間</h2>
+<svg viewBox="0 0 320 95" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="同じ山と湖に光と霧の異なる三つの時点。地形は固定。" style="width:100%;height:auto">
+<g transform="translate(0,0)"><rect width="100" height="70" rx="5" fill="#F5F5E9"/><path d="M0 52L28 32 48 43 70 29 100 47V70H0Z" fill="#9AB7AA"/><rect y="55" width="100" height="15" fill="#C8DBD7"/><text x="50" y="88" text-anchor="middle" font-size="11" fill="currentColor">0分</text></g>
+<g transform="translate(110,0)"><rect width="100" height="70" rx="5" fill="#ECF0E9"/><path d="M0 52L28 32 48 43 70 29 100 47V70H0Z" fill="#A9C1B7"/><rect y="55" width="100" height="15" fill="#D1E1DC"/><text x="50" y="88" text-anchor="middle" font-size="11" fill="currentColor">3分</text></g>
+<g transform="translate(220,0)"><rect width="100" height="70" rx="5" fill="#E4F0EC"/><path d="M0 52L28 32 48 43 70 29 100 47V70H0Z" fill="#91AFA5"/><rect y="55" width="100" height="15" fill="#C4D8D3"/><text x="50" y="88" text-anchor="middle" font-size="11" fill="currentColor">10分</text></g>
+</svg>
+<p>概念見本。色の差は実測値ではない。背景は地形の意味を変えない。</p>
+</section>
+
+## VDS-MOT-101 — Ambient Temporality / 環境の時間性
+
+必須：背景は時間の経過を表現する。変化自体を鑑賞させる演出ではなく、視線を戻した時に記憶との差を感じられる環境を目指す。背景を情報量・重要度・閲覧数の尺度と誤認させない。
+
+## VDS-MOT-102 — Temporal Hierarchy / 時間の階層
+
+必須：操作応答（即時）、認識対象（利用者の速度または秒単位）、環境（分単位）を独立に扱う。雨景の雨量・速さを変更しても環境時間の速度を変更しない。LPの背景切替7秒を転用しない。
+
+## VDS-MOT-103 — Environmental Invariance / 環境の不変量
+
+必須：地形、水平線、視点、意味を持つ空間構造は時間によって変化させない。光、霧、空の色調、空気遠近、反射光だけを変数とする。利用者が風景モードを明示変更した場合は別の構図を許容する。
+
+## VDS-MOT-104 — Continuous Fluctuation / 連続した揺らぎ
+
+必須：有界な連続ノイズを用い、明確な反復周期や不連続な明滅を避ける。固定シード、滑らかな補間、複数の時間尺度を組み合わせる。反射は光・霧と連動させる。時間尺度は周期ではない。
+
+## VDS-MOT-105 — Attention Neutrality / 注意の非競合
+
+必須：背景はコンテンツの可読性と操作を妨げない。5秒では動きを意識しにくく、3分で初期状態との差に気づけることを初期の評価仮説とする。30秒、10分も確認し、長時間の知覚評価と画素差を区別する。色・透明度は急変させない。
+
+## VDS-MOT-106 — Temporal Continuity / 時間の連続性
+
+必須：記事選択、シャッフル、ピント、画面サイズ、全画面切替では環境の経過時間を初期化しない。別ビューや非表示から戻る時は停止位置から続ける。ページ再読み込み時の初期化は許容する。
+
+## VDS-MOT-107 — Temporal Autonomy / 環境時間の自律性
+
+必須：環境時間は利用者の入力やコンテンツの再生速度と独立させる。入力のたびに景色を切り替えない。描画は固定地形をキャッシュし、環境の合成状態を毎秒4回（250ms間隔）を初期値として更新する。
+
+## VDS-MOT-108 — Temporal Stillness / 時間の静止
+
+必須：一時停止、タブ非表示、画面外、軽減モーション時は環境時間を停止する。再開で停止中の経過時間を加算しない。停止時も現在の風景と文字・操作を保持する。OSの軽減設定中は背景変化を止める。
+
+### 雨景の初期トークン
+
+| 変数 | 範囲 | 代表時間 |
+| --- | --- | --- |
+| 光源の水平位置 | 幅の52〜64% | 240秒 |
+| 光の強度 | 合成係数0.24〜0.42 | 300秒 |
+| 霧 | 合成係数0.10〜0.26 | 180秒 |
+| 空の色調 | 暖色〜青緑 | 420秒 |
+| 反射 | 合成係数0.12〜0.26 | 光75%・霧の薄さ25% |
+| 水平線 | 高さの79% | 固定 |
+| 更新間隔 | 250ms | 可視・再生中のみ |
+
+正本は[design-tokens.json](../tokens/design-tokens.json) の motion.ambientEnvironment。これらは雨景の初期値であり、他のUIの必須速度ではない。LPの既存モーション値は変更しない。

@@ -1,6 +1,6 @@
 # 現在有効な仕様
 
-**vivia Design System：0.2.0。基準日：2026-12-12。** ブランドの基準版は`vivia-v0.4.18`、図解規格は`fig-design-system v0.1.0`。これらは異なる成果物の版であり、一つの番号へ統合しない。
+**vivia Design System：0.3.0。基準日：2026-12-12。** ブランドの基準版は`vivia-v0.4.18`、図解規格は`fig-design-system v0.1.0`。これらは異なる成果物の版であり、一つの番号へ統合しない。
 
 ## VDS-GOV-001 — 正本と適用範囲を分ける
 
@@ -54,3 +54,7 @@
 ## 0.2.0 — LPとUIの独立
 
 Editorial System（LP）と Interface System（Quiet Instruments）を分ける。書体・角丸・余白・密度の正本は systems.editorial / systems.interface。旧共通トークンは互換用、基準ブランド値とFIG固定版は不変。新規UIは[UI規則](../media/ui.md)・[文字](../foundations/typography.md)・[余白](../foundations/layout.md)を優先する。
+
+## 0.3.0 — 環境の時間性
+
+思索型UIのAmbient Temporalityを規範化する。環境時間の独立、時間階層、不変量、連続ノイズ、注意の非競合、連続性、自律性、静止を[モーション規則](../foundations/motion.md)で定義する。motion.ambientEnvironmentはLPのatmosphereおよびUIのinterfaceと別スコープである。

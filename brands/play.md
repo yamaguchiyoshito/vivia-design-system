@@ -1,6 +1,6 @@
 # play. — 比較と意外性から知性で遊ぶ
 
-**規格版：0.2.0。基準版：vivia-v0.4.18。** `brand: play` に適用する。
+**規格版：0.3.0。基準版：vivia-v0.4.18。** `brand: play` に適用する。
 
 <section class="reference-example" aria-labelledby="ex-brand-play">
 <p class="sample-label">表現見本 · 比較と知的遊戯</p>
