@@ -1,6 +1,6 @@
 # 現在有効な仕様
 
-**vivia Design System：0.1.1。基準日：2026-12-06。** ブランドの基準版は`vivia-v0.4.18`、図解規格は`fig-design-system v0.1.0`。これらは異なる成果物の版であり、一つの番号へ統合しない。
+**vivia Design System：0.2.0。基準日：2026-12-12。** ブランドの基準版は`vivia-v0.4.18`、図解規格は`fig-design-system v0.1.0`。これらは異なる成果物の版であり、一つの番号へ統合しない。
 
 ## VDS-GOV-001 — 正本と適用範囲を分ける
 
@@ -38,7 +38,7 @@
 
 詳細は[モーションの現行規則](../foundations/motion.md)。旧文書に「現行」と書かれた古い節から値を抜き出さない。
 
-## v0.1.1の提供範囲
+## v0.2.0の提供範囲
 
 | 項目 | 提供内容 |
 | --- | --- |
@@ -50,3 +50,7 @@
 | 配布 | 閲覧サイト、参照資料、制作・レビュースキル |
 
 本版は任意の依頼から全媒体を自動生成する万能エンジンではない。PowerPoint・動画・商業印刷の自動生成、元viviaサイトの全機能移植、複数AI製品の実機比較は、実施済みの範囲と区別する。検証状況は[検証記録](../docs/verification.md)を参照する。
+
+## 0.2.0 — LPとUIの独立
+
+Editorial System（LP）と Interface System（Quiet Instruments）を分ける。書体・角丸・余白・密度の正本は systems.editorial / systems.interface。旧共通トークンは互換用、基準ブランド値とFIG固定版は不変。新規UIは[UI規則](../media/ui.md)・[文字](../foundations/typography.md)・[余白](../foundations/layout.md)を優先する。

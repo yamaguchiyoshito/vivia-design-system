@@ -1,5 +1,5 @@
 {
-  "version": "0.1.1",
+  "version": "0.2.0",
   "base_rules": [
     "governance/current-spec.md",
     "foundations/principles.md",
@@ -22,7 +22,8 @@
       "review": [
         "ナビゲーションと最初の操作を確認する",
         "390/768/1440pxで主要内容とページ幅を確認する",
-        "背景停止と軽減設定を確認する"
+        "背景停止と軽減設定を確認する",
+        "Editorial System: LPの構図と局所UIを区別する"
       ],
       "rules": [
         "media/website.md"
@@ -38,7 +39,8 @@
       "review": [
         "キーボード・タッチで目的の操作を完了する",
         "loading/empty/error/selected/disabled/focusの必要な状態を確認する",
-        "390/768/1440pxでページ幅とスクロール領域を確認する"
+        "390/768/1440pxでページ幅とスクロール領域を確認する",
+        "Quiet Instruments: 認識対象と操作の書体、曲率、余白、44px操作領域を確認する"
       ],
       "rules": [
         "media/ui.md"

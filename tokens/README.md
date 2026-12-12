@@ -1,6 +1,6 @@
 # トークンの正本と出力
 
-`baseline-v0.4.18.json` は、受領した `vivia-v0.4.18/rules/tokens.json` の変更していない写しです。`design-tokens.json` は、その値を制作時の役割へ割り当てる v0.1.1 の正本です。基準ファイルの SHA-256 を保持し、基準の4ブランドの値が変わっていないことを `scripts/check.py` で確認します。
+`baseline-v0.4.18.json` は、受領した `vivia-v0.4.18/rules/tokens.json` の変更していない写しです。`design-tokens.json` は、その値を制作時の役割へ割り当てる v0.2.0 の正本です。基準ファイルの SHA-256 を保持し、基準の4ブランドの値が変わっていないことを `scripts/check.py` で確認します。
 
 ## 値と意味を分ける
 
@@ -42,3 +42,7 @@ CSSは変数と図の埋め込み面を提供します。文字サイズ、フ�
 ## 値の由来
 
 8pxの余白単位とレビュー幅390/768/1440pxは基準版から引き継ぎます。ブラウザー本文18px・注釈14px・読み幅780px・最大幅1360pxは、基準版の設計目安の範囲からこの体系で選んだ既定値です。投影本文24pt、印刷本文11pt、UI応答160ms、操作部品の角丸2pxは、VDS 0.1.0で追加した制作既定値です。ブランドごとの演出は基準の現在のタイムラインを保持し、UI応答時間と分けて扱います。
+
+## 0.2.0 — 役割別トークン
+
+systems.editorial と systems.interface は独立した名前空間。生成CSSでは --vds-editorial-* / --vds-interface-* に展開する。例：--vds-interface-radius-panel: 16px、--vds-interface-profiles-contemplative-measure: 600px。data-system="interface" / data-system="editorial" で旧radius-controlの互換値を局所指定できる。新規制作は役割別の値を使う。

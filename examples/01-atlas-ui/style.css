@@ -434,3 +434,17 @@
     min-height:190px
   }
 }
+
+/* Quiet Instruments / exploratory profile */
+.opening{gap:32px;padding:40px 0 32px}
+.opening h1{font:500 var(--vds-interface-type-page)/1.4 var(--vds-interface-profiles-exploratory-font)}
+.explorer-top{border-block:0;padding:16px 0}
+.mode-switch{background:var(--vds-brand-base);padding:4px;border-radius:var(--vds-interface-radius-tab)}
+.mode-switch button{border-radius:var(--vds-interface-radius-tab);min-height:44px}
+.note-card{border-radius:var(--vds-interface-radius-panel);border:1px solid transparent;padding:24px}
+.note-card[aria-pressed=true]{border:1px solid var(--vds-color-primary);padding:24px}
+.note-card h3{font:500 var(--vds-interface-type-item)/1.5 var(--vds-interface-profiles-exploratory-font)}
+.note-detail h2{font:400 22px/1.5 var(--vds-interface-profiles-contemplative-font)}
+.note-detail blockquote{font-family:var(--vds-interface-profiles-contemplative-font);line-height:1.95}
+.state-panel{border-radius:var(--vds-interface-radius-panel)}
+.card-number,.results-bar{font-variant-numeric:tabular-nums}

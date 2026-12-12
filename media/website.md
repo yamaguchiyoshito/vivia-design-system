@@ -1,6 +1,6 @@
 # Webサイトを制作する
 
-**規格版：0.1.1。指定：`artifact: website`。** ブランドを体験し、記事・機能・詳細へ進むサイトに適用する。長文の読解は[記事](article.md)、継続的な操作は[UI](ui.md)も参照する。
+**規格版：0.2.0。指定：`artifact: website`。** ブランドを体験し、記事・機能・詳細へ進むサイトに適用する。長文の読解は[記事](article.md)、継続的な操作は[UI](ui.md)も参照する。
 
 <section class="reference-example" aria-labelledby="ex-media-website">
 <p class="sample-label">構成見本 · Webの入口</p>
@@ -45,3 +45,7 @@
 **正例**：ロゴの出現中でも記事一覧へ進める。**反例**：長いイントロの終了後にだけナビゲーションが表示される。
 
 **基準版の根拠**：`rules/02-website.md`、`03-art-direction.md`、`06-review.md`。新規制作の成果物構成は本規格で追加した。
+
+## VDS-WEB-101 — Editorial System / LPの造形
+
+必須：LPは思想を体験する空間としてブランドの写真、色面、編集的書体と構図を扱う。UIの曲率や密度をLP全体へ強制しない。操作機能には局所的に[Interface System](ui.md)を適用する。専用トークンは systems.editorial。ブランド原本、動きの停止、最初から使える導線を保持する。

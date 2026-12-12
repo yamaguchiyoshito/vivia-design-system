@@ -39,7 +39,7 @@ class ScopeTests(unittest.TestCase):
                     self.assertEqual("VD-DELIVERY-001" in codes, delivery not in deliveries)
 
     def test_versions_unknown_fields_and_empty_content_fail(self):
-        for changes in [{"version": "0.2.0"}, {"brand_baseline": "vivia-v0.4.17"}, {"brand": "custom"},
+        for changes in [{"version": "0.3.0"}, {"brand_baseline": "vivia-v0.4.17"}, {"brand": "custom"},
                         {"theme": "red"}, {"title": "  "}, {"motion": "slow"}]:
             with self.subTest(changes=changes):
                 self.assertIn("VD-SCHEMA-001", {issue.code for issue in validate_brief(brief(**changes), integrity=False)})
@@ -183,6 +183,17 @@ class IntegrityTests(unittest.TestCase):
         self.assertEqual(resolve_tokens("vivia")["roles"]["identity"], {"forest": "#192822", "ivory": "#F1EEE5"})
         self.assertEqual(source["primitives"]["accents"]["discovery"], "#B95740")
         self.assertEqual(resolve_tokens("vivia")["roles"]["atmosphere"]["accent"], "#D47C63")
+
+    def test_independent_systems_and_semantic_type(self):
+        systems = resolve_tokens("atlas")["systems"]
+        self.assertEqual(systems["editorial"]["radius"]["control"], "2px")
+        self.assertEqual(systems["interface"]["radius"]["icon"], "999px")
+        self.assertEqual(systems["interface"]["profiles"]["contemplative"]["font"], resolve_tokens("atlas")["typography"]["font_display"])
+        self.assertEqual(systems["interface"]["profiles"]["exploratory"]["font"], resolve_tokens("atlas")["typography"]["font_body"])
+        self.assertEqual(systems["interface"]["profiles"]["observational"]["numbers"], "tabular-nums")
+        css = generate_css()
+        self.assertIn("--vds-interface-radius-panel: 16px", css)
+        self.assertIn("--vds-interface-profiles-contemplative-measure: 600px", css)
 
     def test_css_preserves_four_brand_scopes_and_reduced_motion(self):
         css = generate_css()

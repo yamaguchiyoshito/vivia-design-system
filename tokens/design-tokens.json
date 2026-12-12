@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "brand_baseline": "vivia-v0.4.18",
   "baseline_tokens_sha256": "8f60c6b52d711f331dd220189b182831ff3a8fb6b587a1a1894f2ddba8973c00",
   "status": "normative-runtime-source",
@@ -309,6 +309,93 @@
   "notes": [
     "色の基礎値は基準版の値を保持する。viviaの暗背景用accent #D47C63は現行HTMLの--red由来。",
     "decorative borderは文字色・操作境界の最低コントラストを保証しない。操作境界はborder.controlを使う。",
-    "figure.*は中立の埋め込み面だけを定義する。FIG内の主題色・形・線は固定FIG規格のプロファイルを使う。"
-  ]
+    "figure.*は中立の埋め込み面だけを定義する。FIG内の主題色・形・線は固定FIG規格のプロファイルを使う。",
+    "systems.editorial / systems.interface は独立した正本。旧共通geometry、spacing、browser typographyは互換用。"
+  ],
+  "systems": {
+    "editorial": {
+      "radius": {
+        "control": "2px",
+        "surface": "0px"
+      },
+      "space": {
+        "micro": "8px",
+        "related": "16px",
+        "panel": "40px",
+        "section": "96px",
+        "gutter": "clamp(24px,6vw,96px)"
+      },
+      "type": {
+        "display": "clamp(40px,5vw,72px)",
+        "page": "40px",
+        "section": "28px",
+        "body": "18px",
+        "label": "14px",
+        "caption": "13px",
+        "bodyLeading": "1.8",
+        "headingLeading": "1.3",
+        "tracking": "0.02em"
+      }
+    },
+    "interface": {
+      "radius": {
+        "content": "0px",
+        "input": "8px",
+        "tab": "999px",
+        "panel": "16px",
+        "floating": "24px",
+        "icon": "999px"
+      },
+      "space": {
+        "micro": "4px",
+        "related": "8px",
+        "group": "12px",
+        "panel": "24px",
+        "section": "32px",
+        "gutter": "clamp(16px,3vw,32px)",
+        "cognitive": "clamp(48px,10vh,128px)"
+      },
+      "type": {
+        "page": "26px",
+        "section": "20px",
+        "item": "16px",
+        "body": "15px",
+        "label": "14px",
+        "caption": "13px",
+        "controlLeading": "1.4",
+        "controlWeight": "500"
+      },
+      "target": "44px",
+      "profiles": {
+        "contemplative": {
+          "font": "Georgia, \"Yu Mincho\", \"Noto Serif CJK JP\", serif",
+          "body": "17px",
+          "passage": "20px",
+          "mobileBody": "16px",
+          "mobilePassage": "18px",
+          "leading": "1.95",
+          "tracking": "0.02em",
+          "measure": "600px",
+          "weight": "400"
+        },
+        "exploratory": {
+          "font": "system-ui, \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", sans-serif",
+          "body": "15px",
+          "leading": "1.6",
+          "tracking": "0",
+          "measure": "680px",
+          "weight": "400"
+        },
+        "observational": {
+          "font": "system-ui, \"Hiragino Kaku Gothic ProN\", \"Noto Sans CJK JP\", sans-serif",
+          "body": "14px",
+          "leading": "1.5",
+          "tracking": "0",
+          "measure": "680px",
+          "weight": "400",
+          "numbers": "tabular-nums"
+        }
+      }
+    }
+  }
 }

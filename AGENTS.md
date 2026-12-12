@@ -17,3 +17,7 @@
 ## 実装方針
 
 Python 3.11以上。JSONを正本とし、Markdownは人間とAIが同じ文書を参照する。site/、dist/、build/は生成物。既存FIGリポジトリとvivia基準版は変更しない。外部解析サービスやCDNに依存しない閲覧サイトを作る。
+
+## Editorial / Interface (0.2.0)
+
+LPはEditorial System、操作するUIはQuiet Instrumentsを適用する。認識対象（明朝）・認識手段（ゴシック）・認識尺度（等幅数字）を区別し、systems.editorial / systems.interfaceを正本にする。試読・雨景の本文は明朝を維持する。UIの曲率・余白・状態・44px操作領域を確認し、実表示の未検証を明記する。

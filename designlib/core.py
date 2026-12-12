@@ -13,7 +13,7 @@ import yaml
 from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.1.1"
+VERSION = "0.2.0"
 BASELINE = "vivia-v0.4.18"
 FIG_VERSION = "fig-design-system@0.1.0"
 MAX_INPUT_BYTES = 256 * 1024
@@ -261,7 +261,7 @@ def resolve_tokens(brand: str, root: Path = ROOT) -> dict:
              for namespace, entries in tokens["roles"].items()}
     return {"brand": brand, "primitives": source, "roles": roles, "spacing": tokens["spacing"],
             "typography": tokens["typography"], "geometry": tokens["geometry"],
-            "motion": tokens["motion"], "identity": tokens["identity"]}
+            "motion": tokens["motion"], "identity": tokens["identity"], "systems": tokens["systems"]}
 
 
 def resolve_brief(brief: dict, root: Path = ROOT) -> dict:
@@ -358,6 +358,17 @@ def generate_css(root: Path = ROOT) -> str:
         values["--vds-motion-response"] = f"{source['motion']['interface']['responseMs']}ms"
         values["color-scheme"] = "dark" if brand in {"vivia", "studio"} else "light"
         parts.append(selector + " {\n" + "\n".join(f"  {key}: {value};" for key, value in values.items()) + "\n}")
+    # Independent system namespaces; retain legacy aliases for existing artifacts.
+    def flatten(prefix, node):
+        for key, value in node.items():
+            name = prefix + "-" + key
+            if isinstance(value, dict):
+                yield from flatten(name, value)
+            else:
+                yield name, value
+    parts.append(":root {\n" + "\n".join(f"  {key}: {value};" for key, value in flatten("--vds", source["systems"])) + "\n}")
+    parts += ['[data-system="interface"] { --vds-radius-control: var(--vds-interface-radius-input); }',
+              '[data-system="editorial"] { --vds-radius-control: var(--vds-editorial-radius-control); }']
     parts += ["[data-motion=\"static\"], [data-motion=\"reduced\"] { --vds-motion-response: 0ms; }",
               "@media (prefers-reduced-motion: reduce) { :root, [data-brand] { --vds-motion-response: 0ms; } }",
               ".vds-figure { background: #FFFFFF; color: #24332C; overflow: auto; }",
