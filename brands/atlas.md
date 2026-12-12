@@ -1,6 +1,6 @@
 # atlas. — 認識を観測し、接続する
 
-**規格版：0.9.0。基準版：vivia-v0.4.18。** `brand: atlas` に適用する。
+**規格版：0.10.0。基準版：vivia-v0.4.18。** `brand: atlas` に適用する。
 
 <section class="reference-example" aria-labelledby="ex-brand-atlas">
 <p class="sample-label">表現見本 · 観測と探索</p>

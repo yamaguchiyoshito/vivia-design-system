@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "brand_baseline": "vivia-v0.4.18",
   "baseline_tokens_sha256": "8f60c6b52d711f331dd220189b182831ff3a8fb6b587a1a1894f2ddba8973c00",
   "status": "normative-runtime-source",
@@ -637,6 +637,48 @@
         420,
         600
       ]
+    },
+    "peripheralWorld": {
+      "scope": "interface.contemplative.pond-gaze",
+      "composition": "asymmetric",
+      "geometry": {
+        "edgeRatio": 0.135,
+        "mobileEdgeRatio": 0.11,
+        "mobileBreakpoint": 540,
+        "maxEdgePx": 184,
+        "wordInsetPx": 6
+      },
+      "branch": {
+        "side": "upper-left",
+        "stroke": "#718B73",
+        "leaf": "#84977B",
+        "strokeAlpha": 0.62,
+        "leafAlpha": 0.55,
+        "tipBendRatio": 0.095
+      },
+      "grass": {
+        "side": "lower-left",
+        "count": 6,
+        "stroke": "#718B73",
+        "alpha": 0.53,
+        "maxBendDeg": 16
+      },
+      "stone": {
+        "side": "right-middle",
+        "centerY": 0.64,
+        "fill": "#A4B4A3",
+        "highlight": "#E9EEE3",
+        "stroke": "#718B73",
+        "alpha": 0.68
+      },
+      "reflection": {
+        "alpha": 0.13,
+        "variation": 0.025
+      },
+      "motion": "existing-wind-only",
+      "reducedMotion": "static-periphery",
+      "semantic": "non-instrumental",
+      "central": "open-water"
     }
   },
   "identity": {

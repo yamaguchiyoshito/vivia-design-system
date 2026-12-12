@@ -1,6 +1,6 @@
 # World Continuity — 世界の連続性
 
-**規格版：0.9.0。適用：vivia.の世界観を表現するブランド・思索／探索UI・静止表現。** 共通参照として提供するが、世界観モチーフを設計・使用する場合に限り以下の規則を適用する。通常の業務UI、記事、FIGへ風景を強制しない。各ブランド・媒体の固有規則を維持する。
+**規格版：0.10.0。適用：vivia.の世界観を表現するブランド・思索／探索UI・静止表現。** 共通参照として提供するが、世界観モチーフを設計・使用する場合に限り以下の規則を適用する。通常の業務UI、記事、FIGへ風景を強制しない。各ブランド・媒体の固有規則を維持する。
 
 vivia.は知識を操作する道具であると同時に、知識の中に滞在するための環境である。異なるUIは同じ世界に対する異なる身体の置き方を提供する。世界の一貫性は機能や外観の同一性ではなく、現象の共存可能性によって成立する。
 
@@ -121,3 +121,48 @@ motif:
 ## 邂逅の形式
 
 [Modes of Encounter](../media/world-motifs.md)は散策の空間の偶然性、波際の時間の偶然性、投瓶の到来の偶然性を扱う。個別プロファイルを採用しない世界観表現には強制しない。
+
+## Peripheral World — 周縁に存在する世界
+
+中央の認識対象だけでなく、周縁に持続する存在があることで、観察者が世界の中にいることを感じられる。池では、左上の枝、左下の草・葦、右側の石、左右の曖昧な反射を組み合わせる。世界観モチーフに周縁を採用する場合の規則であり、通常UIや他のモチーフへ一律適用しない。
+
+<section class="reference-example" aria-labelledby="peripheral-example">
+<h2 id="peripheral-example">周縁には持続する存在を、中央には生まれて消える現象を</h2>
+<svg viewBox="0 0 360 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="左上に画面外から伸びる枝、左下に草、右側に一部だけ見える石。中央は余白のある水面。" style="width:100%;height:auto">
+<defs><linearGradient id="peripheral-water" x2="0" y2="1"><stop stop-color="#E7EDE1"/><stop offset="1" stop-color="#C7D8CB"/></linearGradient><radialGradient id="peripheral-shade"><stop stop-color="#46614C" stop-opacity=".13"/><stop offset="1" stop-color="#46614C" stop-opacity="0"/></radialGradient></defs>
+<rect width="360" height="230" rx="12" fill="url(#peripheral-water)"/>
+<ellipse cx="5" cy="65" rx="56" ry="74" fill="url(#peripheral-shade)"/><ellipse cx="360" cy="160" rx="57" ry="57" fill="url(#peripheral-shade)"/>
+<g fill="none" stroke="#718B73" stroke-linecap="round"><path d="M0 1Q25 13 35 42T46 72" stroke-width="1.5"/><path d="M23 21Q32 16 43 19M32 38Q45 38 51 48M35 43Q26 54 30 64" stroke-width=".8"/><path d="M3 230Q3 181 23 158M15 230Q10 193 34 181M28 230Q24 209 43 197M1 230Q0 196 8 180" opacity=".65"/></g>
+<g fill="#84977B" opacity=".65"><ellipse cx="42" cy="20" rx="7" ry="3" transform="rotate(20 42 20)"/><ellipse cx="49" cy="46" rx="6" ry="3" transform="rotate(30 49 46)"/><ellipse cx="30" cy="62" rx="6" ry="3" transform="rotate(75 30 62)"/><ellipse cx="45" cy="69" rx="7" ry="3" transform="rotate(55 45 69)"/></g>
+<path d="M321 152Q313 134 335 120Q353 112 360 119V159Q339 161 321 152Z" fill="#A4B4A3" fill-opacity=".65" stroke="#718B73" stroke-width=".6"/><path d="M321 152Q340 163 360 157" stroke="#718B73" stroke-width=".7" fill="none"/>
+<g fill="none" stroke="#668C7C" stroke-width=".7"><ellipse cx="179" cy="111" rx="28" ry="12" opacity=".46"/><ellipse cx="179" cy="111" rx="57" ry="25" opacity=".3"/><ellipse cx="179" cy="111" rx="82" ry="35" opacity=".18"/></g>
+<text x="179" y="107" text-anchor="middle" font-family="serif" font-size="13" fill="#263D30">同じ場所にいても、時間は流れる。</text>
+</svg>
+<p>静止概念見本。文章は教材用。枝と草は風が吹いた時だけ動き、石は不変。オブジェクトは記事や接続を表さない。</p>
+</section>
+
+## VDS-WLD-009 — Peripheral Anchoring / 周縁の手がかり
+
+必須：観察者の位置を、中央の主対象ではなく周縁の少数の存在から感じさせる。Pond Gazeでは枝・草・石を異なる距離と質感の手がかりにする。非道具的な存在としてクリックを要求せず、表示領域を操作面として奪わない。
+
+## VDS-WLD-010 — Partial Existence / 部分として存在するもの
+
+必須：周縁のオブジェクトを画面内で完結させず、枝の根元や石の一部を画面外に置く。画面外の世界の連続性を暗示する。背景の具体物を過剰に描かず、写実性より線画と淡い面の感覚を優先する。
+
+## VDS-WLD-011 — Organic Asymmetry / 有機的な非対称性
+
+必須：左右を同じ形、数、高さで埋める額縁構成を避ける。Pond Gazeでは左上の枝と葉、左下の草、右中景の石と曖昧な反射を初期構成とする。構図は同じ画面の滞在中に無作為に変更しない。
+
+## VDS-WLD-012 — Temporal Reference / 時間認識の基準
+
+必須：石などの不変の存在を、波紋・文章・外乱の有限時間に対する時間的な基準とする。背景の連続的な光の変化は許容するが、環境時間や記事の選択によって石の位置や形を変えない。視点・構図の不変量を保持する。
+
+## VDS-WLD-013 — Reactive Presence / 外乱への応答
+
+必須：枝・葉・草は通常時に静止し、既存の風の外乱の方向・包絡・時間に応答する。枝と草に独立した自律振動や発生周期を付けない。風が終わると元の姿へ連続的に戻る。一時停止ではその状態を保持し、軽減モーションでは静止した姿を表示する。石は風に反応させない。VDS-MOT-109〜115を維持する。
+
+## VDS-WLD-014 — Central Emptiness / 中央の余白
+
+必須：周縁が認識対象を遮らないよう、中央の水面を開放する。Pond Gazeの初期値は左右各13.5%以内（狭幅11%、上限184 CSS px）の周縁、残りの中央を文章の配置領域とする。波紋は境界に固定せず広がってよい。狭い画面では装飾の幅を抑え、文章を欠けさせない。色、線、動きの追加によって背景と認識対象を競合させない。
+
+正本は[トークン](../tokens/design-tokens.json)の motion.peripheralWorld。World Continuity、Pond Gaze、External Disturbance、Epistemic Fragmentを保持する。初期構成に浮葉や花は含めない。

@@ -70,3 +70,7 @@ motion.epistemicFragmentは原文候補の文字数、出典種別、顕在化�
 ## 0.9.0 — 邂逅の形式
 
 motion.wandering / shoreline / bottleArrival はそれぞれ散策・波際・投瓶の描画と時間の初期値。[個別規則](../media/world-motifs.md)に従う。他のモーション値は不変。
+
+## 0.10.0 — 周縁
+
+motion.peripheralWorldは池の周縁の幅、枝・草・石・反射の表現、既存の風と静止の関係を定義する。既存の環境・外乱・切片の値は変更しない。

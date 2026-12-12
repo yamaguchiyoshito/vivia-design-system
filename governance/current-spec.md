@@ -1,6 +1,6 @@
 # 現在有効な仕様
 
-**vivia Design System：0.9.0。基準日：2026-12-12。** ブランドの基準版は`vivia-v0.4.18`、図解規格は`fig-design-system v0.1.0`。これらは異なる成果物の版であり、一つの番号へ統合しない。
+**vivia Design System：0.10.0。基準日：2026-12-12。** ブランドの基準版は`vivia-v0.4.18`、図解規格は`fig-design-system v0.1.0`。これらは異なる成果物の版であり、一つの番号へ統合しない。
 
 ## VDS-GOV-001 — 正本と適用範囲を分ける
 
@@ -82,3 +82,7 @@ Editorial System（LP）と Interface System（Quiet Instruments）を分ける�
 ## 0.9.0 — 邂逅の形式
 
 [Modes of Encounter](../media/world-motifs.md)（VDS-WLD-101〜112）と motion.wandering / shoreline / bottleArrival を追加。散策・波際・投瓶の主体性、時間、状態、記事選択と復帰を規定。既存のWorld Continuity、Epistemic Fragment、波紋・外乱・FIG・トークン値は維持。
+
+## 0.10.0 — 周縁に存在する世界
+
+[Peripheral World](../foundations/world-continuity.md)（VDS-WLD-009〜014）を追加。周縁の手がかり、部分としての存在、非対称、時間の基準、外乱への応答、中央の余白を規定する。motion.peripheralWorldはPond Gazeの任意プロファイル。Modes of Encounterと既存の数値・規則を保持する。

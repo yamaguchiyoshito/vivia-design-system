@@ -1,6 +1,6 @@
 # 操作するUIを制作する
 
-**規格版：0.9.0。指定：`artifact: ui`。** 検索、比較、選択、編集、保存など、利用者の行動を支える画面に適用する。
+**規格版：0.10.0。指定：`artifact: ui`。** 検索、比較、選択、編集、保存など、利用者の行動を支える画面に適用する。
 
 <section class="reference-example" aria-labelledby="ex-media-ui">
 <p class="sample-label">状態の見本 · 検索結果が0件のとき</p>
@@ -96,3 +96,7 @@ VDS-WLD-006の具体化として、Pond Gazeでは[External Disturbance](../foun
 ## Modes of Encounter / 邂逅の形式
 
 散策は探索と局所的な思索、波際と投瓶は思索型。[個別UI規則](world-motifs.md)（VDS-WLD-101〜112）を適用する。既存の地図・道筋・波紋・外乱を置換しない。原文の切片を使う場合はEpistemic Fragmentを併用する。
+
+## 周縁を持つ思索型UI
+
+Pond Gazeに周縁を採用する場合は[Peripheral World](../foundations/world-continuity.md)（VDS-WLD-009〜014）を適用する。枝・草・石・淡い反射は非対称の周縁に留め、中央の余白を認識対象に残す。既存の風に応答させ、操作・記事・時間の不変量を維持する。

@@ -1,6 +1,6 @@
 # vivia. — 世界を感じる方法をひらく
 
-**規格版：0.9.0。基準版：vivia-v0.4.18。** `brand: vivia` に適用する。
+**規格版：0.10.0。基準版：vivia-v0.4.18。** `brand: vivia` に適用する。
 
 <section class="reference-example" aria-labelledby="ex-brand-vivia">
 <p class="sample-label">表現見本 · マスターブランド</p>

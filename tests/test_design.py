@@ -200,6 +200,17 @@ class IntegrityTests(unittest.TestCase):
         self.assertEqual(source["primitives"]["accents"]["discovery"], "#B95740")
         self.assertEqual(resolve_tokens("vivia")["roles"]["atmosphere"]["accent"], "#D47C63")
 
+    def test_peripheral_world_tokens(self):
+        p = resolve_tokens("atlas")["motion"]["peripheralWorld"]
+        self.assertEqual(p["composition"], "asymmetric")
+        self.assertLessEqual(p["geometry"]["edgeRatio"], .15)
+        self.assertLessEqual(p["geometry"]["mobileEdgeRatio"], p["geometry"]["edgeRatio"])
+        self.assertEqual(p["branch"]["side"], "upper-left")
+        self.assertEqual(p["grass"]["side"], "lower-left")
+        self.assertEqual(p["stone"]["side"], "right-middle")
+        self.assertEqual(p["motion"], "existing-wind-only")
+        self.assertEqual(p["reducedMotion"], "static-periphery")
+
     def test_epistemic_fragment_tokens(self):
         p = resolve_tokens("atlas")["motion"]["epistemicFragment"]
         self.assertEqual(p["selection"]["sourcePriority"], ["stored-body", "stored-excerpt"])

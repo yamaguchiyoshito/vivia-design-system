@@ -1,6 +1,6 @@
 # スライドを制作する
 
-**規格版：0.9.0。指定：`artifact: slides`。** 提案、解説、発表、制作事例に適用する。v0.1.0の基準作例は編集可能なHTMLデッキと印刷CSSである。
+**規格版：0.10.0。指定：`artifact: slides`。** 提案、解説、発表、制作事例に適用する。v0.1.0の基準作例は編集可能なHTMLデッキと印刷CSSである。
 
 <section class="reference-example" aria-labelledby="ex-media-slides">
 <p class="sample-label">スライドの見本 · 1ページの役割</p>
