@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "0.19.0",
+  "version": "0.20.0",
   "brand_baseline": "vivia-v0.4.18",
   "baseline_tokens_sha256": "8f60c6b52d711f331dd220189b182831ff3a8fb6b587a1a1894f2ddba8973c00",
   "status": "normative-runtime-source",
@@ -1380,6 +1380,124 @@
         "timestackHz": 10,
         "projectedHeight": 700,
         "manualTemporalReview": true
+      }
+    },
+    "shorelineMemory": {
+      "scope": "interface.contemplative.shoreline.littoral-memory",
+      "extends": "motion.shorelineDynamic",
+      "infragravity": {
+        "amplitudes": [
+          0.063,
+          0.025
+        ]
+      },
+      "incident": {
+        "weakRunup": [
+          0.025,
+          0.045
+        ],
+        "normalRunup": [
+          0.075,
+          0.12
+        ],
+        "strongRunup": [
+          0.125,
+          0.17
+        ],
+        "frontRunupMax": 0.22,
+        "frontRetreatMax": 0.085,
+        "backwashSeconds": [
+          4.4,
+          7
+        ],
+        "retreatRecoverySeconds": [
+          3,
+          4.5
+        ],
+        "retreatAmplitude": [
+          0.025,
+          0.055
+        ],
+        "retreatOnsetFraction": 0.27,
+        "quietIntervalSeconds": [
+          9,
+          12
+        ],
+        "quietGroupThreshold": 0.3,
+        "quietGapProbability": 0.34
+      },
+      "fields": {
+        "normalRange": [
+          -0.42,
+          0.42
+        ],
+        "desktopGrid": [
+          512,
+          240
+        ],
+        "mobileGrid": [
+          384,
+          160
+        ],
+        "residualFoamHalfLifeSeconds": [
+          5,
+          10
+        ],
+        "film": {
+          "initialThickness": [
+            0.006,
+            0.012
+          ],
+          "halfLifeSeconds": [
+            1.5,
+            2.5
+          ],
+          "drainSpeed": [
+            0.006,
+            0.022
+          ],
+          "flowCoupling": 0.18,
+          "visibleThreshold": 0.0015,
+          "foamMobility": 0.55,
+          "maxThickness": 0.012
+        }
+      },
+      "review": {
+        "normalSpanPx": [
+          105,
+          140
+        ],
+        "largeSpanPx": [
+          160,
+          180
+        ],
+        "advanceSpeedP95": [
+          45,
+          65
+        ],
+        "retreatSpeedP95": [
+          22,
+          30
+        ],
+        "filmVisibleSeconds": [
+          3,
+          7
+        ],
+        "overlapRatio": [
+          0.1,
+          0.25
+        ],
+        "quietGapRatio": [
+          0.05,
+          0.1
+        ],
+        "seedCount": 100,
+        "timestackSeconds": [
+          120,
+          600
+        ],
+        "timestackHz": 10,
+        "projectedHeight": 700
       }
     }
   },
