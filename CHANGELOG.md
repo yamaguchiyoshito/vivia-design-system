@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.19.0 — 2026-12-13
+
+- Dynamic Littoral（VDS-WLD-183〜188）を追加。平均水際の移動と4.8〜8.2秒の寄せ引き、波群、沖からの連続到来、残留泡と瓶の慣性を規定。
+- motion.shorelineDynamic、時間断面による評価計画、制作ブリーフ・例の版を更新。旧値を保持。
+
 ## 0.18.0 — 2026-12-13
 
 - Spatial Coherence（VDS-WLD-177〜182）、motion.shorelineSpatial を追加。沖の波・瓶・泡・水際を共通の遠近で表現。画面外からの到来を規定。
