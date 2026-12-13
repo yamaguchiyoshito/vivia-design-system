@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "brand_baseline": "vivia-v0.4.18",
   "baseline_tokens_sha256": "8f60c6b52d711f331dd220189b182831ff3a8fb6b587a1a1894f2ddba8973c00",
   "status": "normative-runtime-source",
@@ -1202,6 +1202,39 @@
       "legacyHash": "#bottle",
       "projection": "shoreline-fixed",
       "refloat": "on-incoming-wave-after-dwell"
+    },
+    "shorelineSpatial": {
+      "scope": "interface.contemplative.shoreline.spatial-coherence",
+      "extends": "motion.shorelineLiminal + motion.shorelineBottle",
+      "horizonRatio": -0.16,
+      "depthPerNormalUnit": 1.25,
+      "entryCenterRatio": -0.045,
+      "bottleLength": {
+        "widthRatio": 0.2,
+        "heightRatio": 0.18
+      },
+      "offshore": {
+        "crestCount": 7,
+        "spacing": 0.9,
+        "periodSeconds": 20.7,
+        "nearEnd": -0.065,
+        "farFadeStart": 5.8,
+        "farFadeEnd": 7
+      },
+      "drift": {
+        "approachFloor": 0.24,
+        "waveCouplingDepth": 0.26
+      },
+      "review": {
+        "widths": [
+          390,
+          768,
+          1440
+        ],
+        "seedCount": 100,
+        "offscreenEntrance": true,
+        "manualSpatialReview": true
+      }
     }
   },
   "identity": {

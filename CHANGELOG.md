@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.18.0 — 2026-12-13
+
+- Spatial Coherence（VDS-WLD-177〜182）、motion.shorelineSpatial を追加。沖の波・瓶・泡・水際を共通の遠近で表現。画面外からの到来を規定。
+- 旧トークンを保持。制作ブリーフと例の版を0.18.0へ更新。
+
 ## 0.17.0 — 2026-12-13
 
 - Shoreline Drift（VDS-WLD-169〜176）、motion.shorelineBottleを追加。波際の環境と投瓶の偶発的到来を統合。旧プロファイル保持。

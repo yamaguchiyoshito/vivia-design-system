@@ -114,3 +114,8 @@ Editorial System（LP）と Interface System（Quiet Instruments）を分ける�
 ## 0.17.0 — 波際と投瓶の統合
 
 VDS-WLD-169〜176 と motion.shorelineBottle を追加。旧値は維持。統合型のみ独立した投瓶画面を波際へ統合する。
+
+
+## 0.18.0 — 波際の空間整合性
+
+VDS-WLD-177〜182 と motion.shorelineSpatial を追加。波際の画面外連続・共通投影・物体の一定寸法を規定。旧値と他モチーフを保持。
