@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "status": "proposed",
+  "name": "Diurnal Environment",
+  "baseline": "VDS 0.20.0",
+  "scope": "vivia. Reader; candidate values only, not consumed by build/resolve",
+  "candidate_namespace": "systems.diurnalEnvironment",
+  "environment_defaults": {
+    "day": "light",
+    "night": "dark"
+  },
+  "appearance_profiles": {
+    "light": {
+      "surface.background": "#E9EEE3",
+      "surface.panel": "#F5F5ED",
+      "surface.raised": "#FFFFFF",
+      "surface.hover": "#FFFFFF",
+      "text.primary": "#263D30",
+      "text.secondary": "#46614C",
+      "border.decorative": "#849889",
+      "border.control": "#46614C",
+      "focus.ring": "#354C3D",
+      "action.primary": "#354C3D",
+      "action.on_primary": "#FFFFFF",
+      "state.selected": "#DCE4D4",
+      "state.on_selected": "#263D30",
+      "state.error": "#963D30",
+      "relation.confirmed": "#46614C",
+      "relation.candidate": "#75613E",
+      "atmosphere.shadow": "#192822",
+      "atmosphere.light": "#FFFFFF",
+      "atmosphere.accent": "#C6AC73"
+    },
+    "dark": {
+      "surface.background": "#101C16",
+      "surface.panel": "#192822",
+      "surface.raised": "#263D30",
+      "surface.hover": "#263D30",
+      "text.primary": "#F1EEE5",
+      "text.secondary": "#B9C8AE",
+      "border.decorative": "#465A4B",
+      "border.control": "#8DA58E",
+      "focus.ring": "#C6AC73",
+      "action.primary": "#B9C8AE",
+      "action.on_primary": "#101C16",
+      "state.selected": "#354C3D",
+      "state.on_selected": "#F1EEE5",
+      "state.error": "#F0A38F",
+      "relation.confirmed": "#B9C8AE",
+      "relation.candidate": "#C6AC73",
+      "atmosphere.shadow": "#101C16",
+      "atmosphere.light": "#F1EEE5",
+      "atmosphere.accent": "#C6AC73"
+    }
+  },
+  "expression": {
+    "shared": {
+      "content_radius_px": 0,
+      "input_radius_px": 8,
+      "panel_radius_px": 16,
+      "floating_radius_px": 24,
+      "tab_radius_px": 999,
+      "control_target_min_px": 44,
+      "control_label_px": 14,
+      "control_leading": 1.4,
+      "focus_width_px": 2,
+      "focus_offset_px": 3,
+      "active_weight": 600,
+      "active_underline_width_px": 1,
+      "active_underline_offset_px": 5,
+      "control_response_ms": 160
+    },
+    "relations": {
+      "confirmed_stroke_px": 1.5,
+      "candidate_stroke_px": 1.5,
+      "candidate_dash_px": [
+        4,
+        4
+      ],
+      "focused_stroke_px": 2,
+      "cooccurrence": "no semantic edge",
+      "decorative_stroke_px": [
+        0.75,
+        1
+      ],
+      "decorative_opacity": [
+        0.08,
+        0.18
+      ],
+      "scope": "new generic relation views only; existing motif geometry and meanings are unchanged"
+    },
+    "day": {
+      "related_space_px": 8,
+      "group_space_px": 12,
+      "panel_space_px": 24,
+      "section_space_px": 32,
+      "exploratory_body_px": 15,
+      "observational_body_px": 14,
+      "exploratory_leading": 1.6,
+      "observational_leading": 1.5,
+      "exploratory_measure_px": 680,
+      "observational_numbers": "tabular-nums"
+    },
+    "night": {
+      "cognitive_space_css": "clamp(48px,10vh,128px)",
+      "contemplative_body_px": 17,
+      "mobile_body_px": 16,
+      "fragment_px": 20,
+      "mobile_fragment_px": 18,
+      "line_height": 1.95,
+      "tracking_em": 0.02,
+      "measure_px": 600,
+      "new_generic_ambient_visible_unselected_max_desktop": 3,
+      "new_generic_ambient_visible_unselected_max_mobile": 2,
+      "ambient_scope": "only new generic ambient views, not existing scene profiles"
+    },
+    "transition": {
+      "environment_background_fade_ms": 240,
+      "reduced_motion_ms": 0,
+      "content_and_instrument": "atomic color update; no fading text, delay or remount",
+      "ambient": "optional; no global scene clock or geometry change"
+    }
+  },
+  "contrast_requirements": {
+    "normal_text_min": 4.5,
+    "functional_boundary_and_focus_min": 3,
+    "meaningful_relation_stroke_min": 3,
+    "background_roles": [
+      "surface.background",
+      "surface.panel",
+      "surface.raised",
+      "state.selected"
+    ],
+    "candidate_and_confirmed_label": "use text.primary or text.secondary, not relation color",
+    "decorative_only": [
+      "border.decorative",
+      "atmosphere.shadow",
+      "atmosphere.light",
+      "atmosphere.accent"
+    ],
+    "measured_on": "opaque flat candidate pairs; not a rendered accessibility certification"
+  },
+  "provenance": {
+    "inherited_light": "Reader base.css atlas surface + vivia identity, VDS primitives.brands.atlas",
+    "inherited_dark": "VDS primitives.brands.vivia and depth palette",
+    "new_color_candidates": {
+      "#75613E": "light candidate relation line, derived warm ochre",
+      "#8DA58E": "dark functional boundary, derived muted sage",
+      "#963D30": "light error text, derived discovery tone",
+      "#F0A38F": "dark error text, derived discovery tone"
+    },
+    "unchanged": [
+      "tokens/design-tokens.json",
+      "baseline-v0.4.18.json",
+      "FIG fixed version",
+      "individual motif tokens"
+    ]
+  }
+}
