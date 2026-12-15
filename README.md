@@ -144,3 +144,7 @@ PPTX・動画・印刷入稿データの専用自動生成は0.20.0の対象外�
 
 
 波際の記憶：[Littoral Memory](media/world-motifs.md)（VDS-WLD-189〜194）、[実装計画](docs/shoreline-memory-implementation.md)。
+
+## 設計提案（未採用）
+
+[Diurnal Environment — 昼と夜の知識環境](media/day-night.md)は、配色だけではなく、認識操作・タブ集合・関係の顕在性・時間の条件を変える環境の提案です。[Reader採用計画](docs/day-night-environment-implementation.md)は現行12体験の分類と互換性・状態保持・段階検証を扱います。どちらも提案であり、0.20.0の現行規格や実装済み機能を変更するものではありません。
