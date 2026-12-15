@@ -65,10 +65,11 @@
       "control_leading": 1.4,
       "focus_width_px": 2,
       "focus_offset_px": 3,
-      "active_weight": 600,
       "active_underline_width_px": 1,
       "active_underline_offset_px": 5,
-      "control_response_ms": 160
+      "control_response_ms": 160,
+      "tab_active_weight": 600,
+      "control_selected_weight": 500
     },
     "relations": {
       "confirmed_stroke_px": 1.5,
