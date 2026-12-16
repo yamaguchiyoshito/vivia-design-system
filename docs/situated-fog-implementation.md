@@ -1,196 +1,139 @@
-# Situated Fog — Reader 詳細設計
+# Situated Fog 改訂2 — Reader実装計画
 
-**状態：proposed / 未実装。2026-12-16。**
-規範候補：[FOG-01〜38](../media/situated-fog.md)。数値の正本候補：[situated-fog-proposal.json](../tokens/situated-fog-proposal.json)。
-これは実装契約・検証計画であり、現行VDSやReaderの動作、版、公開サイトを変更しない。
+**状態：proposed / 未実装。2026-12-16。** [38規範候補](../media/situated-fog.md)・[候補トークン](../tokens/situated-fog-proposal.json)。
+目的は浮遊アニメーションの追加ではなく、固定された身体の周囲で認識可能性が変化する環境を実現すること。Reader [PR #50](https://github.com/yamaguchiyoshito/vivia-reader/pull/50) の head `539a4f33481f85be60df5698c5662b2b8decc166`（未マージ）の刷新のみ。既存CI [49691013609](https://github.com/yamaguchiyoshito/vivia-reader/actions/runs/49691013609) は238件、14ルート、320/390/768/1440px、動的・静止分岐で成功した**改訂前**の証拠。ここで提案する挙動の検査は未実施。
 
-## 1. 現状と変更の境界
+## 1. 実装スコープと変更点
 
-Reader [PR #50](https://github.com/yamaguchiyoshito/vivia-reader/pull/50) / head `3878216a5dd527af7b8e7d9d7c372354b877f3f8` に四断片、独立した前後文脈、離れる、晴らす、別の霧と三枚の2Dノイズがある。これは比較対象で、mainに採用済みとはみなさない。
-夜選択、共有試読、外観の独立、catalog・readPage・routeExcerpt・sourceURL、activation scope、共有frameScheduler、公開ハッシュ `#fog` と `#shidoku/<24桁ID>`、既存データ・private/public境界を維持する。
-星空PR #49、他タブ、Pages、VDS現行版を変更しない。設計後の採用PRで実装、プレビュー、計測を行う。
+| 維持 | 変更 | 含めない |
+| --- | --- | --- |
+| 夜専用 #fog、試読hash、公開catalog/readPage/routeExcerpt、C=(0,1.6,0)、月光、3D媒質、品質段階、共通停止、lifecycle、非保存 | 単一中央断片を少数の世界内の言葉へ。物理密度から顕在性を計算。前後文脈の開示を廃止し、出典だけ接続。 | 自律・手動歩行、カメラ移動やパン、ユーザー身体の表示、地図・経路、星座線、チャット/創作/保存、天気連動、音、他タブ変更 |
 
-| 現行候補 | 新候補 |
+**不変量：観測者、光源、記事ID、環境時間、意味。可変量：語の世界座標、距離、可視性、画面投影、局所密度。**
+散策は自己移動による邂逅、霧は定点における可知性変化。見渡しは初期版では画角内の自由な注意とし、視線センシング、首振り操作を実装しない。必要性が知覚レビューで確認された場合に別途提案する。
+
+## 2. 一人称空間と光源
+
+x=右、y=上、z=正面、仮想m。C=(0,1.6,0)、視線(0,0,1)、地面y=0、垂直FOV45°、遠点60m。
+夜の開けた場所。暗い地表と不明瞭な地平線以外に景物を置かない。眼の上下動、歩幅、回頭、速度、経路といった身体運動変数はモデルに存在しない。入力でposeを更新しない。
+月への方向L=(-sin25° cos30°, sin30°, cos25° cos30°)を既存値から維持。月円盤なし。遠方の光と地表付近の密度によって景色を知覚する。
+
+```text
+                                      月（画角外）
+                                         ↘
+                              地上付近の霧・散乱光
+                言葉A          言葉B               言葉C
+    C ● ---------- 近景 -------- 中景 ---------------- 遠景 ---->
+      目の高さ1.6m/水平正面   6–12m     14–24m         28–42m
+    ─────────────────── 地面 y=0 ─────────────────────────────
+    Cは変化しない。距離帯は診断・初期配置用であり描画平面ではない。
+```
+
+3D密度・散乱の正本は Reader の `volume-model.js` と `volume-renderer.js`。前候補の直接光0.65／密度変調0.55–1.45から、実画面調整済みの直接光0.35／密度変調0.18–1.82・二重smoothstepへ揃える。仮想値であり実測校正ではない。
+
+`sigma(p,t)=0.06*exp((1.6-max(p.y,0))/3.2)*mix(0.18,1.82,smooth(smooth(n(p,t))))`。
+64³ R8の三次元値ノイズ（12³周期格子から補間、最大tile 192×32×192m）、3周波数0.72/0.22/0.06、風0.06m/s方位70°、局所変形最大[1.5,0.2,1.5]mとする。継続する環境時間で形状が変化。局所密度の近似による月方向透過率とHenyey–Greenstein g=.75による単一散乱積分、環境光.035、albedo .98、自己発光0。現行コードと同一seed,t,ray,qualityの景色を保ち、画面の相対輝度上限.075、地面交差で光路終了、露出固定、夜パレット・全幅上端のシェルへの接続を維持する。新しいfog shaderの刷新は本フェーズに含めない。
+
+## 3. 言葉の世界モデル（認識対象）
+
+### 3.1 原文の取得と寿命
+- 公開catalogから重複なしで最大6記事（1記事につき1断片）を初回activationに取得。候補はランダム順。最大20本文request、並列4、6件確定で追加組を発行しない。
+- 完結した短文・原文の独立した一行8〜40 Unicode code points。既存routeExcerptによるプレーンテキスト正規化を許可するが、意味を変える要約・切り詰め・生成・文脈補完は禁止。コード・表・タグ・リンク・見出し等の除外は既存抽出契約を継承。前後文の存在は要件から外す。断片に元の公開ID、タイトル、位置（行indexと該当範囲）を保持。
+- 取得済みプールはactivation内で不変。時刻・選択・可視性・画面サイズによる再取得や入替なし。見えなくなったものは同じ個体として再び現れ得る。取得不能時は existing empty/error/500ms遅延statusと例外的再試行を用いる。一部適格なら取得分だけで成立。
+- seed、activeTimeMs、前回提示ID集合（最大6、重複回避優先のためだけ）をページメモリに保持。プール・注意・focus latchはactivation離脱/pagehideで破棄し、再入場で新しいサンプル。リロードでメモリも破棄。閲覧行動の記録、永続化、新規API/送信はなし。
+
+### 3.2 世界座標と浮遊
+
+`FogEntity={id,title,fragment,sourceSpan,worldAnchor,phaseSeed}`。候補記事の内容や関連度を空間配置へ入力しない。seed付き乱数を記事抽出と世界配置で分離。seedによるシャッフルで記事と座標を結合する。
+6スロットの初期分布：近景2（z=6–12m）、中景2（14–24m）、遠景2（28–42m）。不足時は利用可能な候補で近景から順に割当、中央への固定はしない。各帯の角度・高さはランダム。y=0.9–2.5m。yawは±35°以内、うち2スロットを狭い画角内にも入り得る±9°以内とする。重複する投影位置は採用前に再サンプル（上限24回）、それでも解がなければ少ない表示数でよい。初期配置時の画面幅に依存して世界座標を作り直さない。
+
+文字の空間位置 p(t)=anchor+offset(seed,t)。密度の残像や物理的な文字粒子ではない。横風方向と整合するゆっくりした方向成分と、独立した微弱な上下変位を持つ**有界かつ連続した漂流**とする。90–160秒の時間節点間を smoothstep 補間し、節点offsetは seed+整数区間index のハッシュから得る（負の時間・moduloによる明示ループはなし、各個体の区間長固定・位相分離）。水平±0.65m、上下±0.18m、奥行き±0.40m。節点間の速度上限は補間式から軸別最大 (3A/90) m/s、近景で概ね0.8–2px/s、中景0.3–0.8px/sを目視の初期目安とする（projected speedはviewport・距離によって変わる）。画面px/sを直接設定しない。大幅な移動・画面一周・周期往復・急な復帰を作らない。確定した軌道と媒質はUI入力で変えない。
+
+射影：F=H/(2 tan(22.5°))、screenX=W/2+F*x/z、screenY=H/2−F*(y−1.6)/z。距離による文字サイズは近景20–22px、中景16–18px、遠景16pxを初期値に連続補間。mobile近景18–20px、他16px、ユーザー文字倍率尊重。zの変化で文字サイズが呼吸するように脈動しないよう、初期距離に基づくサイズをactivation中は固定する。奥行きは投影された動き・顕在性・文字サイズ差から感じる。resize時のみ再計算、同じworld座標を保持。
+
+### 3.3 可視性：媒質を認識の条件にする
+
+同一seed,tの `densityAt` で C→p の透過率を積分。背景とは別の光路で、同一の密度関数を利用する（CPU 12 midpoint samples/個体、最大6、render tickに合わせて更新、GPU readback不要）。
+`T_word=exp(-sum(sigma(C+dir*(i+.5)*ds,t)*ds))`。距離0や範囲外、地面交差、無効座標は除外。
+- 可視候補：視野内、全targetと予約したタイトル領域が安全域内、T≥.48が連続1.5s。
+- 非顕在：T≤.36が連続2s、または画面外／安全領域外／優先対象との衝突。中間領域では現在状態を維持。focus/heldは例外。
+- 入口16px・出口8pxのinsetで画面境界もヒステリシス。文字の実測矩形（44px目標領域含む）を用いる。衝突・同時最大3（heldとfocus latchを含む）：既存可読→先着/seed固定順、意味・距離の順位づけなし、空きがなければ非顕在。320pxや文字拡大は1–2件でよい。
+- 遠方・濃い霧の言葉は存在するが不可視かつinert/aria-hidden/非tab対象。MVPで不可読な文字シルエット、blur文字、低対比の操作対象は出さない。可読になった最初のフレームから対比≥4.5:1を保証。可視性は状態遷移で表し、読めるUIを低opacityにしない。別の新しい言葉へ置き換える演出はしない。
+- 出現・消失は自然な密度・視野・衝突から起きる。30–90秒程度の変化が観察できることをレビューの目安とするが、固定タイマーではない。0件でも正常、通常の空白に検索中メッセージや促しを出さない。seedによって偏りがあれば密度・配置・閾値を調整し、強制提示・自動抽選は追加しない。
+
+## 4. 注視と試読への接続
+
+ユーザーは無操作で佇める。唯一の意味的な操作は、見えている言葉に注意を留めること。風景にはボタンの装飾を置かない。
+
+| 状態 | 挙動 |
 | --- | --- |
-| 同時4候補から選ぶ | 一つに遭遇する |
-| 前後別開示、離れる、晴らす | 断片自身の一回の起動で両文脈とタイトル、再起動で閉じる |
-| 別の霧 | 再入場時に新規サンプル。自動更新なし |
-| ボタンバー・囲い | 風景内に常設インストゥルメントを置かない |
-| 操作に応じた局所clear mask | 入力が霧の物理状態を変えない |
-| 2D繰返しテクスチャ | WebGL2の固定カメラ・3D媒質の光路積分 |
+| Hidden | 同じ言葉のworld poseは計算され続ける。文字DOMは非表示かつ非操作 |
+| Drifting | 可読位置に文字だけを表示。自身の世界座標からゆっくり投影 |
+| Focus-latched | キーボードfocus中／pointerdown−up中だけ表示座標を保持（タイトル未開示）。hoverのみの開示なし |
+| Held | 言葉をclick/Enter/Spaceで明示起動。位置を留め、下方に同じ記事のタイトルだけを表示。本文前後は表示しない |
+| Released | 再起動/Escでタイトルを閉じる。フォーカスが残る間は位置を保持、blur後に自然な現在位置へ再顕在。高速catch-upや一時的な二重表示はしない |
+| Reading | ネイティブのタイトルリンク `#shidoku/<24桁ID>` で既存試読へ。離脱で状態破棄 |
 
-## 2. 画面構成・状態
+- 「留める」のは注意のための表示投影であり、世界の軌道・物理状態ではない。現在位置との差が小さいときは同じ投影へ戻す。大きい場合は旧表示を除去して、軌道が次に描画条件を満たしたときに通常表示。別の言葉を生成しない。
+- 抑制された元のworld projectionを複製表示しない。明示holdは同時に1件。別の言葉の起動で旧holdを解除。focus latchの安全性を優先し、focusされた言葉とタイトルを勝手に隠さない。Tab順は実IDの固定プール順の可視対象、座標ごとに並べ替えない。Escでタイトルを閉じ、元の言葉へfocus。キーボードのみfocus-visible。
+- 断片はネイティブbutton[type=button] / aria-expanded / aria-controls、44×44px以上。タイトルは通常のa、下線、44px行高、開示時だけ。背景・カード・border・常設underlineなし。clippingしない。表示前に断片とタイトルの実測サイズを計算し、タイトル下方24px（mobile16px）の安全域を確保、重なり時は他の未保持語を抑制する。同じ要素内で同期開示、移動やフェード完了を待たせない。
+- 明朝、基準字色#F1EEE5、title#B9C8AE、focus#C6AC73、leading1.95、断片最大360px（モバイルmin(280px,場幅−40px)）、サイズはrem相当で拡大可。200%文字/狭い画面で予約矩形が収まらないときは1件の静かな静的表示＋自然な縦スクロールへ。切り捨てや横スクロールは不可。これは操作性の例外であり、通常の中央固定読解レイアウトには戻さない。
 
-正常時のシェルは既存ナビゲーション。霧stageに角丸カード枠、パネル見出し、指示、ステータス、ツールバー、フッターを置かない。Canvasは風景のみ、article DOMは文字のみ。場の色をシェル夜色へ自然に接続する。
-中央断片は明朝20px（540px以下18px）、行間1.95。文脈は17px/16px、タイトルは同じ明朝の通常リンク（下線は意味を持つ）。表示最大幅600px、横パディング32/20px。文字にグロー・ぼかしはなし。風景は pointer-events:none / aria-hidden。通常時は音なし。
-
-```text
-             開示前                     開示後
-          （静かな霧）             前の一文（元の位置順）
-                                      
-            主断片                   主断片  ← 同じ座標
-                                      
-          （静かな霧）             後の一文
-                                      記事タイトル（試読リンク）
-```
-
-### 状態機械
-
-```mermaid
-stateDiagram-v2
-  [*] --> Loading
-  Loading --> Fragment: eligible
-  Loading --> Empty: bounded sample, no eligible
-  Loading --> Error: fetch failed / no eligible with failure
-  Empty --> Loading: retry
-  Error --> Loading: retry
-  Fragment --> Context: activate the fragment
-  Context --> Fragment: activate the same fragment
-  Context --> Reading: article title link
-  Reading --> [*]
-  Fragment --> [*]: leave
-  Context --> [*]: leave
-  Loading --> [*]: leave / abort
-```
-
-- Fragment：表示する文章は1件・1文。前後の文脈、タイトル、リンクは不可視かつアクセス不可。データ自体は公開本文であり、隠すことはアクセス制御ではない。
-- Context：同じ断片を同じアンカーに保持し、原文の前の一文・後の一文・実タイトルを上下（タイトルは後の一文より下）に同時に開く。タイトルのhrefは `#shidoku/<article-id>`。試読の既存出典導線からCosense原文を開ける。風景内に出典リンクを重複追加しない。
-- 明示的な起動（タッチ、クリック、Enter/Space）だけが開示を切り替える。ホバー・フォーカス・時間経過・スクロール・光の変化は起動ではない。二度目は任意の折りたたみであり、必要な手順ではない。断片のDOM要素は `button[type=button][aria-expanded]`、`aria-controls` と44px以上の領域、背景・枠・角丸を持たない文字。開示後も同じ要素でフォーカスを保持。キーボードのみfocus-visible、pointer時はcursorと微細な下線。タイトルはネイティブa。必須機能をhover専用にしない。
-- semantic commitはイベントの同じ処理内。文字は最初の表示フレームから4.5:1を満たす。任意で480msのコントラスト微調整（閾値未満や透明度0からのフェードは禁止）、移動・拡縮なし。停止・軽減時は即時完成。Context内で開示を細分化しない。
-- Loadingは通常は霧のみ、500msを超える実取得中だけ「言葉を探しています…」と非侵襲的なstatus。偽の待ちを置かない。Emptyは「今回の範囲では断片が見つかりませんでした」、Errorは「言葉を読み込めませんでした」と静かなテキスト再試行（例外的な明示操作）。空とエラーを無操作の成功に見せない。背景描画のエラーは読書を妨げず静止代替へ。この状態は利用者の認識状態と分離する。
-
-### 幾何契約
-
-stageの利用可能高さ H は共通ヘッダー下の実ビューポート。幅WはパネルのCSS幅。上下は独立領域、本文の字数に応じて折り返し、主断片の初期中心 `y0` は H/2 を目安とする。
-開示前に取得済みの三文・タイトルを同じフォント/幅/行高で計測する（一時的な非表示・aria-hidden測定ノードは初回render前に削除）。主断片高さF、上文脈高さA、下文脈とタイトルの合計B、間隔G=40/20px、安全余白P=32/20pxとして、`y0=max(H/2, P+A+G+F/2)`、`stageH=max(H,y0+F/2+G+B+P)`。上文脈は主断片上端-Gを下端、下文脈は下端+Gを上端とする。タイトルは下文脈下に24px。Bにはこの間隔を含む。これにより開示前後で y0 と stageH は変化しない。短い画面は通常の縦スクロールで全情報に到達（強制スクロール、横スクロール、本文切り捨てなし）。リサイズ、フォントロード、文字サイズ変更は再計測してよい。キーボード起動でページを自動移動させない。フォントの読み込みは既存のみ。
-図示の文章位置は概念例。世界の3D座標や距離とは結び付けない。
-
-## 3. 記事データと二つの寿命
-
-既存catalogとfog/model.jsの抽出境界を再利用。本文から原文の連続する前・中・後の引用可能な文を抽出する。中心14〜76 Unicode code points、前後各8〜125。見出し、コード、表、タグ単体、URL、参考リンク、欠損文を境界として跨がない。既存のrouteExcerptによるプレーンテキスト正規化のみ（生成・要約・補完なし）。抽出処理が原文と連続性を保証できない場合は不採用。公開24桁IDとtitleを同じ候補として紐付け、記事のすり替えなし。
-有効IDを無作為に並べ、最大20件、並列4件で読み取る。各組のallSettled後、シャッフル順で最初の適格記事の候補一つを採用し、残り組を発行しない。直前に提示した記事IDだけをページメモリで除外優先（他がなければ再出会い可）。クリック履歴・選択履歴は保持しない。失敗ありかつ無適格はError、全成功かつ無適格はEmpty。空catalogもEmpty。リトライでは同じactivation内の古いrequestをabortし、遅延結果を無視する。
-`FogEncounter={articleId,title,before,fragment,after}` はactive scopeでのみ存在。 `disclosure:boolean` は同スコープ、初期false。離脱、リロード、pagehideで破棄。
-`FogWorldMemory={seed,activeTimeMs,lastOfferedId}` は同じページのfog module instance内だけで保持。生成シードと環境時間は再入場で続き、直前の提示IDは重複回避のためだけ。ページリロードで破棄。新しいlocalStorage/sessionStorage/IndexedDB、送信、追跡、カタログbodyの永続コピーは追加しない。
-厳密には「認識状態を捨てる」と「同じ風景に戻る」を両立する。VDS-MOT-106を尊重し世界の時間と断片寿命を分離する。
-
-## 4. 空間モデル
-
-世界単位を仮想mと定義（実測校正ではない）。x=右、y=鉛直上、z=正面。観測者 C=(0,1.6,0)、水平正面、垂直FOV45度。世界の地面y=0。ピクセルをNDC (u,v)（上を正）へ変換し、aspect=描画stageのCSS幅W/実高さstageH、$d=normalize(u\,aspect\,tan(22.5°),v\,tan(22.5°),1)$。カメラのaspectのみリサイズに追従。遠点60m。d_y が負なら地面交差距離 -1.6/d_y と60の小さい方まで積分。遠点の向こうは連続した空・地表の境界輝度で閉じ、切断面を見せない。地表は暗い低コントラストの面のみ（草・道・樹木・人物等を新規に描かない）。地平線は霧で弱める。月を画面内に描かない。
-0–5m / 5–20m / 20–60m は検証時の距離帯であり、実描画の分割平面ではない。
-
-## 5. 密度モデルとモーション
-
-放射霧を参照。平均消散係数の高さ依存は
-`sigma(p,t)=0.06 * exp((1.6-max(p.y,0))/3.2) * mix(0.55,1.45,n(p,t))` [m^-1]。
-光学水滴を個別に描画しない。`n` は[0,1]の連続ノイズ。
-- seedから64^3のR8 3Dテクスチャを生成（約256KiBのデータ、実メモリは別途計測）。周期境界で滑らかにつながる三次元値ノイズを体積にサンプリングし、trilinear interpolation。GPUで3周波数（相対1,2,4、重み0.72/0.22/0.06）を組み合わせる。最大スケールの世界反復長192×32×192m。細かい周波数成分は弱く、600秒レビューで反復が顕在化しないか確認。三つの周波数は距離帯ではない。
-- `q=p-v*t+warp(p,t)`。水平風は方位角70度、初期0.06m/s、0.03–0.12の候補範囲。最初は一定風、密度の滑らかな局所変形のみで試作。warpはseed付き連続時間ノイズ（時間特性30/120s、時間の明示的なmoduloなし）、水平±1.5m、鉛直±0.2m。風とwarpを個別に0にできるテスト入力を持つ。高周波の質感や突風・粒子描画は対象外。
-- 時間t=activeTimeMs/1000。物理モデルは入力・認識状態に依存しない。固定シード・同一t・同一視線から同じ色（同じGPU/品質条件）。数値は物理に着想を得た知覚調整値で、粒径分布・湿度・温度や流体の移流拡散方程式を解くモデルではない。
-- 近景/遠景の相対速度は共通の3D世界の投影により自然に発生。画面px/sを距離別に与えない。霧の見かけの形状に関する時間尺度は厳密な寿命や周期ではない。
-
-## 6. 光学モデル
-
-月への方向 L=(-sin25° cos30°, sin30°, cos25° cos30°)。方向光、太陽/月の円盤・光条なし。散乱角余弦 $\mu=d\cdot L$（入射 photon -L、観測者への outgoing -d）。位相関数 $P_g(\mu)=(1-g^2)/(4\pi(1+g^2-2g\mu)^{3/2})$、g=0.75。等方性g=0は検証用。入射照度は弱い等方環境光と月光の合計。月の方向と空間座標を変えない。
-
-距離rまでの直接透過率は $T(r)=\exp(-\int_0^r\sigma_t(s)ds)$。
-光線をN分割（48/32/24、step=rayLength/N）し、セル中点の消散係数 $\sigma_i$、透過 $a_i=e^{-\sigma_i\Delta s}$ を求める。
-単一散乱＋近似環境光の積分は次を使う（色は線形sRGB、sourceTermは放射輝度、相対値はトークン）：
-```text
-T = 1, C = 0
-for each midpoint p along ray:
-    sigma = density(p,t)
-    a = exp(-sigma * step)
-    moonT = exp(-sigma * heightScale / moonDir.y)
-    S = albedo * (ambient + direct * moonT * phase(mu))
-        * linear(moonTint)
-    C += T * S * (1-a)
-    T *= a
-    if T < .01: break
-C += T * boundaryRadiance
-```
-moonTは上向き光路上で密度変調が局所値のまま指数減衰する近似（遮蔽・複数散乱・地表反射の正確な物理計算ではない）。boundaryRadianceは空/地表の境界色を線形sRGBへ変換した固定値（色は表示の調整値、物理単位なし）。早期終了は残寄与小の近似。温度・天候・日時の実データ連動を要求しない。
-直接光0.65、環境光0.035、散乱albedo0.98、自発光0を初期調整値にする。光源ゼロ／境界輝度ゼロなら黒、密度ゼロなら境界色。固定露出=1から試作。Cが相対輝度上限0.075より明るい場合はRGB全体を0.075/Y倍して色度を保つ。sRGBへ変換して出力。上限はインターフェース対比の保護用であって自然の輝度測定値ではない。全景の露出・月方向をアニメーションしない。明暗方向の意図と自然な階調の両立を実画面で調整し、採用値を記録する。
-文字はCanvas描画後のDOM。レンダリングのどの分岐でも既存夜paletteの本文・周辺文脈・focusを保証する。明色appearanceでも夜景は維持。
-
-## 7. 描画・ライフサイクル
+## 5. 描画アーキテクチャ・停止契約
 
 ```mermaid
 flowchart LR
-  A[公開catalogと本文] --> M[encounter model]
-  M --> D[文章DOM]
-  U[明示起動] --> D
-  D --> R[共有試読]
-  S[世界seedとactive clock] --> V[密度場]
-  V --> L[固定光源・カメラ・光路積分]
-  L --> C[WebGL2 Canvas]
-  C --> P[画面合成]
-  D --> P
-  X[activation / visibility / motion policy] --> S
+  C[固定された身体と光源] --> V[既存GL霧描画]
+  D[同一密度・activeTime] --> V
+  D --> T[言葉までの透過率]
+  P[世界内の固定プールと軌道] --> T
+  C --> J[世界座標の射影]
+  P --> J
+  J --> G[顕在性・重なり判定]
+  T --> G
+  G --> H[文字DOM]
+  A[任意の注視] --> H
+  H --> R[試読]
 ```
 
-- WebGL2、fullscreen triangle + GLSL ES 3.00 fragment shader、3D texture。深度帯をシーン用平面にしない。専用レンダラーを霧モジュール内に閉じる。外部CDN、ライブラリ、画像、ネットワーク、WebGPU依存なし。テクスチャはseedと同一関数から生成。
-- rendererインターフェース：`render({activeTimeMs,width,height,quality,seed})`、`resize(cssW,cssH)`、`dispose()`。記事・title・開示・DOMイベントを引数にしない。CPU reference density/optics helperをpureにして単体試験と静止代替に用いる。
-- `frameScheduler.client('fog', activationSignal)` と既存lifecycleを維持。eligible = active && visible && intersection && motionAllowed && renderer.dynamic && !settingsOpen。active clockはeligible時のみ進む（RAFの初回last=null、負delta/休止差分加算なし）。タブ離脱でrequest.cancel、observer/listener、GL resources/deleteまたはcontext解放、非同期結果のabort。page内seed/tのみ保持。OS reduced、明示停止、画面外、document.hiddenで予約0・時間停止。resizeは停止位置で一回描画してよい。設定ポップオーバー開中も静止する。復帰は停止したtから、キャッチアップしない。
-- 画面の外の共通設定：既存ヘッダー「外観」の場所を同じ幅の「外観」メニューへ置き換える候補。従来の外観（環境連動/明色/暗色）は同じ選択肢・保存方式で提供する。霧中のみ「霧の動き：動かす／静止」の行を追加、ページメモリで保持（初期は動かす、OS軽減優先）。メニューは通常閉じ、Escで閉じてtriggerへfocus復帰。場には停止ボタンを置かない。他体験の内部モーション・設定・既存appearanceの意味は変更しない。採用前の追加シェル設計判断。
-- 画質：normal 48steps/0.5 CSS/最大180k画素/24fps、low 32/0.36/100k/18fps、minimum 24/0.25/60k/12fps。描画寸法はアスペクトを保って小さい側へ制限、1寸法 max640px。540px以下はlow開始。ピクセル数・stepsを減らしても座標、物理係数、断片は変えない。5秒窓の実paint間隔p90 > 1.6*目標間隔（hidden/resizeを除く）で一段ずつ劣化。最小でも継続未達なら静止代替。真のGPUタイムは拡張利用可能時だけ測り、RAF間隔やCPU時間をGPU時間と誤称しない。ページ内自動アップグレードなし（ちらつき回避）。
-- WebGL2未対応・contextlost・shader失敗：同じseed,t,cameraを使うCPU referenceで最長160px/24光路ステップのCanvas2Dを一度描画し保持。実aspect同様、拡大は線形。resizeのみ再描画可。2Dも不可の場合は固定低彩度CSSグラデーション（物理表現の低下を明示した最後の代替）。情報、開示、試読、focusは同じ。GPUエラー回復では断片を変えず、現在のセッションは静止側に留める。OS reducedの場合は静止描画し（GLで一枚またはCPU）、動的フレーム0。
+- 既存 `createFogRenderer` のpaint tickに、CPU側density sample・projection・非重複判定を接続（同一seed,t,viewportを1回通知）。密度データは生成済み64³ volumeを参照し、全体の再生成／毎frame new texture／GPU readPixels を禁止。背景描画引数に記事・focus状態を加えない。DOMは最大6要素を再利用、可読最大3。CSS transformによる表示位置更新、実寸測定はフォント/viewport/内容変更時だけ、毎tick一括更新。DOM用別RAFやsetIntervalなし。
+- `frameScheduler.client('fog',activationSignal)`、現行normal/low/minimum品質（48/32/24steps、0.5/0.36/0.25 scale、180k/100k/60k画素、24/18/12fps、maxDimension640）を維持。5s窓実paint間隔p90>目標×1.6で劣化し最小未達で静止。モバイルlow開始。可視性のヒステリシスはtick数ではなくactiveTimeMs差。
+- 共通の外観メニュー「霧の動き」・OS軽減・hidden/offscreen・離脱で**霧と語の世界時計・投影・顕在性の自動切替を同時停止**。再開は停止点から、catch-upなし。目を留める操作は停止policyではない。
+- WebGL2未対応/loss/性能降格では既存CPU静止絵（最大160px/24steps、連続描画なし）へ、語の世界も同時に静止。静止画面で0可読語の場合は、プールから1件を安全な非中央寄りの投影位置で可読にする静止専用表示（密度の視界条件だけを迂回、元記事・色・サイズ・背景tは同じ）。時間を進めたり別の語を取得しない。pause/reducedでも同様。明示停止中も注視、タイトル、試読は利用可能。復帰時に例外表示は自然な配置へ戻す（focusは保護）。
+- 取得失敗・静止代替・通常の0可読は分離。離脱でrequest abort、scheduler pending 0、listener/observer/GL dispose、focus/DOMプール破棄。既存のprivate/public境界、他ルートlazy load、監視・保存・外部通信の禁止を遵守する。
 
-## 8. Readerへの採用作業（未実施）
+## 6. 実装順序（すべて未着手）
 
-| Path候補 | 作業 |
-| --- | --- |
-| apps/reader/src/experiences/fog/model.js | loadFogBatchの抽出を保持しloadFogEncounterへ。1件とbooleanの開示状態に整理 |
-| apps/reader/src/experiences/fog/index.js | activationと独立world memory、DOM、loading/error、共通停止policyを接続 |
-| apps/reader/src/experiences/fog/motion.js | canvas 2Dによる操作依存マスク・transitionを撤去、clock/visibility契約へ分離 |
-| apps/reader/src/experiences/fog/volume-model.js | pure camera/ray/height/noise/scattering/reference |
-| apps/reader/src/experiences/fog/volume-renderer.js | WebGL2、自動画質、静止代替、dispose |
-| apps/reader/src/experiences/fog/fog-tokens.js | 採用した候補JSONの値を固定版として記録 |
-| apps/reader/src/experiences/fog/fog.css | 枠と常設操作の撤去、固定アンカー、responsive、contrast |
-| apps/reader/src/app/index.js, apps/reader/index.html, shell styles | 既存外観の選択を維持したメニューと霧だけの停止設定（候補） |
-| config/public-site-layout.json | 追加moduleの公開マッピングとimport/cache revision統一。非選択モチーフの一括load禁止 |
-| tests/fog-model.test.mjs, tests/fog-volume.test.mjs, scripts/smoke-reader-routes.mjs | state/physics/abort/lifecycle/renderer/fallback/regression |
-| DESIGN.md, docs/architecture/experience-runtime.md, 必要ならrenewal-index.json | 採用版/逸脱・検証記録。新規正本文書を登録 |
-| .github/workflows/diurnal-preview.yml | branch-only stageとreview artifact/timestack。Pages deployなし |
+採用作業は既存Reader draft PR #50の現在headを再確認して継承する。VDS PR #3の設計採用が入力。main/Pagesを変更せず、公開用CI成果物から既存の本人限定previewでレビュー。各Pの完了条件と単体・回帰が通った状態で進める。
 
-既存のshellファイル構造、選択中のcommitと公開layoutを採用ターンで再確認する。ここにある新規ファイルは実在すると主張しない。
-順序：(1) 1断片とボタンレスDOM／設定 (2) CPU参照と静止scene (3) WebGL2とtime (4) staged browser/timestack (5) 既存の非公開プレビューで知覚レビュー。現行霧PR #50を継承するか新規revisionにするかは実装時に決定し、mainを無断更新しない。
-
-## 9. テスト計画・受入判定（すべて未実施）
-
-| ID | 観点 | 条件と証拠 |
+| P | 作業・主な変更パス | 完了条件 |
 | --- | --- | --- |
-| T01 | 断片 | 24桁IDと原文連続性、最大1件、20/4のfetch上限、all-fail/partial-fail/empty/abort。 |
-| T02 | 状態 | 1 click/touch/Enter/Spaceで両文脈とtitle。再起動で閉じる。リンクのdirect routeと原文source一致。hover/無操作600sで変化なし。focus/scroll保持、44px。 |
-| T03 | 非保存 | 選択前後のstorage/network差分。離脱再入場は開示リセット、直前ID除外優先。 |
-| T04 | 物理 | 均一媒質 T(d)=exp(-0.06d)を2/10/25/50mで誤差1e-6以内（CPU）。均一Sの合成Cと解析解、密度/光源ゼロ、HG g=0/0.75、地面交差、同一seed,t/ray一致。GPU参照比較は色空間・品質を固定し8bit各チャネル誤差設定4以内を初期目標。 |
-| T05 | 空間 | 同一横風の速度を5m/20mで投影比較。観測点・光源一定。resizeで同一rayを比較。同一tで開示前後のCanvas色一致。 |
-| T06 | 対比 | 正常・開示・focus・fallbackの画面、実背景の最明部の相対輝度測定。本文/文脈 >=4.5:1、focus >=3:1。モーション中も静止文字を読み取れる。 |
-| T07 | 画面 | 390×844、768×1024、1440×900、320×568、横向き、200%文字拡大。重なりなし、横スクロールなし、全内容到達。概念見本の通り中央に留まる。 |
-| T08 | lifecycle | pause、reduced、hidden、offscreen、settings open、leaveで予約0・経過時計不変。resumeは停止点。切替／遅延mount／resizeでリソースリークなし。 |
-| T09 | 画質・性能 | 同一seedの0/5/30/120/600秒のPNG＋timestack。画質stepとpixel寸法、paint間隔p50/p90、CPU長時間処理・可能ならGPU時間、degrade/fallback。CI headlessの描画合否と実機性能を分ける。 |
-| T10 | 代替 | WebGL2なし/contextlost/shader異常、低画質、停止、light preference、request失敗で本文の操作維持。 |
-| T11 | 回帰 | 全node:test、syntax、stage-site、Reader routes/ripple/world CI。昼8/夜7、星空、試読、既存公開hash。main/Pages未変更。 |
-| T12 | 知覚 | 画面内にいる／模様を見ている、光源方向、5秒で動きが主張しない／3分で差に気づく、反復・煙感・視線誘導、考える余白を10分観察。断片と風景を同時評価。比較は現行候補対新候補、体験の主観指標であり効果の学術的証明ではない。 |
+| P1 | `fog/model.js`：6件プール/原文の短い断片/出典span/20・4上限、旧前後文脈依存を分離。`fog-entities.test.mjs`（新規候補） | 一意ID、原文一致、境界、partial/empty/error、abort、取得上限、seed再現。UIはこの段階では未変更 |
+| P2 | `fog/entity-field.js`（新規）：座標・漂流・projection・密度積分・ヒステリシス・安全域/衝突・3上限。 `volume-model.js`：透過率helper共有。`fog-field.test.mjs` | C不変、同一seed/t、距離投影、T解析解、揃わない軌道、0–3、focus保護、physicsへの入力逆流なし |
+| P3 | `fog/index.js`・`fog/fog.css`：中央文章/前後段落/measure旧stageHを撤去、全幅場＋漂うDOM、注視ラッチ、title link、既存status例外。 `fog/motion.js`・`volume-renderer.js`：既存tick/volume/停止に接続 | 無操作だけで存在と変化、ボタンバーなし、1回で出典、可読位置/44px、停止・静止代替で操作可能 |
+| P4 | `config/public-site-layout.json`・cache revision・公開module mapping、`tests/fog-model.test.mjs`・`scripts/smoke-reader-routes.mjs`、必要に応じ `smoke-fog-field.mjs`（新規）。`DESIGN.md`・`docs/architecture/experience-runtime.md`：採用値と検証記録、registry必要時更新 | 全テスト・stage・direct routes・branch CI。固定seedの時系列画像・diagnostics、GPU/CPU分岐 |
+| P5 | 本人限定previewで実画面レビュー | 30秒/3分/10分滞在、試読・散策・従来霧との比較。本人の評価後にパラメータ校正・採否。main/Pagesへのマージ・公開は別依頼 |
 
-自動検査で実行できない「霧にいる感覚・思索の生起」は本人によるレビュー項目。合格と称するのは実測後。初期値の視覚調整はトークンへ反映し、理由と未達値を記録する。
+P1の新モデルはP3で呼出元を切り替えるまで旧API互換にする。P2ではpure modelのみ先行検証し、旧UIに未完成状態を接続しない。P3/4の切替で古い文脈出現CSS・DOM・テスト・仕様を一括除去。VDS jsonはまだbuild/resolveの入力ではない。採用時にReader tokenの固定版と一致する値を記録する。
 
-## 10. 参照資料・設計判断の境界
+## 7. 受入試験（新規仕様、未実施）
 
-**自然現象・光学**
-- WMO International Cloud Atlas: [Fog compared with Mist](https://cloudatlas.wmo.int/en/fog-compared-with-mist.html), [Radiation fog](https://cloudatlas.wmo.int/en/radiation-fog.html)。霧の視程・放射霧の形成。
-- US National Weather Service: [Radiation Fog](https://www.weather.gov/safety/fog-radiation)。弱風・地表冷却・斑状の霧。
-- Physically Based Rendering (4ed): [Transmittance](https://www.pbr-book.org/4ed/Volume_Scattering/Transmittance), [Phase Functions](https://www.pbr-book.org/4ed/Volume_Scattering/Phase_Functions), [Participating Media overview](https://www.pbr-book.org/4ed/Introduction/Photorealistic_Rendering_and_the_Ray-Tracing_Algorithm)。光路上の消散・散乱、Henyey–Greenstein関数。
-- [Thresholds and noise limitations of colour vision in dim light](https://pmc.ncbi.nlm.nih.gov/articles/PMC5312015/)。夜の低彩度表現への参考。
+| ID | 客観判定・証拠 |
+| --- | --- |
+| T01 身体 | C・forward・FOVが600sおよびクリック/ドラッグ/スクロール/resize（aspectのみ）で不変。歩行stateなし。 |
+| T02 空間 | 同じ横移動を近6m・遠30mで射影すると近景5倍。seed,t,aspectを固定し同じ値、異なるarticleIDでも物理軌道不変。resize後もworld coords同じ。 |
+| T03 透過 | 一様sigma=.06なら距離6/12/24/42mでT=exp(-.06d)、CPU誤差1e-6。実noiseのray積分、T上下閾値＋時間hysteresis。 |
+| T04 寿命 | 6（不足可）IDはactivation中不変、初回取得上限20・並列4、600s・入力後の追加fetchなし。非顕在の同じID再顕在、正常0件とerror/empty区別。 |
+| T05 顕在 | 同一seedの0/5/30/120/600s、各サイズで0〜3（hold/focus含む）、重なり・画面外の操作対象なし。鋭い点滅・一斉入替・フレーム間飛びなし。複数seedで可読/非顕在が発生することを比較、文字を強制生成しない。 |
+| T06 注視 | click/touch/Enter/Spaceでタイトルのみ同期表示。源ID一致。フォーカス中の位置一致±1px（resize除く）。前後本文やカード0。別hold/解除/Esc、Tab、pointerdown対応、focus中の非顕在禁止、注視前後の同t canvas/全軌道一致。 |
+| T07 対比・寸法 | 主文/title≥4.5:1、focus≥3:1、44px対象。320×568/390×844/768×1024/1440×900、横向き、200%文字、長いタイトル、折返し、非横scroll、読み取れる静止代替。 |
+| T08 停止 | explicit pause/reduced/visibility/offscreen/settings menu/route離脱でtime不変・RAF pending0、自然復帰、設定保存増なし。WebGL2/contextlost/初期0可読で静止例外1語・試読維持。 |
+| T09 資源 | 1共有frame client、fog描画品質段階、最大6CPU光路×12 samples/tick、全tick計測、p50/p90、実機負荷。0/5/30/120/600sの同seed PNGと短時間の動画/時系列記録、GPU未対応なら静止と明記。 |
+| T10 回帰 | 全Node22 node:test、syntax、public staging、14ルート・昼夜切替・再入場・試読の実リンク・他タブのlazy load・storage/network差分・browser errors0。改訂前238件の合格を流用しない。 |
+| T11 知覚 | 本人が静止している／画面を旅している／中央に文章を読むのどれに感じたか。初回30sに場所と光方向、3分にゆっくりした浮遊と顕在の変化、10分に反復・酔い・急かされ感・読み取りづらさ・思考の余白。試読・散策・改訂前との比較、定点・環境受動の違いを識別できることを採否条件とする。自動テストの代替にしない。 |
 
-**描画手法**
-- Epic Games: [Volumetric Fog](https://dev.epicgames.com/documentation/en-us/unreal-engine/volumetric-fog-in-unreal-engine?lang=en-US)。高さ分布、散乱方向、距離と品質の分離。
-- Sébastien Hillaire: Towards Unified and Physically-Based Volumetric Lighting in Frostbite, [SIGGRAPH 2015 Advances in Real-Time Rendering](https://advances.realtimerendering.com/s2015/index.html)。体積媒質のリアルタイム描画。ここでは単純な単一散乱で始め、Frostbite自体を再実装しない。
+T11が未達の場合は見た目を装飾で補わず、密度分布、距離範囲、軌道振幅、透過率閾値、文字数のうち一変数ずつ調整する。身体の移動禁止、無操作、前後文脈非開示、原文、アクセシビリティ、非保存は調整してよい変数ではない。
 
-**環境芸術**
-- [CLOUD FOREST — Fog Installation #47784](https://www.ycam.jp/en/archive/works/cloud-forest-fog-installation-47784/) (YCAM, 中谷芙二子・高谷史郎, 2010)。環境による形の生成。
-- [Fog Sculpture #08025](https://www.guggenheim-bilbao.eus/en/the-collection/works/fog-sculpture-08025-f-o-g) (Guggenheim Bilbao, 中谷芙二子)。水、空気、時間との共同。
-- [Blur Building](https://www.moma.org/collection/works/105183) (MoMA, Diller + Scofidio)。情報の減少そのものを体験にする。
+## 8. 設計根拠・境界
 
-**UI**：[WCAG 2.2 1.4.3](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)、[2.2.2](https://www.w3.org/TR/WCAG22/#pause-stop-hide)。現行VDSのquiet instruments・停止規則も適用。
-
-出典は霧の理解・表現選択を支えるものであり、このUIの有効性や具体的パラメータを実証するものではない。月光、場所、カメラ高さ・画角、密度・風・色、計算モデル、操作回数はvivia.の試作に向けた独自設計・仮説。
+初版の調査を継承：WMO [Radiation fog](https://cloudatlas.wmo.int/en/radiation-fog.html)、PBRT [Transmittance](https://www.pbr-book.org/4ed/Volume_Scattering/Transmittance)・[Phase Functions](https://www.pbr-book.org/4ed/Volume_Scattering/Phase_Functions)、[CLOUD FOREST](https://www.ycam.jp/en/archive/works/cloud-forest-fog-installation-47784/)、[Blur Building](https://www.moma.org/collection/works/105183)、WCAG [1.4.3](https://www.w3.org/TR/WCAG22/#contrast-minimum)・[2.2.2](https://www.w3.org/TR/WCAG22/#pause-stop-hide)。自然現象・光学・環境芸術を参照した独自のUI設計であり、霧の知覚効果を実証する資料ではない。言葉は実物の光学的粒子ではない。3Dモデルと透過率を認識の顕在条件として利用する設計仮説。数値は知覚レビューで校正し、根拠なく物理的実測値と称しない。
