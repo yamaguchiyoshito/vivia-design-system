@@ -1,0 +1,241 @@
+{
+  "schema_version": 2,
+  "status": "proposed_revision_2",
+  "name": "Situated Fog — stationary observer and drifting language",
+  "scope": "vivia. Reader #fog only; not consumed by build/resolve",
+  "candidate_namespace": "motion.situatedFog",
+  "coordinate_system": {
+    "units": "virtual metres (not calibrated observations)",
+    "axes": "x right, y up, z forward",
+    "observer_m": [
+      0,
+      1.6,
+      0
+    ],
+    "view_elevation_deg": 0,
+    "view_yaw_deg": 0,
+    "vertical_fov_deg": 45,
+    "near_m": 0,
+    "far_m": 60,
+    "diagnostic_depth_bands_m": [
+      0,
+      5,
+      20,
+      60
+    ],
+    "ground_y_m": 0,
+    "observer_translation": false,
+    "camera_yaw_input": false,
+    "camera_auto_motion": false,
+    "camera_bob": false,
+    "camera_zoom": false
+  },
+  "light": {
+    "moon_azimuth_deg": -25,
+    "moon_elevation_deg": 30,
+    "direct_radiance_relative": 0.35,
+    "ambient_radiance_relative": 0.035,
+    "scattering_asymmetry_g": 0.75,
+    "single_scattering_albedo": 0.98,
+    "self_emission": 0,
+    "fog_light_display_tint": "#C4CDC9",
+    "sky_boundary_display": "#101C16",
+    "ground_boundary_display": "#192822",
+    "max_background_relative_luminance": 0.075
+  },
+  "medium": {
+    "extinction_at_eye_per_m": 0.06,
+    "vertical_scale_height_m": 3.2,
+    "density_factor_range": [
+      0.18,
+      1.82
+    ],
+    "noise_texture_resolution": [
+      64,
+      64,
+      64
+    ],
+    "noise_tile_extent_m": [
+      192,
+      32,
+      192
+    ],
+    "noise_octave_factors": [
+      1,
+      2,
+      4
+    ],
+    "noise_octave_weights": [
+      0.72,
+      0.22,
+      0.06
+    ],
+    "wind_speed_m_per_s_range": [
+      0.03,
+      0.12
+    ],
+    "wind_azimuth_deg": 70,
+    "initial_wind_speed_m_per_s": 0.06,
+    "shape_warp_max_m": [
+      1.5,
+      0.2,
+      1.5
+    ],
+    "deformation_time_scales_s": [
+      30,
+      120
+    ],
+    "explicit_time_loop": false,
+    "density_remap": "smoothstep twice",
+    "noise_lattice_resolution": [
+      12,
+      12,
+      12
+    ]
+  },
+  "reading": {
+    "pool_max": 6,
+    "visible_max": 3,
+    "held_max": 1,
+    "fragment_codepoints": [
+      8,
+      40
+    ],
+    "max_body_requests": 20,
+    "max_concurrency": 4,
+    "primary_text": "#F1EEE5",
+    "secondary_text": "#B9C8AE",
+    "focus_ring": "#C6AC73",
+    "contrast_min": 4.5,
+    "focus_contrast_min": 3,
+    "fragment_font_px": {
+      "near_desktop": [
+        20,
+        22
+      ],
+      "near_mobile": [
+        18,
+        20
+      ],
+      "mid": [
+        16,
+        18
+      ],
+      "far": 16
+    },
+    "leading": 1.95,
+    "max_text_width_px": {
+      "desktop": 360,
+      "mobile": 280
+    },
+    "inline_padding_px": {
+      "desktop": 32,
+      "mobile": 20
+    },
+    "title_gap_px": {
+      "desktop": 24,
+      "mobile": 16
+    },
+    "target_min_px": 44,
+    "source_title_only": true,
+    "automatic_article_replacement": false,
+    "persistent_encounter_state": false
+  },
+  "renderer": {
+    "api_primary": "WebGL2",
+    "levels": [
+      {
+        "name": "normal",
+        "ray_steps": 48,
+        "css_scale": 0.5,
+        "pixel_budget": 180000,
+        "max_fps": 24
+      },
+      {
+        "name": "low",
+        "ray_steps": 32,
+        "css_scale": 0.36,
+        "pixel_budget": 100000,
+        "max_fps": 18
+      },
+      {
+        "name": "minimum",
+        "ray_steps": 24,
+        "css_scale": 0.25,
+        "pixel_budget": 60000,
+        "max_fps": 12
+      }
+    ],
+    "max_dimension_px": 640,
+    "mobile_initial_level": "low",
+    "early_exit_transmittance": 0.01,
+    "quality_window_s": 5,
+    "degrade_p90_interval_multiplier": 1.6,
+    "static_fallback": {
+      "ray_steps": 24,
+      "max_dimension_px": 160,
+      "continuous_frames": false
+    },
+    "timing_scenarios_s": [
+      0,
+      5,
+      30,
+      120,
+      600
+    ]
+  },
+  "baseline_reader_commit": "539a4f33481f85be60df5698c5662b2b8decc166",
+  "word_field": {
+    "initial_bands_m": [
+      [
+        6,
+        12
+      ],
+      [
+        14,
+        24
+      ],
+      [
+        28,
+        42
+      ]
+    ],
+    "slots_per_band": [
+      2,
+      2,
+      2
+    ],
+    "narrow_yaw_slots": 2,
+    "narrow_yaw_abs_deg": 9,
+    "wide_yaw_abs_deg": 35,
+    "height_range_m": [
+      0.9,
+      2.5
+    ],
+    "placement_retries_max": 24,
+    "offset_amplitude_m": [
+      0.65,
+      0.18,
+      0.4
+    ],
+    "knot_interval_s": [
+      90,
+      160
+    ],
+    "interpolation": "smoothstep seeded nonperiodic time knots",
+    "ray_samples": 12,
+    "transmittance_enter": 0.48,
+    "transmittance_exit": 0.36,
+    "enter_dwell_s": 1.5,
+    "exit_dwell_s": 2,
+    "screen_inset_enter_px": 16,
+    "screen_inset_exit_px": 8,
+    "appearance_review_interval_s": [
+      30,
+      90
+    ],
+    "hold_changes_world": false,
+    "motion_static_fallback_readable_min": 1,
+    "static_min_applies_if_pool_nonempty": true
+  }
+}
