@@ -45,3 +45,8 @@ LPはEditorial System、操作するUIはQuiet Instrumentsを適用する。認�
 ## Shoreline Liminal (0.17.0)
 
 波際では[規則](media/world-motifs.md) VDS-WLD-135〜168、motion.shorelineLiminal、[実装計画](docs/shoreline-liminal-implementation.md)を参照。知覚制約を優先し、個別泡は禁止しない。
+
+
+## Epistemic Corridor (0.21.0)
+
+回廊は[個別規則](media/world-motifs.md) VDS-WLD-195〜200、motion.corridor と[実装仕様](docs/corridor-implementation.md)を参照。記事集合の固定、再訪の明示、連続遠近、利用者の停止と回復・原文への導線を保持する。
