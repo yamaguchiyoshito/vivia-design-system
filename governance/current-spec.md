@@ -1,6 +1,6 @@
 # 現在有効な仕様
 
-**vivia Design System：0.16.0。基準日：2026-12-12。** ブランドの基準版は`vivia-v0.4.18`、図解規格は`fig-design-system v0.1.0`。これらは異なる成果物の版であり、一つの番号へ統合しない。
+**vivia Design System：0.21.0。基準日：2026-12-20。** ブランドの基準版は`vivia-v0.4.18`、図解規格は`fig-design-system v0.1.0`。これらは異なる成果物の版であり、一つの番号へ統合しない。
 
 ## VDS-GOV-001 — 正本と適用範囲を分ける
 
@@ -129,3 +129,8 @@ VDS-WLD-183〜188 と motion.shorelineDynamic を追加。背景水位、長周�
 ## 0.20.0 — 波際の記憶
 
 VDS-WLD-189〜194 と motion.shorelineMemory を追加。広い水際変動、負の後退、残留水膜と湿潤の分離、時間断面を規定する。旧値・他モチーフは保持する。
+
+
+## 0.21.0 — 回廊
+
+[VDS-WLD-195〜200](../media/world-motifs.md) と motion.corridor を追加。固定記事集合、観測文脈の再訪、連続的な遠近、利用者の停止・回復を規定。旧トークン、既存モチーフ、ブランド基準・FIG版は維持する。[実装仕様](../docs/corridor-implementation.md)。

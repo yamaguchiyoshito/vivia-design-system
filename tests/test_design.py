@@ -249,7 +249,7 @@ class IntegrityTests(unittest.TestCase):
         self.assertIn(path, [r["path"] for r in result["references"]])
         self.assertTrue(any("VDS-WLD-101" in r for r in result["review_checklist"]))
         self.assertEqual(re.findall(r"^## (VDS-WLD-\d{3}) —", (ROOT / path).read_text(encoding="utf-8"), re.M),
-                         [f"VDS-WLD-{i:03d}" for i in range(101, 195)])
+                         [f"VDS-WLD-{i:03d}" for i in range(101, 201)])
         motion = resolve_tokens("atlas")["motion"]
         self.assertEqual(motion["wandering"]["settleMaxMs"], 250)
         self.assertEqual(motion["wanderingWorld"]["gridSize"], 9)
@@ -274,6 +274,10 @@ class IntegrityTests(unittest.TestCase):
         self.assertFalse(liminal["comfort"]["highDensityClosedContours"])
         self.assertTrue(any("VDS-WLD-135" in r for r in result["review_checklist"]))
         self.assertEqual(motion["bottleArrival"]["maxConcurrent"], 1)
+        self.assertEqual(motion["corridor"]["poolMax"], 20)
+        self.assertEqual(motion["corridor"]["visibleMax"], 5)
+        self.assertFalse(motion["corridor"]["autoWalk"])
+        self.assertTrue(any("VDS-WLD-195" in r for r in result["review_checklist"]))
 
     def test_external_disturbance_tokens(self):
         p = resolve_tokens("atlas")["motion"]["externalDisturbance"]
@@ -358,3 +362,4 @@ class IntegrityTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

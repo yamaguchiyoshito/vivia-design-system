@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "0.20.0",
+  "version": "0.21.0",
   "brand_baseline": "vivia-v0.4.18",
   "baseline_tokens_sha256": "8f60c6b52d711f331dd220189b182831ff3a8fb6b587a1a1894f2ddba8973c00",
   "status": "normative-runtime-source",
@@ -1382,6 +1382,14 @@
         "manualTemporalReview": true
       }
     },
+    "corridor": {
+      "poolMax": 20,
+      "visibleMax": 5,
+      "stepMs": 360,
+      "historyMax": 100,
+      "reducedMotion": "instant-step",
+      "autoWalk": false
+    },
     "shorelineMemory": {
       "scope": "interface.contemplative.shoreline.littoral-memory",
       "extends": "motion.shorelineDynamic",
@@ -1621,3 +1629,4 @@
     }
   }
 }
+
