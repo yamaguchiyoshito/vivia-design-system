@@ -98,3 +98,7 @@ motion.wanderingLandscapeは散策のトポロジー・カメラ・遮蔽・風�
 ## 0.17.0 — 波際
 
 motion.shorelineLiminal は投影・波・密度場・知覚制約・出会い・色・レビューの初期値をまとめる。motion.shoreline は保持。数値は物理定数や医学的安全基準ではない。
+
+## 0.22.0 — 銀河と星座
+
+motion.galaxy は用語、光ごとの対応データ、不採用の光、色の扱いを定義する。`tuning` は Reader 実装中の調整値で、`status: provisional` の間は規範値として引用しない。[規則](../media/world-motifs.md)と[銀河と光](../docs/galaxy-light.md)を参照。

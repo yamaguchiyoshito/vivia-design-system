@@ -249,7 +249,7 @@ class IntegrityTests(unittest.TestCase):
         self.assertIn(path, [r["path"] for r in result["references"]])
         self.assertTrue(any("VDS-WLD-101" in r for r in result["review_checklist"]))
         self.assertEqual(re.findall(r"^## (VDS-WLD-\d{3}) —", (ROOT / path).read_text(encoding="utf-8"), re.M),
-                         [f"VDS-WLD-{i:03d}" for i in range(101, 201)])
+                         [f"VDS-WLD-{i:03d}" for i in range(101, 213)])
         motion = resolve_tokens("atlas")["motion"]
         self.assertEqual(motion["wandering"]["settleMaxMs"], 250)
         self.assertEqual(motion["wanderingWorld"]["gridSize"], 9)
@@ -278,6 +278,18 @@ class IntegrityTests(unittest.TestCase):
         self.assertEqual(motion["corridor"]["visibleMax"], 5)
         self.assertFalse(motion["corridor"]["autoWalk"])
         self.assertTrue(any("VDS-WLD-195" in r for r in result["review_checklist"]))
+        galaxy = motion["galaxy"]
+        self.assertEqual(galaxy["light"]["brightness"]["datum"], "link-count")
+        self.assertEqual(galaxy["light"]["brightness"]["scale"], "logarithmic")
+        self.assertFalse(galaxy["light"]["spikes"]["fixedThreshold"])
+        self.assertEqual(galaxy["colour"]["gold"], "candidate-only")
+        self.assertIn("age-colour", galaxy["rejected"])
+        self.assertEqual(galaxy["tuning"]["status"], "provisional")
+        self.assertEqual(galaxy["tuning"]["spikeCount"], 5)
+        for name, light in galaxy["light"].items():
+            self.assertTrue(light["datum"], name)
+        self.assertTrue(any("VDS-WLD-201" in r for r in result["review_checklist"]))
+        self.assertTrue((ROOT / "docs/galaxy-light.md").exists())
 
     def test_external_disturbance_tokens(self):
         p = resolve_tokens("atlas")["motion"]["externalDisturbance"]

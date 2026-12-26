@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "0.21.0",
+  "version": "0.22.0",
   "brand_baseline": "vivia-v0.4.18",
   "baseline_tokens_sha256": "8f60c6b52d711f331dd220189b182831ff3a8fb6b587a1a1894f2ddba8973c00",
   "status": "normative-runtime-source",
@@ -1389,6 +1389,70 @@
       "historyMax": 100,
       "reducedMotion": "instant-step",
       "autoWalk": false
+    },
+    "galaxy": {
+      "scope": "interface.exploratory.galaxy",
+      "rules": "VDS-WLD-201..212",
+      "terms": {
+        "galaxy": "pages-joined-by-links",
+        "constellation": "figure-from-a-chosen-star",
+        "brightestCore": "star-with-most-links-not-centre"
+      },
+      "light": {
+        "brightness": {
+          "datum": "link-count",
+          "scale": "logarithmic",
+          "redundantCues": [
+            "size",
+            "numeric-label"
+          ]
+        },
+        "core": {
+          "datum": "page-position"
+        },
+        "halo": {
+          "datum": "local-density"
+        },
+        "spikes": {
+          "datum": "link-count-rank-on-day-shown",
+          "fixedThreshold": false,
+          "length": "link-count"
+        },
+        "mergerLight": {
+          "datum": "links-and-incoming-stars-of-merger-day",
+          "persistent": false,
+          "flashing": false
+        },
+        "observerSource": {
+          "datum": "link-distance-from-observer",
+          "appliesTo": "constellation"
+        }
+      },
+      "rejected": [
+        "age-colour",
+        "twinkle",
+        "dust-lane",
+        "intracluster-light",
+        "double-nucleus",
+        "persistent-tidal-tail"
+      ],
+      "colour": {
+        "light": "ink-only",
+        "gold": "candidate-only",
+        "origin": "ink-shape",
+        "incomingCore": "double-ring"
+      },
+      "reducedMotion": "static-same-facts",
+      "tuning": {
+        "status": "provisional",
+        "spikeCount": 5,
+        "haloScale": 0.6,
+        "haloScaleReference": "second-light-sample",
+        "mergerLinkSettleSeconds": 1,
+        "tailVisibleDays": "undecided-few-days",
+        "dayStepMs": 1100,
+        "positionEaseMs": 700
+      }
     },
     "shorelineMemory": {
       "scope": "interface.contemplative.shoreline.littoral-memory",
