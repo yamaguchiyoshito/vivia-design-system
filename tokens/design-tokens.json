@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "0.28.0",
+  "version": "0.29.0",
   "brand_baseline": "vivia-v0.4.18",
   "baseline_tokens_sha256": "8f60c6b52d711f331dd220189b182831ff3a8fb6b587a1a1894f2ddba8973c00",
   "status": "normative-runtime-source",
@@ -1737,7 +1737,7 @@
     },
     "strata": {
       "scope": "interface.contemplative.strata",
-      "rules": "VDS-WLD-233..241",
+      "rules": "VDS-WLD-233..244",
       "viewpoint": "in-front-of-a-cut-face",
       "question": "what-the-present-thinking-stands-on",
       "priority": [
@@ -1843,7 +1843,18 @@
         "bridge": "words-and-links"
       },
       "controls": {
-        "follows": "VDS-UIX-006"
+        "follows": "VDS-UIX-006",
+        "distance": [
+          "nearer",
+          "further"
+        ],
+        "textButtonsForScales": false,
+        "disabledAtEnd": true,
+        "currentScaleIn": "heading-line",
+        "announced": "polite",
+        "iconNameSaysDestination": true,
+        "minTargetPx": 44,
+        "wheelOrPinch": false
       },
       "rejected": [
         "fidelity-as-the-aim",
@@ -1861,7 +1872,7 @@
       ],
       "tuning": {
         "status": "reader-implemented",
-        "source": "vivia-reader PR 105",
+        "source": "vivia-reader PR 105, 106, 107",
         "asOf": "2026-12-26",
         "tonePercent": {
           "min": 4,
@@ -1892,8 +1903,19 @@
           "inkOnPalest": 10.33,
           "palestEchoOnDarkest": 4.84
         },
-        "contrastNight": "not-measured",
-        "sectionScrolls": false
+        "contrastNight": "not-applicable: day-only tab",
+        "sectionScrolls": false,
+        "scales": [
+          "section",
+          "90-minutes",
+          "15-minutes"
+        ],
+        "gapHeightPx": "12 + 5.5*hours^0.75; capped at 72 hours",
+        "gapExamplesPx": {
+          "1.5h": 19,
+          "7h": 36,
+          "21h": 66
+        }
       },
       "measured": {
         "pages": 1399,
@@ -1904,6 +1926,57 @@
         "pagesUsed": 100,
         "usesOfFirstDayLayer": 34,
         "pagesUsedByThreeOrMoreLayers": 6
+      },
+      "distance": {
+        "far": {
+          "question": "what-the-present-thinking-stands-on",
+          "shows": [
+            "tone",
+            "returning-titles",
+            "repeated-words"
+          ],
+          "datesAndGapFigures": false
+        },
+        "near": {
+          "question": "the-rhythm-of-the-writing",
+          "shows": [
+            "layer-dates",
+            "time-nobody-wrote"
+          ],
+          "returningTitleLanes": false,
+          "toneMeansTheSame": true,
+          "toneDeclaredInOneSentence": true
+        },
+        "afterComingNearer": {
+          "chosenLayerWhole": true,
+          "listStartsAtTop": true
+        }
+      },
+      "near": {
+        "gap": {
+          "datum": "time-nobody-wrote",
+          "shownAs": [
+            "length",
+            "figure"
+          ],
+          "orderPreserved": true,
+          "proportional": false,
+          "capped": true,
+          "explanatoryWordOnScreen": false,
+          "wordKeptIn": [
+            "accessible-name",
+            "tooltip"
+          ]
+        },
+        "layerTime": {
+          "yearInLayer": false,
+          "yearIn": "date-axis",
+          "sameMinute": "one-time",
+          "fullDateIn": [
+            "accessible-name",
+            "tooltip"
+          ]
+        }
       }
     },
     "shorelineMemory": {

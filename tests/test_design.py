@@ -249,7 +249,7 @@ class IntegrityTests(unittest.TestCase):
         self.assertIn(path, [r["path"] for r in result["references"]])
         self.assertTrue(any("VDS-WLD-101" in r for r in result["review_checklist"]))
         self.assertEqual(re.findall(r"^## (VDS-WLD-\d{3}) —", (ROOT / path).read_text(encoding="utf-8"), re.M),
-                         [f"VDS-WLD-{i:03d}" for i in range(101, 242)])
+                         [f"VDS-WLD-{i:03d}" for i in range(101, 245)])
         motion = resolve_tokens("atlas")["motion"]
         self.assertEqual(motion["wandering"]["settleMaxMs"], 250)
         self.assertEqual(motion["wanderingWorld"]["gridSize"], 9)
@@ -332,6 +332,14 @@ class IntegrityTests(unittest.TestCase):
         self.assertIn("borrowed-earth-brown", strata["rejected"])
         self.assertEqual(strata["tuning"]["status"], "reader-implemented")
         self.assertGreaterEqual(strata["tuning"]["contrastDay"]["palestEchoOnDarkest"], 4.5)
+        self.assertEqual(strata["distance"]["near"]["question"], "the-rhythm-of-the-writing")
+        self.assertFalse(strata["distance"]["far"]["datesAndGapFigures"])
+        self.assertEqual(strata["near"]["gap"]["shownAs"], ["length", "figure"])
+        self.assertFalse(strata["near"]["gap"]["explanatoryWordOnScreen"])
+        self.assertIn("accessible-name", strata["near"]["gap"]["wordKeptIn"])
+        self.assertEqual(strata["controls"]["distance"], ["nearer", "further"])
+        self.assertFalse(strata["controls"]["textButtonsForScales"])
+        self.assertGreaterEqual(strata["controls"]["minTargetPx"], 44)
         self.assertTrue((ROOT / "docs/strata.md").exists())
         self.assertFalse(sky["twinkle"]["extendsToOtherMotifs"])
         self.assertIn("reduced-motion", sky["twinkle"]["stopsOn"])
