@@ -150,3 +150,7 @@ motion.garden を追加。`scenery` は自然の景色に共通の「線で線�
 ## 0.34.0 — 堆層の距離の操作
 
 motion.strata.controls を作り直した（VDS-WLD-244、262〜263）。`distance` は一本の試料の三つの部分、`current` はいまの距離の示し方、`layer` は層を押す操作、`keys` はキーボード、`note` は読み方の説明、`summaryOnNarrow` は狭い画面の冒頭の一文。`rejected` に採らなかった形を残す。`tuning.controls` は vivia-reader の PR 116 の実装値。
+
+## 0.35.0 — 銀河の最初の画面と傾き
+
+motion.galaxy に `opening`（開いたときの見方）を追加した（VDS-WLD-264）。`depth` に傾きの範囲、真横に近い帯の意味、星座の傾きを、`sheet` に札の置き場所と閉じ方を、`fullscreen.legendOnPage` を加えた（VDS-WLD-218、231、232 の改訂）。`tuning` は vivia-reader の PR 115 の実装値（最初の傾き 55度、上限 85度）。
