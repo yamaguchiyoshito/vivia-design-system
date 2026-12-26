@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.32.0 — 2026-12-26
+
+- 追加：共通規則 VDS-UIX-007（画面の中で、画面の名前を繰り返さない）。並ぶ画面の冒頭を同じ一行にそろえる。
+- 追加：systems.interface.viewHead（inset、row、gap、type、leading）。生成される CSS に `--vds-interface-viewHead-*` が加わる。値は vivia-reader の PR 110。
+- 互換性：既存のトークン値と規則は不変。ブリーフversionを0.32.0へ更新。
+
 ## 0.31.0 — 2026-12-26
 
 - 追加：発見の規則 VDS-WLD-251〜252。組を移るとき、いまの組は出会わないまま離れ、次の組が寄って止まる。あいだの空白は場所を変えない。

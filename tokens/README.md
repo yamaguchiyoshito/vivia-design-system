@@ -138,3 +138,7 @@ motion.discovery を追加。組の引き方、画面が受け持つ範囲、寄
 ## 0.31.0 — 発見の組は、出会わないまま離れる
 
 motion.discovery に `change`（離れ方、向き、連打、動きを減らす設定）と `place`（あいだの空白の位置）を追加。`approach.returnedPair` は「溜めを短く、近くから」へ変更。`tuning` に vivia-reader の PR 109 の値を追加。
+
+## 0.32.0 — 画面の冒頭の行
+
+systems.interface に `viewHead` を追加（inset 8px、row 44px、gap 8px、type 12px、leading 1.5）。生成される CSS では `--vds-interface-viewHead-*`。vivia-reader は 0.2.0 の配布 CSS を固定しているので、同じ値を自分の `--vv-head-*` に持つ。
