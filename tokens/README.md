@@ -118,3 +118,7 @@ motion.sky は景色とデータの区別、記事の星、暈、線、銀河へ
 ## 0.26.0 — 銀河の操作
 
 motion.galaxy.controls、timeBand、fullscreen は操作の役割と、光の帯が表すデータを定義する。`tuning` に弧、光の帯、操作部品の実装値を追加した。
+
+## 0.27.0 — 全画面の凡例と札
+
+motion.galaxy.fullscreen に legend、motion.galaxy に sheet を追加。札の高さの上限と凡例の項目数は `tuning` にある。

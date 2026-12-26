@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "0.26.0",
+  "version": "0.27.0",
   "brand_baseline": "vivia-v0.4.18",
   "baseline_tokens_sha256": "8f60c6b52d711f331dd220189b182831ff3a8fb6b587a1a1894f2ddba8973c00",
   "status": "normative-runtime-source",
@@ -1392,7 +1392,7 @@
     },
     "galaxy": {
       "scope": "interface.exploratory.galaxy",
-      "rules": "VDS-WLD-201..218, 229..231",
+      "rules": "VDS-WLD-201..218, 229..232",
       "terms": {
         "galaxy": "pages-joined-by-links",
         "constellation": "figure-from-a-chosen-star",
@@ -1511,7 +1511,10 @@
         ],
         "timeBandMergerLightPx": 14,
         "timeBandMergerLightStepPx": 4,
-        "timeBandMergerLightMaxSteps": 4
+        "timeBandMergerLightMaxSteps": 4,
+        "sheetMaxHeightShare": 0.6,
+        "legendItemsGalaxy": 7,
+        "legendItemsConstellation": 6
       },
       "constellation": {
         "direction": "bearing-from-observer-in-galaxy",
@@ -1589,7 +1592,28 @@
         "exit": [
           "escape",
           "same-icon"
+        ],
+        "legend": "icon-opens-short-list-of-what-each-mark-says",
+        "legendVariants": [
+          "galaxy",
+          "constellation"
+        ],
+        "legendCloses": [
+          "escape",
+          "leaving-full-screen",
+          "opening-the-sheet"
         ]
+      },
+      "sheet": {
+        "appliesTo": "chosen-star-in-full-screen-on-a-narrow-screen",
+        "opens": "small",
+        "smallShows": [
+          "title",
+          "link-count"
+        ],
+        "expandsBy": "reader-action",
+        "newStar": "small-again",
+        "withLegend": "mutually-exclusive"
       }
     },
     "sky": {

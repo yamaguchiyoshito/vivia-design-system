@@ -284,3 +284,7 @@ World Continuityの参照解決、8規則ID、制作／レビューSkillへの�
 ## 0.26.0の検証条件
 
 規則の連番、motion.galaxy の controls・timeBand・fullscreen、星座の弧、VDS-UIX-006 の存在を自動検査する。値は vivia-reader の該当変更（所有者が2026-12-26に承認）の設計メモを読んで照合した。アイコンの名前の読み上げ、44pxの操作領域、光の帯の判読、全画面の実表示、タッチ端末は、本リポジトリでは未検証。
+
+## 0.27.0の検証条件
+
+規則の連番、motion.galaxy.sheet と fullscreen.legend を自動検査する。値は vivia-reader の main（2026-12-26、全画面の凡例まで）の設計メモを読んで照合した。狭い画面の実機での札と凡例の切り替わり、凡例の読み上げは、本リポジトリでは未検証。

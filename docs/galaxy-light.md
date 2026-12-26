@@ -1,6 +1,6 @@
 # 銀河と光 — Epistemic Galaxy
 
-適用: VDS 0.26.0 / [VDS-WLD-201〜228](../media/world-motifs.md)。対象: vivia-reader の夜タブ `#galaxy` と、その中の星座。星空（`#sky`）との役割分けも記録する。ブランド基準版・FIG版・既存モチーフは変更しない。
+適用: VDS 0.27.0 / [VDS-WLD-201〜232](../media/world-motifs.md)。対象: vivia-reader の夜タブ `#galaxy` と、その中の星座。星空（`#sky`）との役割分けも記録する。ブランド基準版・FIG版・既存モチーフは変更しない。
 
 この文書は構想、出典、既存規則との整合、確定した原則と実装値の区別を記録する。規則の正本は media/world-motifs.md、値の正本は motion.galaxy。
 
