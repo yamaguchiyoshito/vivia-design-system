@@ -146,3 +146,7 @@ systems.interface に `viewHead` を追加（inset 8px、row 44px、gap 8px、ty
 ## 0.33.0 — 庭と、景色の線
 
 motion.garden を追加。`scenery` は自然の景色に共通の「線で線を描かない」（VDS-WLD-253）で、対象と対象外を持つ。`meaning`、`sand`、`stones`、`verdict`、`reading`、`colour`、`delivery` は庭の規則（VDS-WLD-254〜261）。`tuning` は vivia-reader の PR 112 と 113 の実装値（status: reader-implemented）で、`measured` は 2026-12-26 の実測。
+
+## 0.34.0 — 堆層の距離の操作
+
+motion.strata.controls を作り直した（VDS-WLD-244、262〜263）。`distance` は一本の試料の三つの部分、`current` はいまの距離の示し方、`layer` は層を押す操作、`keys` はキーボード、`note` は読み方の説明、`summaryOnNarrow` は狭い画面の冒頭の一文。`rejected` に採らなかった形を残す。`tuning.controls` は vivia-reader の PR 116 の実装値。

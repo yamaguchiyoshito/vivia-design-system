@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "0.33.0",
+  "version": "0.34.0",
   "brand_baseline": "vivia-v0.4.18",
   "baseline_tokens_sha256": "8f60c6b52d711f331dd220189b182831ff3a8fb6b587a1a1894f2ddba8973c00",
   "status": "normative-runtime-source",
@@ -1844,17 +1844,73 @@
       },
       "controls": {
         "follows": "VDS-UIX-006",
-        "distance": [
-          "nearer",
-          "further"
-        ],
+        "distance": {
+          "shownAs": "one-core-in-three-parts",
+          "parts": [
+            "one-unbroken-face",
+            "sittings-apart",
+            "layers-inside-a-sitting"
+          ],
+          "pressGoesTo": "that-distance",
+          "frame": false,
+          "circle": false,
+          "ground": false,
+          "mustNotResemble": [
+            "menu-icon",
+            "day-night-switch"
+          ]
+        },
+        "current": {
+          "shownBy": [
+            "tone",
+            "mark-under-the-part"
+          ],
+          "toneAlone": false,
+          "state": "pressed",
+          "forcedColours": "system-text-against-grey-text"
+        },
         "textButtonsForScales": false,
-        "disabledAtEnd": true,
-        "currentScaleIn": "heading-line",
-        "announced": "polite",
-        "iconNameSaysDestination": true,
+        "partNameSaysDestination": true,
         "minTargetPx": 44,
-        "wheelOrPinch": false
+        "wheelOrPinch": false,
+        "layer": {
+          "press": "choose",
+          "pressChosenAgain": "one-step-nearer",
+          "atNearest": "stays",
+          "selectionKept": true,
+          "primary": true
+        },
+        "keys": {
+          "nearer": [
+            "+",
+            ";"
+          ],
+          "further": [
+            "-"
+          ]
+        },
+        "note": {
+          "wide": "open-under-the-section",
+          "narrowAndFullScreen": "closed-behind-an-icon",
+          "opens": "beside-its-button-over-the-section",
+          "closes": [
+            "same-button",
+            "press-outside",
+            "Escape"
+          ],
+          "state": "expanded",
+          "mayOverlapList": false
+        },
+        "summaryOnNarrow": {
+          "maxLines": 2,
+          "countsKeptIn": "list-heading"
+        },
+        "rejected": [
+          "nearer-further-icon-pair",
+          "stacked-lines-pictograms",
+          "capsule-with-round-frames",
+          "frameless-tonal-faces-as-three"
+        ]
       },
       "rejected": [
         "fidelity-as-the-aim",
@@ -1872,7 +1928,7 @@
       ],
       "tuning": {
         "status": "reader-implemented",
-        "source": "vivia-reader PR 105, 106, 107",
+        "source": "vivia-reader PR 105, 106, 107, 116",
         "asOf": "2026-12-26",
         "tonePercent": {
           "min": 4,
@@ -1915,6 +1971,26 @@
           "1.5h": 19,
           "7h": 36,
           "21h": 66
+        },
+        "controls": {
+          "source": "vivia-reader PR 116",
+          "partPx": [
+            44,
+            44
+          ],
+          "corePx": [
+            132,
+            16
+          ],
+          "markPx": [
+            14,
+            2
+          ],
+          "otherPartsColour": "rule",
+          "currentColour": "ink",
+          "noteMaxWidthCh": 34,
+          "narrowBelowPx": 700,
+          "fullScreenPanesOnNarrow": "1.5 : 1"
         }
       },
       "measured": {
