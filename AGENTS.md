@@ -89,3 +89,8 @@ LPはEditorial System、操作するUIはQuiet Instrumentsを適用する。認�
 ## Nearer by the Layer Itself (0.34.0)
 
 堆層の距離の操作は[個別規則](media/world-motifs.md) VDS-WLD-244（改訂）、262〜263 と motion.strata.controls を参照。距離は断面から抜いた一本の試料で選び、枠、円、文字のボタンを使わない。いまの距離は濃さと形の印で示す。選んだ層をもう一度押すと近づく。読み方の説明は、狭い画面と全画面では閉じ、押したアイコンのそばに開く。実装値は vivia-reader の PR 116。
+
+
+## Breadth from Inside (0.35.0)
+
+銀河の最初の画面と傾きは[個別規則](media/world-motifs.md) VDS-WLD-218、231、232（改訂）、264 と motion.galaxy の opening / depth / sheet を参照。銀河は全体の図としてではなく中から開き、円盤の端は枠の外へ続く。傾きは真横の手前まで進み、帯の厚みは時間。星座も観測点を軸に傾ける。説明は横の列に置かず、星を選んだときだけ小さな札で出す。実装値は vivia-reader の PR 115。

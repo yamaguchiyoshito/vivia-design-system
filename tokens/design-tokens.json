@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "0.34.0",
+  "version": "0.35.0",
   "brand_baseline": "vivia-v0.4.18",
   "baseline_tokens_sha256": "8f60c6b52d711f331dd220189b182831ff3a8fb6b587a1a1894f2ddba8973c00",
   "status": "normative-runtime-source",
@@ -1392,7 +1392,7 @@
     },
     "galaxy": {
       "scope": "interface.exploratory.galaxy",
-      "rules": "VDS-WLD-201..218, 229..232",
+      "rules": "VDS-WLD-201..218, 229..232, 264",
       "terms": {
         "galaxy": "pages-joined-by-links",
         "constellation": "figure-from-a-chosen-star",
@@ -1475,8 +1475,8 @@
           "newLineAlpha": 0.65,
           "history": "softened-2026-12-26-after-owner-review"
         },
-        "tiltInitialDeg": 25,
-        "tiltMaxDeg": 60,
+        "tiltInitialDeg": 55,
+        "tiltMaxDeg": 85,
         "tiltStepDeg": 15,
         "tiltEaseMs": 320,
         "depthThicknessOfFieldHeight": 0.1,
@@ -1514,7 +1514,15 @@
         "timeBandMergerLightMaxSteps": 4,
         "sheetMaxHeightShare": 0.6,
         "legendItemsGalaxy": 7,
-        "legendItemsConstellation": 6
+        "legendItemsConstellation": 6,
+        "tiltSoftDeg": 60,
+        "crowdingThin": "sqrt(cos tilt / cos 60deg) past 60deg, on halos and lines of earlier days",
+        "openingDiscOfFrameWidth": 1.25,
+        "openingLeastOfWholeView": 1.5,
+        "fieldHeightOfWindow": 0.72,
+        "sheetWidthPx": 320,
+        "constellationDepthOfFigureWidth": 0.1,
+        "readerPr": 115
       },
       "constellation": {
         "direction": "bearing-from-observer-in-galaxy",
@@ -1546,10 +1554,17 @@
         "fixedAcrossDays": true,
         "faceOn": "identical-to-flat-field",
         "farStar": "smaller-softer-core-same-light",
-        "constellation": "flat-no-tilt-controls",
+        "constellation": "leans-about-its-observer-with-the-same-datum",
         "ambientRocking": false,
         "shadow": false,
-        "depthOfFieldBlur": false
+        "depthOfFieldBlur": false,
+        "constellationArcs": "lean-with-the-field-at-their-star's-depth",
+        "constellationText": "faces-the-reader",
+        "tiltCarriedBetweenGalaxyAndConstellation": true,
+        "range": "face-on-to-nearly-edge-on",
+        "nearlyEdgeOn": "the-disc-is-a-band-whose-thickness-is-time-older-above",
+        "crowding": "faint-light-thinned-core-meaning-kept",
+        "wholeView": "fitted-to-the-field-as-it-stands-at-each-angle"
       },
       "controls": {
         "first": "the-field-itself",
@@ -1602,10 +1617,11 @@
           "escape",
           "leaving-full-screen",
           "opening-the-sheet"
-        ]
+        ],
+        "legendOnPage": true
       },
       "sheet": {
-        "appliesTo": "chosen-star-in-full-screen-on-a-narrow-screen",
+        "appliesTo": "chosen-star-where-the-sheet-lies-on-the-field (wide page, full screen)",
         "opens": "small",
         "smallShows": [
           "title",
@@ -1613,7 +1629,32 @@
         ],
         "expandsBy": "reader-action",
         "newStar": "small-again",
-        "withLegend": "mutually-exclusive"
+        "withLegend": "mutually-exclusive",
+        "sideColumn": false,
+        "beforeChoice": "nothing-shown",
+        "smallShowsOnWide": [
+          "title",
+          "link-count",
+          "stand-on-this-star"
+        ],
+        "closes": [
+          "close-icon",
+          "press-the-dark"
+        ],
+        "chosenStarUnderSheet": "brought-out-beside-it",
+        "narrowPage": "under-the-field"
+      },
+      "opening": {
+        "view": "from-inside-not-the-whole",
+        "disc": "wider-than-the-frame",
+        "centre": "middle-of-the-linked-pages",
+        "wholeView": [
+          "fit-icon",
+          "double-press",
+          "reduce"
+        ],
+        "whileLeaning": "keeps-the-view-the-reader-is-in",
+        "caption": "after-the-chronicle-not-under-the-field"
       }
     },
     "sky": {
