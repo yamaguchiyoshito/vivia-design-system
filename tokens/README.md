@@ -114,3 +114,7 @@ motion.galaxy.depth は奥行きの対応データと、加えない表現（揺
 ## 0.25.0 — 星空
 
 motion.sky は景色とデータの区別、記事の星、暈、線、銀河への橋、またたきの例外と停止条件を定義する。`tuning` は vivia-reader の実装値。motion.galaxy.colour.incomingCore は `soft-band-of-light`。
+
+## 0.26.0 — 銀河の操作
+
+motion.galaxy.controls、timeBand、fullscreen は操作の役割と、光の帯が表すデータを定義する。`tuning` に弧、光の帯、操作部品の実装値を追加した。

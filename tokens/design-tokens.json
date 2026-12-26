@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "0.25.0",
+  "version": "0.26.0",
   "brand_baseline": "vivia-v0.4.18",
   "baseline_tokens_sha256": "8f60c6b52d711f331dd220189b182831ff3a8fb6b587a1a1894f2ddba8973c00",
   "status": "normative-runtime-source",
@@ -1392,7 +1392,7 @@
     },
     "galaxy": {
       "scope": "interface.exploratory.galaxy",
-      "rules": "VDS-WLD-201..218",
+      "rules": "VDS-WLD-201..218, 229..231",
       "terms": {
         "galaxy": "pages-joined-by-links",
         "constellation": "figure-from-a-chosen-star",
@@ -1485,14 +1485,43 @@
           "reach": "max(9,22*near)",
           "peakAlpha": 0.2,
           "lineRing": false
-        }
+        },
+        "controlPx": 44,
+        "controlSurfaceOpacity": 0.72,
+        "arcHalfLengthsPx": [
+          46,
+          26,
+          12
+        ],
+        "arcAlphas": [
+          0.05,
+          0.08,
+          0.11
+        ],
+        "chosenArcHalfLengthPx": 96,
+        "constellationTitleMaxChars": 22,
+        "timeBandExponent": 2.5,
+        "timeBandAlpha": [
+          0.1,
+          1
+        ],
+        "timeBandAheadAlpha": [
+          0.05,
+          0.22
+        ],
+        "timeBandMergerLightPx": 14,
+        "timeBandMergerLightStepPx": 4,
+        "timeBandMergerLightMaxSteps": 4
       },
       "constellation": {
         "direction": "bearing-from-observer-in-galaxy",
         "distance": "link-count-from-observer",
         "unreached": "not-drawn",
         "candidateBasis": "title-character-overlap",
-        "candidateLinked": false
+        "candidateLinked": false,
+        "distanceMark": "faint-arc-where-a-star-stands",
+        "fullRings": false,
+        "chosenStarDistance": "band-of-light-on-its-arc-and-link-count-in-words"
       },
       "lineage": {
         "body": "larger-galaxy-continues",
@@ -1518,6 +1547,49 @@
         "ambientRocking": false,
         "shadow": false,
         "depthOfFieldBlur": false
+      },
+      "controls": {
+        "first": "the-field-itself",
+        "drag": "move",
+        "pinchOrWheel": "scale",
+        "wheelOnPage": "with-modifier-only",
+        "wheelInFullScreen": "alone",
+        "doublePress": "whole-view",
+        "others": "icons-on-the-field (VDS-UIX-006)",
+        "wholeViewButton": "shown-only-away-from-whole-view",
+        "tilt": "slider-that-draws-the-tilt",
+        "newColour": false,
+        "surface": "night-material",
+        "focus": "ink-ring"
+      },
+      "timeBand": {
+        "form": "band-of-light-not-a-chart",
+        "brightness": "log-of-pages-born-that-day",
+        "mergerDay": "small-soft-light",
+        "dayShown": "fine-upright-line",
+        "daysAhead": "dimmer",
+        "ends": "first-and-last-day-in-words",
+        "pointing": "names-day-with-counts",
+        "underlying": "native-range-with-same-value-text"
+      },
+      "fullscreen": {
+        "keeps": [
+          "field",
+          "search",
+          "time",
+          "controls",
+          "chosen-star"
+        ],
+        "leavesOutside": [
+          "tabs",
+          "caption",
+          "chronicle"
+        ],
+        "preservesState": true,
+        "exit": [
+          "escape",
+          "same-icon"
+        ]
       }
     },
     "sky": {
