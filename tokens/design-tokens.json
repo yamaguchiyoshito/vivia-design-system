@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "0.32.0",
+  "version": "0.33.0",
   "brand_baseline": "vivia-v0.4.18",
   "baseline_tokens_sha256": "8f60c6b52d711f331dd220189b182831ff3a8fb6b587a1a1894f2ddba8973c00",
   "status": "normative-runtime-source",
@@ -2118,6 +2118,142 @@
         "partingDistanceFraction": 0.5,
         "returnDistanceFraction": 0.5,
         "reducedFadeMs": 140
+      }
+    },
+    "garden": {
+      "scope": "interface.exploratory.garden",
+      "rules": "VDS-WLD-253..261",
+      "purpose": "where-the-hand-came-back-to-what-was-written",
+      "scenery": {
+        "rule": "VDS-WLD-253",
+        "lineDrawnForAForm": false,
+        "formsShownBy": [
+          "light-on-relief",
+          "density-of-grain",
+          "turn-of-tone-between-faces",
+          "mottling"
+        ],
+        "outline": "the-thing's-own-edge-untraced",
+        "appliesTo": [
+          "sand",
+          "stone",
+          "water",
+          "wave",
+          "fog",
+          "ground"
+        ],
+        "exempt": [
+          "lines-that-state-a-relation-or-an-order",
+          "rail",
+          "galaxy-links",
+          "constellation-lines",
+          "time-band",
+          "icons",
+          "text-underline"
+        ],
+        "test": "does-the-line-state-a-relation-or-copy-a-form"
+      },
+      "meaning": {
+        "returned": "last-update-on-a-later-day-than-the-day-written",
+        "recencyShown": false,
+        "oneMaterialOneMeaning": true,
+        "stone": "a-topic-exists",
+        "stoneSize": "number-of-pages",
+        "sand": "the-hand-came-back",
+        "moss": "nothing"
+      },
+      "sand": {
+        "raisedBy": "share-of-returned-pages",
+        "raisedByCount": false,
+        "comparedWith": "share-of-the-whole-garden",
+        "rankDecides": false,
+        "elsewhere": "straight-and-nearly-still",
+        "nearTendedStone": "parts-round-the-stone-deep-and-whole",
+        "softensWithAge": true,
+        "vanishes": false,
+        "ringsRoundStones": false,
+        "ornament": false
+      },
+      "stones": {
+        "moveWithReturns": false,
+        "composition": "fixed",
+        "viewpoints": 1,
+        "edgeDrawn": false,
+        "ridge": "narrow-turn-of-tone",
+        "rimTracedAtNight": false,
+        "grain": "finer-and-fainter-than-sand",
+        "foot": "darkens-into-the-ground"
+      },
+      "verdict": {
+        "neglectShown": false,
+        "mossSpreads": false,
+        "evaluativeWords": false,
+        "promptsToTend": false
+      },
+      "reading": {
+        "nameShown": "when-chosen",
+        "gives": [
+          "returned-count-in-figures",
+          "latest-titles",
+          "days-from-writing-to-return",
+          "link-to-the-page"
+        ],
+        "saysWhyOrWhat": false,
+        "meaningByShadeAlone": false
+      },
+      "colour": {
+        "family": "vivia-greens-paper-ink",
+        "borrowedMaterialColours": false,
+        "possibilityGold": false,
+        "night": "same-garden-darker"
+      },
+      "delivery": {
+        "sceneFirst": true,
+        "detailLaid": "in-small-steps-then-swapped-once",
+        "holdsThePage": false,
+        "motion": "none",
+        "reducedMotion": "same-picture"
+      },
+      "rejected": [
+        "recency-in-days",
+        "moss-as-neglect",
+        "rings-per-stone",
+        "count-of-returns",
+        "stroked-furrows",
+        "earth-browns",
+        "facet-edge-strokes",
+        "blurred-outline"
+      ],
+      "tuning": {
+        "status": "reader-implemented",
+        "source": "vivia-reader PR 112, 113",
+        "dayBoundary": "JST",
+        "minReturnedPages": 5,
+        "deepAtShareRatio": 1.3333,
+        "softenDays": {
+          "from": 3,
+          "to": 28
+        },
+        "softenFloor": 0.4,
+        "listedPages": 3,
+        "light": "from-the-back-left",
+        "sandCellsPerUnit": {
+          "min": 0.5,
+          "max": 1.5,
+          "step": 0.25
+        },
+        "stoneRidgeWidthOfStone": 0.014,
+        "sliceMs": 6,
+        "measured": {
+          "date": "2026-12-26",
+          "pages": 1402,
+          "returnedPages": 109,
+          "gardenShare": 0.173,
+          "stones": 36,
+          "raised": 13,
+          "deep": 6,
+          "longestTaskMsSlowPhone": 100
+        }
       }
     },
     "shorelineMemory": {
