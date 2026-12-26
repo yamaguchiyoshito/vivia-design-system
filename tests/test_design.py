@@ -249,7 +249,7 @@ class IntegrityTests(unittest.TestCase):
         self.assertIn(path, [r["path"] for r in result["references"]])
         self.assertTrue(any("VDS-WLD-101" in r for r in result["review_checklist"]))
         self.assertEqual(re.findall(r"^## (VDS-WLD-\d{3}) —", (ROOT / path).read_text(encoding="utf-8"), re.M),
-                         [f"VDS-WLD-{i:03d}" for i in range(101, 229)])
+                         [f"VDS-WLD-{i:03d}" for i in range(101, 232)])
         motion = resolve_tokens("atlas")["motion"]
         self.assertEqual(motion["wandering"]["settleMaxMs"], 250)
         self.assertEqual(motion["wanderingWorld"]["gridSize"], 9)
@@ -296,6 +296,13 @@ class IntegrityTests(unittest.TestCase):
         self.assertLessEqual(galaxy["tuning"]["tiltInitialDeg"], galaxy["tuning"]["tiltMaxDeg"])
         self.assertEqual(galaxy["colour"]["incomingCore"], "soft-band-of-light")
         self.assertFalse(galaxy["tuning"]["incomingBand"]["lineRing"])
+        self.assertFalse(galaxy["constellation"]["fullRings"])
+        self.assertEqual(galaxy["timeBand"]["form"], "band-of-light-not-a-chart")
+        self.assertIn("native-range", galaxy["timeBand"]["underlying"])
+        self.assertFalse(galaxy["controls"]["newColour"])
+        self.assertEqual(galaxy["tuning"]["controlPx"], 44)
+        self.assertIn("chosen-star", galaxy["fullscreen"]["keeps"])
+        self.assertIn("VDS-UIX-006", (ROOT / "media/ui.md").read_text(encoding="utf-8"))
         sky = motion["sky"]
         self.assertIsNone(sky["scenery"]["datum"])
         self.assertFalse(sky["articleStar"]["twinkle"])
