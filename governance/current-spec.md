@@ -1,6 +1,6 @@
 # 現在有効な仕様
 
-**vivia Design System：0.22.0。基準日：2026-12-26。** ブランドの基準版は`vivia-v0.4.18`、図解規格は`fig-design-system v0.1.0`。これらは異なる成果物の版であり、一つの番号へ統合しない。
+**vivia Design System：0.23.0。基準日：2026-12-26。** ブランドの基準版は`vivia-v0.4.18`、図解規格は`fig-design-system v0.1.0`。これらは異なる成果物の版であり、一つの番号へ統合しない。
 
 ## VDS-GOV-001 — 正本と適用範囲を分ける
 
@@ -139,3 +139,8 @@ VDS-WLD-189〜194 と motion.shorelineMemory を追加。広い水際変動、�
 ## 0.22.0 — 銀河と星座
 
 [VDS-WLD-201〜212](../media/world-motifs.md) と motion.galaxy を追加。リンクが作る構造を銀河、観測点からの見立てを星座と呼び分け、闇の保持、光とデータの一対一対応、対数の明るさ、希少な光条、期限のある合流の光を規定する。原則は確定、motion.galaxy.tuning は調整値。発光の許可は銀河に限定し、FIG・ロゴ・他のブランドと媒体の規則は維持する。[銀河と光](../docs/galaxy-light.md)。
+
+
+## 0.23.0 — 実装との整合
+
+[VDS-VIV-003](../brands/vivia.md) に vivia-reader での B01-R1 の用途（favicon、ヘッダーの識別マーク）を追加。銀河の光の規則を公開済みの実装に合わせ、[VDS-WLD-213〜217](../media/world-motifs.md) と [VDS-UIX-005](../media/ui.md) を追加。motion.galaxy.tuning は Reader の実装値。資産ファイル、ブランド基準、FIG版は維持する。

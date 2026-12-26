@@ -102,3 +102,7 @@ motion.shorelineLiminal は投影・波・密度場・知覚制約・出会い�
 ## 0.22.0 — 銀河と星座
 
 motion.galaxy は用語、光ごとの対応データ、不採用の光、色の扱いを定義する。`tuning` は Reader 実装中の調整値で、`status: provisional` の間は規範値として引用しない。[規則](../media/world-motifs.md)と[銀河と光](../docs/galaxy-light.md)を参照。
+
+## 0.23.0 — 銀河の実装値
+
+motion.galaxy に constellation、lineage、chronicle を追加。`tuning` は 2026-12-26 時点の vivia-reader の実装値（`status: reader-implemented`）であり、Reader 側が変われば追随して更新する。光の強さ（`tuning.lightIntensity`）だけは `status: provisional` で、規範値として引用しない。規則の文言は値に依存しない。

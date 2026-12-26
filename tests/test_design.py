@@ -249,7 +249,7 @@ class IntegrityTests(unittest.TestCase):
         self.assertIn(path, [r["path"] for r in result["references"]])
         self.assertTrue(any("VDS-WLD-101" in r for r in result["review_checklist"]))
         self.assertEqual(re.findall(r"^## (VDS-WLD-\d{3}) —", (ROOT / path).read_text(encoding="utf-8"), re.M),
-                         [f"VDS-WLD-{i:03d}" for i in range(101, 213)])
+                         [f"VDS-WLD-{i:03d}" for i in range(101, 218)])
         motion = resolve_tokens("atlas")["motion"]
         self.assertEqual(motion["wandering"]["settleMaxMs"], 250)
         self.assertEqual(motion["wanderingWorld"]["gridSize"], 9)
@@ -284,8 +284,22 @@ class IntegrityTests(unittest.TestCase):
         self.assertFalse(galaxy["light"]["spikes"]["fixedThreshold"])
         self.assertEqual(galaxy["colour"]["gold"], "candidate-only")
         self.assertIn("age-colour", galaxy["rejected"])
-        self.assertEqual(galaxy["tuning"]["status"], "provisional")
+        self.assertEqual(galaxy["tuning"]["status"], "reader-implemented")
         self.assertEqual(galaxy["tuning"]["spikeCount"], 5)
+        self.assertEqual(galaxy["tuning"]["namedGalaxiesWholeView"], 3)
+        self.assertEqual(galaxy["tuning"]["lightIntensity"]["status"], "provisional")
+        self.assertEqual(galaxy["colour"]["incomingCore"], "ring")
+        self.assertEqual(galaxy["colour"]["candidate"], "hollow-gold-ring")
+        self.assertEqual(galaxy["light"]["spikes"]["constellation"], "observer-only")
+        self.assertEqual(galaxy["light"]["mergerLight"]["visibleOn"], "merger-day-only")
+        self.assertFalse(galaxy["light"]["mergerLight"]["addedMotion"])
+        self.assertFalse(galaxy["constellation"]["candidateLinked"])
+        self.assertEqual(len(galaxy["chronicle"]["events"]), 3)
+        registry = json.loads((ROOT / "assets/registry.json").read_text(encoding="utf-8"))
+        usage = {a["id"]: a["usage"] for a in registry["assets"]}
+        self.assertIn("reader-favicon", usage["concept-symbol-dark"])
+        self.assertNotIn("reader-favicon", usage["favicon"])
+        self.assertIn("VDS-UIX-005", (ROOT / "media/ui.md").read_text(encoding="utf-8"))
         for name, light in galaxy["light"].items():
             self.assertTrue(light["datum"], name)
         self.assertTrue(any("VDS-WLD-201" in r for r in result["review_checklist"]))
