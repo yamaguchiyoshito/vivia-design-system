@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "0.30.0",
+  "version": "0.31.0",
   "brand_baseline": "vivia-v0.4.18",
   "baseline_tokens_sha256": "8f60c6b52d711f331dd220189b182831ff3a8fb6b587a1a1894f2ddba8973c00",
   "status": "normative-runtime-source",
@@ -1981,7 +1981,7 @@
     },
     "discovery": {
       "scope": "interface.exploratory.discovery",
-      "rules": "VDS-WLD-245..250",
+      "rules": "VDS-WLD-245..252",
       "purpose": "an-unexpected-pairing-the-reader-would-not-draw",
       "pair": {
         "drawnBy": "chance",
@@ -2012,8 +2012,27 @@
         "movesAfterStop": false,
         "firstPair": "takes-its-time",
         "laterPairs": "short",
-        "returnedPair": "at-rest",
-        "reducedMotion": "starts-at-rest"
+        "returnedPair": "shorter-and-from-nearer",
+        "reducedMotion": "starts-at-rest",
+        "returnToTab": "at-rest"
+      },
+      "change": {
+        "leaving": "part-without-meeting",
+        "leavingIsShorterAndSmallerThanApproach": true,
+        "instantSwap": false,
+        "direction": "same-for-next-and-previous",
+        "sidewaysSlide": false,
+        "reason": "pairs-have-no-order",
+        "repeatedPresses": "one-parting-only-the-last-pair-arrives",
+        "passedPairsShown": false,
+        "reducedMotion": "fade-without-movement",
+        "fullDistanceOnEveryChange": "measured-on-the-built-screen"
+      },
+      "place": {
+        "spaceBetweenMovesWithTitleLength": false,
+        "titlesAlignTo": "the-space-between",
+        "fragmentRoomReserved": true,
+        "exception": "a-title-too-long-for-its-side"
       },
       "control": {
         "what": "the-space-between",
@@ -2071,7 +2090,7 @@
       ],
       "tuning": {
         "status": "reader-implemented",
-        "source": "vivia-reader PR 108",
+        "source": "vivia-reader PR 108, 109",
         "titleSimilarityBelow": 0.15,
         "approachPx": {
           "wide": 30,
@@ -2079,11 +2098,13 @@
         },
         "settleMs": {
           "first": 2400,
-          "later": 900
+          "later": 900,
+          "again": 520
         },
         "wordDelayMs": {
           "first": 2700,
-          "later": 950
+          "later": 950,
+          "again": 320
         },
         "gapPx": {
           "wide": 96,
@@ -2092,7 +2113,11 @@
         "stageMaxRem": 56,
         "fragmentChars": 44,
         "historyPairs": 20,
-        "phraseLimitChars": 9
+        "phraseLimitChars": 9,
+        "partingMs": 240,
+        "partingDistanceFraction": 0.5,
+        "returnDistanceFraction": 0.5,
+        "reducedFadeMs": 140
       }
     },
     "shorelineMemory": {

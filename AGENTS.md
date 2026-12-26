@@ -70,3 +70,8 @@ LPはEditorial System、操作するUIはQuiet Instrumentsを適用する。認�
 ## Before the Collision (0.30.0)
 
 発見は[個別規則](media/world-motifs.md) VDS-WLD-245〜250、motion.discovery と[発見と、衝突の前](docs/discovery.md)を参照。組は偶然で、選ばせない。衝突は読む人の頭の中と、持ち出した文の先で起きるので、画面は描かない。画面は予感まで。二つは寄って触れる前に止まり、止まったあとは動かない。あいだの空白が操作で、押しても二つは動かない。つながりの示唆、説明、数、線を置かない。実装値は vivia-reader の PR 108。
+
+
+## Parting Without Meeting (0.31.0)
+
+発見で組を移る動きは VDS-WLD-251〜252 と motion.discovery の change / place を参照。いまの組は触れないまま離れ、次の組が寄って止まる。前も次も同じ向きで、左右に送らない。出会った組は溜めを短くして戻る。あいだの空白は題名の長さで動かさない。二組目以降の寄る距離を、組み上がった画面で測る。実装値は vivia-reader の PR 109。
