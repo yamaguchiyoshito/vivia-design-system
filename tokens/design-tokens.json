@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "0.24.0",
+  "version": "0.25.0",
   "brand_baseline": "vivia-v0.4.18",
   "baseline_tokens_sha256": "8f60c6b52d711f331dd220189b182831ff3a8fb6b587a1a1894f2ddba8973c00",
   "status": "normative-runtime-source",
@@ -1445,7 +1445,7 @@
         "light": "ink-only",
         "gold": "candidate-only",
         "origin": "ink-shape",
-        "incomingCore": "ring",
+        "incomingCore": "soft-band-of-light",
         "candidate": "hollow-gold-ring"
       },
       "reducedMotion": "no-position-easing; tilt changes at once; light is static",
@@ -1480,7 +1480,12 @@
         "tiltStepDeg": 15,
         "tiltEaseMs": 320,
         "depthThicknessOfFieldHeight": 0.1,
-        "cameraDistanceOfFieldHeight": 2.4
+        "cameraDistanceOfFieldHeight": 2.4,
+        "incomingBand": {
+          "reach": "max(9,22*near)",
+          "peakAlpha": 0.2,
+          "lineRing": false
+        }
       },
       "constellation": {
         "direction": "bearing-from-observer-in-galaxy",
@@ -1513,6 +1518,125 @@
         "ambientRocking": false,
         "shadow": false,
         "depthOfFieldBlur": false
+      }
+    },
+    "sky": {
+      "scope": "interface.contemplative.sky",
+      "rules": "VDS-WLD-219..228",
+      "viewpoint": "from-the-ground",
+      "scenery": {
+        "datum": null,
+        "declaredInCaption": true,
+        "starColour": false,
+        "spikes": false,
+        "includes": [
+          "background-stars",
+          "milky-way",
+          "land",
+          "airglow"
+        ]
+      },
+      "articleStar": {
+        "toldBy": [
+          "larger-than-any-scenery-star",
+          "steady"
+        ],
+        "uniform": true,
+        "position": "chance-not-a-measure",
+        "twinkle": false
+      },
+      "halo": {
+        "datum": "observer-acts",
+        "read": "halo",
+        "joined": "wider-halo",
+        "scenery": false,
+        "persistence": "page-memory-only"
+      },
+      "line": {
+        "observer": "dashed-gold",
+        "catalogLink": "solid-ink-after-observer-line",
+        "assertedByProximity": false
+      },
+      "hollowStar": {
+        "placedBy": "observer-only",
+        "form": "small-hollow-ring",
+        "resemblesB01R1": false
+      },
+      "bridge": {
+        "datum": "shortest-link-distance-in-galaxy",
+        "shown": "in-words-after-observer-line",
+        "drawnInSky": false,
+        "opens": "constellation-from-observer-star"
+      },
+      "composition": {
+        "articleStarsMove": false,
+        "rotation": false,
+        "parallax": false,
+        "drift": false
+      },
+      "twinkle": {
+        "exceptionTo": [
+          "VDS-MOT-104",
+          "VDS-MOT-105"
+        ],
+        "ownerApproved": "2026-12-26",
+        "appliesTo": "brightest-scenery-stars-only",
+        "strongerNearHorizon": true,
+        "stopsOn": [
+          "setting",
+          "reduced-motion",
+          "hidden-tab",
+          "out-of-view"
+        ],
+        "whenStopped": "steady",
+        "extendsToOtherMotifs": false
+      },
+      "reducedMotion": "settled-sky; no twinkle; lines complete",
+      "tuning": {
+        "status": "reader-implemented",
+        "asOf": "2026-12-26",
+        "articleStars": [
+          18,
+          23
+        ],
+        "articleStarPx": 4.6,
+        "sceneryStarMaxPx": 3,
+        "sceneryMagnitude": [
+          1.5,
+          6.7
+        ],
+        "countRatioPerMagnitude": 3,
+        "lightRatioPerMagnitude": 2.512,
+        "fieldPxPerSceneryStar": 560,
+        "extinctionMagPerAirMass": 0.28,
+        "altitudeDeg": [
+          3,
+          62
+        ],
+        "skyTop": "#0A1410",
+        "skyFoot": "#1A3024",
+        "land": "#070E0B",
+        "landFraction": 0.07,
+        "articleStarZone": 0.86,
+        "fieldsPerHorizon": 6,
+        "adaptationSeconds": 75,
+        "adaptationInitialShare": 0.35,
+        "breathingAmplitude": 0.08,
+        "twinkleStars": 44,
+        "twinklePerAirMass": 0.12,
+        "twinkleMax": 0.45,
+        "twinkleChangesPerSecond": 6,
+        "lineGrowMs": 320,
+        "catalogLinkMs": 480,
+        "turnMs": 320,
+        "meteorSeconds": [
+          0.7,
+          1.2
+        ],
+        "meteorGapMinutes": [
+          4,
+          9
+        ]
       }
     },
     "shorelineMemory": {
