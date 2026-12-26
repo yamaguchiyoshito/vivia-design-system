@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "0.27.0",
+  "version": "0.28.0",
   "brand_baseline": "vivia-v0.4.18",
   "baseline_tokens_sha256": "8f60c6b52d711f331dd220189b182831ff3a8fb6b587a1a1894f2ddba8973c00",
   "status": "normative-runtime-source",
@@ -1735,6 +1735,177 @@
         ]
       }
     },
+    "strata": {
+      "scope": "interface.contemplative.strata",
+      "rules": "VDS-WLD-233..241",
+      "viewpoint": "in-front-of-a-cut-face",
+      "question": "what-the-present-thinking-stands-on",
+      "priority": [
+        "meaning",
+        "fidelity-as-constraint",
+        "interpretation-declared",
+        "unsupported-not-drawn"
+      ],
+      "vertical": {
+        "timeScale": false,
+        "direction": "newest-on-top",
+        "reorderable": false,
+        "edgeWords": [
+          "いま",
+          "はじまり"
+        ],
+        "declaredInCaption": true
+      },
+      "layer": {
+        "unit": "one-unbroken-run-of-writing",
+        "thickness": {
+          "datum": "page-count",
+          "scale": "approximate",
+          "fitsTheFrame": true
+        },
+        "countShown": "on-touch-or-selection"
+      },
+      "seam": {
+        "datum": "the-writer-left",
+        "lengthOfAbsence": false,
+        "drawnAs": "blend-of-neighbouring-tones",
+        "ruledLine": false
+      },
+      "colour": {
+        "source": "existing-vivia-tokens",
+        "hues": 1,
+        "from": "atlas.panel",
+        "to": "atlas.line",
+        "datum": "times-later-layers-used-this-layer",
+        "alternationWithoutDatum": false,
+        "hueForAge": false,
+        "borrowedMaterialColour": false,
+        "gold": false,
+        "declaredInCaption": true
+      },
+      "returning": {
+        "shownAs": "titles",
+        "whereWritten": "heavy",
+        "whereUsedAgain": "light",
+        "sameThoughtKeepsOnePosition": true,
+        "joinedByLine": false,
+        "selection": "used-by-the-most-later-layers",
+        "omittedWhenOverlapping": true,
+        "omittedRemainIn": "list",
+        "moves": false
+      },
+      "links": {
+        "counted": "once-per-later-layer-per-page",
+        "withinOneLayer": false,
+        "fromOlderLayerToNewerPage": false,
+        "colour": "tone-and-titles-only",
+        "acrossWholeSection": false,
+        "alsoIn": [
+          "list",
+          "linked-page"
+        ]
+      },
+      "interpretation": {
+        "repeatedTitleWords": {
+          "placed": "outside-the-section",
+          "declaredAs": "a-repeated-word-not-a-theme"
+        },
+        "notDrawn": [
+          "interest-changes-after-a-silence"
+        ]
+      },
+      "notLaidDown": {
+        "declaredInCaption": true,
+        "includes": [
+          "later-rewrites",
+          "deleted-pages"
+        ]
+      },
+      "chartVocabulary": {
+        "lines": false,
+        "dots": false,
+        "ticks": false,
+        "bars": false,
+        "standingCounts": false,
+        "datesInSection": false
+      },
+      "ornament": {
+        "shapesWithoutDatum": false,
+        "driftingTitles": false
+      },
+      "boundary": {
+        "withGalaxyDepth": {
+          "galaxy": "when-it-was-written; calendar-as-distance",
+          "strata": "what-the-present-stands-on; no-time-scale"
+        },
+        "depthTiltGlowInStrata": false,
+        "layersSeamsInGalaxy": false,
+        "bridge": "words-and-links"
+      },
+      "controls": {
+        "follows": "VDS-UIX-006"
+      },
+      "rejected": [
+        "fidelity-as-the-aim",
+        "thickness-proportional-as-a-requirement",
+        "colour-for-kind-of-page",
+        "colour-cycling-by-layer-index",
+        "hue-for-age",
+        "borrowed-earth-brown",
+        "gold-for-recorded-links",
+        "lines-and-dots-joining-layers",
+        "date-ticks",
+        "veins-across-the-whole-section",
+        "decorative-waves",
+        "drifting-titles"
+      ],
+      "tuning": {
+        "status": "reader-implemented",
+        "source": "vivia-reader PR 105",
+        "asOf": "2026-12-26",
+        "tonePercent": {
+          "min": 4,
+          "max": 58,
+          "curve": "log1p(count)/log1p(max)"
+        },
+        "layerHeightPx": "fit*(3 + 2.6*sqrt(pages)); fit 0.3..1, the whole section fitted to the frame",
+        "seamPx": "fit*2",
+        "lanes": {
+          "wide": 4,
+          "narrow": 3
+        },
+        "returningNeedsLaterLayers": 2,
+        "echoMinGapPx": 24,
+        "title": {
+          "writtenPx": 15,
+          "writtenWeight": 600,
+          "usedPx": 12,
+          "usedInkSharePercentMin": 55
+        },
+        "repeatedWord": {
+          "minTitles": 3,
+          "minShareOfLayer": 0.15,
+          "minShareOfWord": 0.4
+        },
+        "contrastDay": {
+          "inkOnDarkest": 6.16,
+          "inkOnPalest": 10.33,
+          "palestEchoOnDarkest": 4.84
+        },
+        "contrastNight": "not-measured",
+        "sectionScrolls": false
+      },
+      "measured": {
+        "pages": 1399,
+        "layers": 65,
+        "layerBreakMinutes": 90,
+        "spanDays": 27.2,
+        "laterLayerUses": 133,
+        "pagesUsed": 100,
+        "usesOfFirstDayLayer": 34,
+        "pagesUsedByThreeOrMoreLayers": 6
+      }
+    },
     "shorelineMemory": {
       "scope": "interface.contemplative.shoreline.littoral-memory",
       "extends": "motion.shorelineDynamic",
@@ -1974,4 +2145,3 @@
     }
   }
 }
-
