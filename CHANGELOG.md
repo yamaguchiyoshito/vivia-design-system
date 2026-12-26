@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.23.0 — 2026-12-26
+
+- 修正（実装との矛盾）：VDS-VIV-003 に、vivia-reader が B01-R1 を favicon とヘッダーの識別マークに使うことを追加。資産台帳の concept-symbol に用途を追加。資産ファイルと他の制作物の規則は不変。
+- 修正（0.22.0と公開済み実装のずれ）：外から来た核の印を二重の輪から輪へ。星座では観測点だけに光条。合流の筋は合流した日だけで、光のための動きを追加しない。motion.galaxy.tuning を Reader の実装値に置き換え、状態を reader-implemented に変更。光の強さ（tuning.lightIntensity）は調整中のまま。
+- 追加：VDS-WLD-213〜217（見立ての幾何、金の中空の輪の候補、吸収の痕跡、銀河の変遷、星への到達）と VDS-UIX-005（リンク先の予告）。
+- 互換性：motion.galaxy.tuning の haloScale、mergerLinkSettleSeconds、tailVisibleDays を削除。colour.incomingCore の値を変更。ブリーフversionを0.23.0へ更新。
+
 ## 0.22.0 — 2026-12-26
 
 - Epistemic Galaxy（VDS-WLD-201〜212）と motion.galaxy を追加。銀河と星座の呼び分け、過去の光、確かめた物語、闇の保持、光とデータの対応、対数の明るさ、芯と暈、光条、合流の光、観測点の光源、光の適用範囲を規定。
