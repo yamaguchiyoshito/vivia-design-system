@@ -142,3 +142,7 @@ motion.discovery に `change`（離れ方、向き、連打、動きを減らす
 ## 0.32.0 — 画面の冒頭の行
 
 systems.interface に `viewHead` を追加（inset 8px、row 44px、gap 8px、type 12px、leading 1.5）。生成される CSS では `--vds-interface-viewHead-*`。vivia-reader は 0.2.0 の配布 CSS を固定しているので、同じ値を自分の `--vv-head-*` に持つ。
+
+## 0.33.0 — 庭と、景色の線
+
+motion.garden を追加。`scenery` は自然の景色に共通の「線で線を描かない」（VDS-WLD-253）で、対象と対象外を持つ。`meaning`、`sand`、`stones`、`verdict`、`reading`、`colour`、`delivery` は庭の規則（VDS-WLD-254〜261）。`tuning` は vivia-reader の PR 112 と 113 の実装値（status: reader-implemented）で、`measured` は 2026-12-26 の実測。
