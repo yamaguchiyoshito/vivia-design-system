@@ -134,3 +134,7 @@ motion.strata に `distance`（離れた断面と近づいた画面の問い）�
 ## 0.30.0 — 発見は衝突の前まで
 
 motion.discovery を追加。組の引き方、画面が受け持つ範囲、寄って止まる動き、あいだの空白の操作、見せないもの、持ち出す文の問いを定義する。`tuning` は vivia-reader の PR 108 の値（status: reader-implemented）。
+
+## 0.31.0 — 発見の組は、出会わないまま離れる
+
+motion.discovery に `change`（離れ方、向き、連打、動きを減らす設定）と `place`（あいだの空白の位置）を追加。`approach.returnedPair` は「溜めを短く、近くから」へ変更。`tuning` に vivia-reader の PR 109 の値を追加。
