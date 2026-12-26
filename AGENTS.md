@@ -65,3 +65,8 @@ LPはEditorial System、操作するUIはQuiet Instrumentsを適用する。認�
 ## Observed Sky (0.25.0)
 
 星空は[個別規則](media/world-motifs.md) VDS-WLD-219〜228 と motion.sky を参照。銀河の光はリンクの数、星空の暈は観察者がしたこと。景色はデータを表さず、その旨を文言で示す。記事の星は動かさず、またたかせない。またたきは景色の明るい星だけの例外で、他へ拡張しない。
+
+
+## Before the Collision (0.30.0)
+
+発見は[個別規則](media/world-motifs.md) VDS-WLD-245〜250、motion.discovery と[発見と、衝突の前](docs/discovery.md)を参照。組は偶然で、選ばせない。衝突は読む人の頭の中と、持ち出した文の先で起きるので、画面は描かない。画面は予感まで。二つは寄って触れる前に止まり、止まったあとは動かない。あいだの空白が操作で、押しても二つは動かない。つながりの示唆、説明、数、線を置かない。実装値は vivia-reader の PR 108。

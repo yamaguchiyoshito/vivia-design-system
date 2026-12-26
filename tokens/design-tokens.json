@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "0.29.0",
+  "version": "0.30.0",
   "brand_baseline": "vivia-v0.4.18",
   "baseline_tokens_sha256": "8f60c6b52d711f331dd220189b182831ff3a8fb6b587a1a1894f2ddba8973c00",
   "status": "normative-runtime-source",
@@ -1977,6 +1977,122 @@
             "tooltip"
           ]
         }
+      }
+    },
+    "discovery": {
+      "scope": "interface.exploratory.discovery",
+      "rules": "VDS-WLD-245..250",
+      "purpose": "an-unexpected-pairing-the-reader-would-not-draw",
+      "pair": {
+        "drawnBy": "chance",
+        "chosenByReader": false,
+        "selectedForLikelyConnection": false,
+        "excludes": [
+          "directly-linked",
+          "similar-titles"
+        ],
+        "returnToMetPairs": true,
+        "returningRedraws": false
+      },
+      "screen": {
+        "role": "before-the-collision",
+        "drawsTheCollision": false,
+        "collisionHappensIn": [
+          "the-reader",
+          "where-the-carried-text-is-pasted"
+        ],
+        "gives": [
+          "anticipation",
+          "possibility"
+        ]
+      },
+      "approach": {
+        "form": "two-titles-come-nearer-and-stop",
+        "ends": "short-of-touching",
+        "movesAfterStop": false,
+        "firstPair": "takes-its-time",
+        "laterPairs": "short",
+        "returnedPair": "at-rest",
+        "reducedMotion": "starts-at-rest"
+      },
+      "control": {
+        "what": "the-space-between",
+        "mark": "one-word",
+        "appears": "after-the-stop",
+        "pairMovesOnPress": false,
+        "resultShownAs": "the-word-changes",
+        "resultAnnounced": true,
+        "nameSaysWhereItLeads": true,
+        "minTargetPx": 44,
+        "follows": "VDS-UIX-006"
+      },
+      "notShown": {
+        "suggestedConnection": false,
+        "explanationUnderThePair": false,
+        "counts": false,
+        "lineBetween": false,
+        "wholeBody": false
+      },
+      "fragment": {
+        "from": "opening-of-the-body",
+        "cutBeforeItConcludes": true,
+        "withoutBody": "title-alone"
+      },
+      "titles": {
+        "typeface": "serif-as-the-thing-recognised",
+        "breaksOnlyBetweenPhrases": true,
+        "linkToSource": true
+      },
+      "carriedText": {
+        "asks": "collision-not-bridge",
+        "questions": [
+          "read-each-through-the-other",
+          "one-point-that-does-not-fit-left-unfitted",
+          "one-question-neither-raises-alone"
+        ],
+        "separatesReadingFromHypothesis": true
+      },
+      "network": {
+        "kept": false,
+        "reason": "owner-chose-collision-only"
+      },
+      "colour": {
+        "source": "existing-vivia-tokens",
+        "accentWithoutMeaning": false
+      },
+      "rejected": [
+        "pair-chosen-by-shared-neighbours",
+        "the-missing-article-between",
+        "collision-drawn-on-screen",
+        "titles-run-together-as-one-sentence",
+        "accumulated-chance-network",
+        "choosing-a-starting-article",
+        "candidates-to-pick-from"
+      ],
+      "tuning": {
+        "status": "reader-implemented",
+        "source": "vivia-reader PR 108",
+        "titleSimilarityBelow": 0.15,
+        "approachPx": {
+          "wide": 30,
+          "narrow": 16
+        },
+        "settleMs": {
+          "first": 2400,
+          "later": 900
+        },
+        "wordDelayMs": {
+          "first": 2700,
+          "later": 950
+        },
+        "gapPx": {
+          "wide": 96,
+          "narrow": 80
+        },
+        "stageMaxRem": 56,
+        "fragmentChars": 44,
+        "historyPairs": 20,
+        "phraseLimitChars": 9
       }
     },
     "shorelineMemory": {

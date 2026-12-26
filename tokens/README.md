@@ -130,3 +130,7 @@ motion.strata を追加。問い、優先順位、縦・層・境目・色・戻
 ## 0.29.0 — 堆層の二つの距離
 
 motion.strata に `distance`（離れた断面と近づいた画面の問い）、`near`（間隔と層の時刻の示し方）を追加。`controls` は二つのアイコン、`tuning` は vivia-reader の PR 105、106、107 の値（status: reader-implemented）。
+
+## 0.30.0 — 発見は衝突の前まで
+
+motion.discovery を追加。組の引き方、画面が受け持つ範囲、寄って止まる動き、あいだの空白の操作、見せないもの、持ち出す文の問いを定義する。`tuning` は vivia-reader の PR 108 の値（status: reader-implemented）。
