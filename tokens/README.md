@@ -125,4 +125,4 @@ motion.galaxy.fullscreen に legend、motion.galaxy に sheet を追加。札の
 
 ## 0.28.0 — 堆層
 
-motion.strata を追加。縦・層・境目・色・リンクごとに対応するデータを定義する。`reader` は vivia-reader の現状（status: pre-rule）と規則との差で、実装値ではない。Reader が規則に合わせた時点で `tuning`（status: reader-implemented）に置き換える。
+motion.strata を追加。問い、優先順位、縦・層・境目・色・戻ってきた題名・リンクの数え方・解釈の扱いを定義する。`tuning` は vivia-reader の PR 105（未マージ）の値で、status は reader-proposed。マージ後に reader-implemented へ改める。`measured` は2026-12-26の公開データの実測。

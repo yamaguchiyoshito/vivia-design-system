@@ -155,4 +155,4 @@ PPTX・動画・印刷入稿データの専用自動生成は0.28.0の対象外�
 星空：[Observed Sky](media/world-motifs.md)（VDS-WLD-219〜228）。
 
 
-堆層：[Deposited Record](media/world-motifs.md)（VDS-WLD-233〜241）、[堆層と積もり方](docs/strata.md)。
+堆層：[Deposited Record](media/world-motifs.md)（VDS-WLD-233〜241）、[堆層と、考えが立っているもの](docs/strata.md)。

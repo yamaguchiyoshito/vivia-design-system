@@ -59,7 +59,7 @@ LPはEditorial System、操作するUIはQuiet Instrumentsを適用する。認�
 
 ## Deposited Record (0.28.0)
 
-堆層は[個別規則](media/world-motifs.md) VDS-WLD-233〜241、motion.strata と[堆層と積もり方](docs/strata.md)を参照。銀河の奥行きは「いつ書いたか」、堆層は「どう積もったか」。縦に時間の縮尺を持たせず、厚さは量、境目は書かなかった時間、色は積もったものの種類とする。リンクは選んだページだけを墨で示し、金色を使わない。Reader の堆層は未適合で、差は motion.strata.reader にある。
+堆層は[個別規則](media/world-motifs.md) VDS-WLD-233〜241、motion.strata と[堆層と、考えが立っているもの](docs/strata.md)を参照。銀河の奥行きは「いつ書いたか」、堆層は「いまの考えは、何の上に立っているか」。目的は意味の気づきで、記録への忠実さは制約。色は vivia の既存色の一系統とし、濃さの意味は一つ（あとの層から使われた回数）。戻ってきた考えは題名で示し、線、点、目盛り、金色を使わない。言い切れないことは解釈だと示し、言えないことは描かない。実装値は vivia-reader の PR 105（未マージ）。
 
 
 ## Observed Sky (0.25.0)
