@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.22.0 — 2026-12-26
+
+- Epistemic Galaxy（VDS-WLD-201〜212）と motion.galaxy を追加。銀河と星座の呼び分け、過去の光、確かめた物語、闇の保持、光とデータの対応、対数の明るさ、芯と暈、光条、合流の光、観測点の光源、光の適用範囲を規定。
+- 原則は確定、motion.galaxy.tuning は Reader 実装中の調整値。[銀河と光](docs/galaxy-light.md)に構想・出典・既存規則との整合を記録。
+- 互換性：既存のトークン値、他モチーフ、FIG固定版、ブランド基準は不変。金色（accents.possibility）を候補専用とする扱いは銀河に限って明文化。ブリーフversionを0.22.0へ更新。
+
 ## 0.21.0 — 2026-12-20
 
 - Epistemic Corridor（VDS-WLD-195〜200）と motion.corridor を追加。固定記事集合・再訪文脈・操作主体性・出典と回復を規定。旧値を保持。

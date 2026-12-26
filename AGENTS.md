@@ -50,3 +50,8 @@ LPはEditorial System、操作するUIはQuiet Instrumentsを適用する。認�
 ## Epistemic Corridor (0.21.0)
 
 回廊は[個別規則](media/world-motifs.md) VDS-WLD-195〜200、motion.corridor と[実装仕様](docs/corridor-implementation.md)を参照。記事集合の固定、再訪の明示、連続遠近、利用者の停止と回復・原文への導線を保持する。
+
+
+## Epistemic Galaxy (0.22.0)
+
+銀河と星座は[個別規則](media/world-motifs.md) VDS-WLD-201〜212、motion.galaxy と[銀河と光](docs/galaxy-light.md)を参照。闇を残し、光ごとに対応するデータを定義する。金色は候補専用。原則と調整値（tuning）を区別し、発光をFIG・ロゴ・他媒体へ拡張しない。
