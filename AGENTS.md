@@ -55,3 +55,8 @@ LPはEditorial System、操作するUIはQuiet Instrumentsを適用する。認�
 ## Epistemic Galaxy (0.24.0)
 
 銀河と星座は[個別規則](media/world-motifs.md) VDS-WLD-201〜218、motion.galaxy と[銀河と光](docs/galaxy-light.md)を参照。闇を残し、光ごとに対応するデータを定義する。金色は候補専用。奥行きは作成日だけを表す。原則と実装値（tuning）を区別し、発光をFIG・ロゴ・他媒体へ拡張しない。vivia-reader の favicon とヘッダーは B01-R1（VDS-VIV-003）。
+
+
+## Observed Sky (0.25.0)
+
+星空は[個別規則](media/world-motifs.md) VDS-WLD-219〜228 と motion.sky を参照。銀河の光はリンクの数、星空の暈は観察者がしたこと。景色はデータを表さず、その旨を文言で示す。記事の星は動かさず、またたかせない。またたきは景色の明るい星だけの例外で、他へ拡張しない。

@@ -110,3 +110,7 @@ motion.galaxy に constellation、lineage、chronicle を追加。`tuning` は 2
 ## 0.24.0 — 銀河の奥行き
 
 motion.galaxy.depth は奥行きの対応データと、加えない表現（揺れ、影、被写界深度のぼかし）を定義する。`tuning` に傾きの実装値を追加し、`tuning.lightIntensity` を確定した実装値に置き換えた。
+
+## 0.25.0 — 星空
+
+motion.sky は景色とデータの区別、記事の星、暈、線、銀河への橋、またたきの例外と停止条件を定義する。`tuning` は vivia-reader の実装値。motion.galaxy.colour.incomingCore は `soft-band-of-light`。
