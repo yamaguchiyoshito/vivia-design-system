@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "0.35.0",
+  "version": "0.36.0",
   "brand_baseline": "vivia-v0.4.18",
   "baseline_tokens_sha256": "8f60c6b52d711f331dd220189b182831ff3a8fb6b587a1a1894f2ddba8973c00",
   "status": "normative-runtime-source",
@@ -2325,11 +2325,25 @@
         "night": "same-garden-darker"
       },
       "delivery": {
-        "sceneFirst": true,
-        "detailLaid": "in-small-steps-then-swapped-once",
+        "rule": "VDS-WLD-261",
+        "shown": "only-the-finished-picture",
+        "halfMadePictureShown": false,
+        "swapAfterFirstPaint": false,
+        "until": "the-ground-colour-of-the-scene",
+        "arrival": "fades-up-once",
+        "changeOfLight": "sinks-into-the-ground-colour-then-the-new-one-comes-up",
+        "changeOfSize": "the-picture-on-show-stays-until-the-new-one-is-whole",
+        "detailLaid": "in-small-steps",
         "holdsThePage": false,
-        "motion": "none",
-        "reducedMotion": "same-picture"
+        "shortenTheWaitBy": "faster-work-not-by-showing-work-in-progress",
+        "motion": "none-in-the-scene",
+        "reducedMotion": "appears-without-the-fade",
+        "appliesTo": "any-still-scene-that-takes-visible-time-to-draw",
+        "exempt": [
+          "scenes-that-move-from-the-start",
+          "arrivals-whose-order-is-the-content",
+          "loading-stated-in-words"
+        ]
       },
       "rejected": [
         "recency-in-days",
@@ -2339,11 +2353,12 @@
         "stroked-furrows",
         "earth-browns",
         "facet-edge-strokes",
-        "blurred-outline"
+        "blurred-outline",
+        "plain-scene-first-then-swapped"
       ],
       "tuning": {
         "status": "reader-implemented",
-        "source": "vivia-reader PR 112, 113",
+        "source": "vivia-reader PR 112, 113, 135",
         "dayBoundary": "JST",
         "minReturnedPages": 5,
         "deepAtShareRatio": 1.3333,
@@ -2360,7 +2375,7 @@
           "step": 0.25
         },
         "stoneRidgeWidthOfStone": 0.014,
-        "sliceMs": 6,
+        "sliceMs": 10,
         "measured": {
           "date": "2026-12-26",
           "pages": 1402,
@@ -2369,8 +2384,15 @@
           "stones": 36,
           "raised": 13,
           "deep": 6,
-          "longestTaskMsSlowPhone": 100
-        }
+          "longestTaskMsSlowPhone": 100,
+          "firstShownMs": {
+            "wide": 800,
+            "narrow": 350,
+            "slowWide": 3000,
+            "slowNarrow": 1400
+          }
+        },
+        "fadeMs": 700
       }
     },
     "shorelineMemory": {

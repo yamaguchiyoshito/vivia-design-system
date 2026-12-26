@@ -154,3 +154,7 @@ motion.strata.controls を作り直した（VDS-WLD-244、262〜263）。`distan
 ## 0.35.0 — 銀河の最初の画面と傾き
 
 motion.galaxy に `opening`（開いたときの見方）を追加した（VDS-WLD-264）。`depth` に傾きの範囲、真横に近い帯の意味、星座の傾きを、`sheet` に札の置き場所と閉じ方を、`fullscreen.legendOnPage` を加えた（VDS-WLD-218、231、232 の改訂）。`tuning` は vivia-reader の PR 115 の実装値（最初の傾き 55度、上限 85度）。
+
+## 0.36.0 — 仕上がった絵だけを見せる
+
+motion.garden.delivery を改めた。`shown`、`halfMadePictureShown`、`swapAfterFirstPaint`、`until`、`arrival`、光と大きさが替わるときの扱い、`appliesTo` と `exempt` を持つ。`sceneFirst` は廃止。tuning に `fadeMs`（700）と `measured.firstShownMs` を追加し、`sliceMs` は 10。値は vivia-reader の PR 135。
