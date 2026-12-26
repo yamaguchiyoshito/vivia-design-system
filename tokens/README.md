@@ -126,3 +126,7 @@ motion.galaxy.fullscreen に legend、motion.galaxy に sheet を追加。札の
 ## 0.28.0 — 堆層
 
 motion.strata を追加。問い、優先順位、縦・層・境目・色・戻ってきた題名・リンクの数え方・解釈の扱いを定義する。`tuning` は vivia-reader の PR 105 の値（status: reader-implemented）。`measured` は2026-12-26の公開データの実測。
+
+## 0.29.0 — 堆層の二つの距離
+
+motion.strata に `distance`（離れた断面と近づいた画面の問い）、`near`（間隔と層の時刻の示し方）を追加。`controls` は二つのアイコン、`tuning` は vivia-reader の PR 105、106、107 の値（status: reader-implemented）。
