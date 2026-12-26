@@ -307,6 +307,9 @@ class IntegrityTests(unittest.TestCase):
         self.assertEqual(galaxy["sheet"]["withLegend"], "mutually-exclusive")
         self.assertLessEqual(galaxy["tuning"]["sheetMaxHeightShare"], 0.6)
         self.assertIn("VDS-UIX-006", (ROOT / "media/ui.md").read_text(encoding="utf-8"))
+        self.assertIn("VDS-UIX-007", (ROOT / "media/ui.md").read_text(encoding="utf-8"))
+        interface = json.loads((ROOT / "tokens/design-tokens.json").read_text(encoding="utf-8"))["systems"]["interface"]
+        self.assertGreaterEqual(int(interface["viewHead"]["row"].removesuffix("px")), int(interface["target"].removesuffix("px")))
         sky = motion["sky"]
         self.assertIsNone(sky["scenery"]["datum"])
         self.assertFalse(sky["articleStar"]["twinkle"])

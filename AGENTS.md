@@ -75,3 +75,8 @@ LPはEditorial System、操作するUIはQuiet Instrumentsを適用する。認�
 ## Parting Without Meeting (0.31.0)
 
 発見で組を移る動きは VDS-WLD-251〜252 と motion.discovery の change / place を参照。いまの組は触れないまま離れ、次の組が寄って止まる。前も次も同じ向きで、左右に送らない。出会った組は溜めを短くして戻る。あいだの空白は題名の長さで動かさない。二組目以降の寄る距離を、組み上がった画面で測る。実装値は vivia-reader の PR 109。
+
+
+## View Head (0.32.0)
+
+画面の冒頭は [VDS-UIX-007](media/ui.md) と systems.interface.viewHead を参照。タブが名前を示す画面では、画面の中に名前を描かず、見出しは支援技術に残す。並ぶ画面の冒頭は同じ一行（左に一文か件数、右にアイコン）にそろえ、罫線と独自の面を持たせない。一文の言葉は削らない。面の色と画面の幅は対象外。実装値は vivia-reader の PR 110。
