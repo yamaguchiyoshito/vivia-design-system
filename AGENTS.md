@@ -94,3 +94,8 @@ LPはEditorial System、操作するUIはQuiet Instrumentsを適用する。認�
 ## Breadth from Inside (0.35.0)
 
 銀河の最初の画面と傾きは[個別規則](media/world-motifs.md) VDS-WLD-218、231、232（改訂）、264 と motion.galaxy の opening / depth / sheet を参照。銀河は全体の図としてではなく中から開き、円盤の端は枠の外へ続く。傾きは真横の手前まで進み、帯の厚みは時間。星座も観測点を軸に傾ける。説明は横の列に置かず、星を選んだときだけ小さな札で出す。実装値は vivia-reader の PR 115。
+
+
+## Whole or Not at All (0.36.0)
+
+描くのに時間がかかる静かな景色は [VDS-WLD-261](media/world-motifs.md)（改訂）と motion.garden.delivery を参照。作りかけの絵を先に出してあとから入れ替えない。仕上がるまでは景色の地の色だけにし、仕上がった絵が一度だけ静かに現れる。画面の応答は止めず、待ちは計算を速めて縮める。庭に限らない。動き続ける景色、現れ方が内容のもの、言葉での読み込み表示は対象外。実装値は vivia-reader の PR 135。
