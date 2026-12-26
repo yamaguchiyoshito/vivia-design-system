@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.0 — 2026-12-26
+
+- 追加：VDS-WLD-218（奥行きは歴史）と motion.galaxy.depth。奥ほど古いページ、開いた時点の傾き、傾き0度での平面との一致、データのない揺れ・影・ぼかしの禁止、星座は平ら。
+- 変更：VDS-WLD-201 と 203 に、奥行きだけが尺度（作成日）を持つことを追記。motion.galaxy.tuning.lightIntensity を、弱めた後の Reader 実装値に置き換え、状態を reader-implemented に変更。傾きの実装値を追加。
+- 互換性：tuning.lightIntensity の haloStrength、coreStrength、direction、brightnessLogBase を削除。ブリーフversionを0.24.0へ更新。
+
 ## 0.23.0 — 2026-12-26
 
 - 修正（実装との矛盾）：VDS-VIV-003 に、vivia-reader が B01-R1 を favicon とヘッダーの識別マークに使うことを追加。資産台帳の concept-symbol に用途を追加。資産ファイルと他の制作物の規則は不変。

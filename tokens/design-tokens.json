@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "0.23.0",
+  "version": "0.24.0",
   "brand_baseline": "vivia-v0.4.18",
   "baseline_tokens_sha256": "8f60c6b52d711f331dd220189b182831ff3a8fb6b587a1a1894f2ddba8973c00",
   "status": "normative-runtime-source",
@@ -1392,7 +1392,7 @@
     },
     "galaxy": {
       "scope": "interface.exploratory.galaxy",
-      "rules": "VDS-WLD-201..217",
+      "rules": "VDS-WLD-201..218",
       "terms": {
         "galaxy": "pages-joined-by-links",
         "constellation": "figure-from-a-chosen-star",
@@ -1448,7 +1448,7 @@
         "incomingCore": "ring",
         "candidate": "hollow-gold-ring"
       },
-      "reducedMotion": "no-position-easing; light is static",
+      "reducedMotion": "no-position-easing; tilt changes at once; light is static",
       "tuning": {
         "status": "reader-implemented",
         "asOf": "2026-12-26",
@@ -1467,12 +1467,20 @@
         "dayStepMs": 1100,
         "positionEaseMs": 700,
         "lightIntensity": {
-          "status": "provisional",
-          "brightnessLogBase": 2,
-          "haloStrength": "under-adjustment",
-          "coreStrength": "under-adjustment",
-          "direction": "less-vivid"
-        }
+          "status": "reader-implemented",
+          "luminosity": "log2(1+links)",
+          "haloAlpha": "0.017+0.0075*luminosity",
+          "coreAlpha": "0.42+0.085*luminosity",
+          "spikePeakAlpha": 0.7,
+          "newLineAlpha": 0.65,
+          "history": "softened-2026-12-26-after-owner-review"
+        },
+        "tiltInitialDeg": 25,
+        "tiltMaxDeg": 60,
+        "tiltStepDeg": 15,
+        "tiltEaseMs": 320,
+        "depthThicknessOfFieldHeight": 0.1,
+        "cameraDistanceOfFieldHeight": 2.4
       },
       "constellation": {
         "direction": "bearing-from-observer-in-galaxy",
@@ -1494,6 +1502,17 @@
           "new-galaxy"
         ],
         "order": "newest-first"
+      },
+      "depth": {
+        "datum": "page-creation-day",
+        "direction": "far-is-older",
+        "fixedAcrossDays": true,
+        "faceOn": "identical-to-flat-field",
+        "farStar": "smaller-softer-core-same-light",
+        "constellation": "flat-no-tilt-controls",
+        "ambientRocking": false,
+        "shadow": false,
+        "depthOfFieldBlur": false
       }
     },
     "shorelineMemory": {
