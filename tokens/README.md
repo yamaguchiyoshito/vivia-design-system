@@ -106,3 +106,7 @@ motion.galaxy は用語、光ごとの対応データ、不採用の光、色の
 ## 0.23.0 — 銀河の実装値
 
 motion.galaxy に constellation、lineage、chronicle を追加。`tuning` は 2026-12-26 時点の vivia-reader の実装値（`status: reader-implemented`）であり、Reader 側が変われば追随して更新する。光の強さ（`tuning.lightIntensity`）だけは `status: provisional` で、規範値として引用しない。規則の文言は値に依存しない。
+
+## 0.24.0 — 銀河の奥行き
+
+motion.galaxy.depth は奥行きの対応データと、加えない表現（揺れ、影、被写界深度のぼかし）を定義する。`tuning` に傾きの実装値を追加し、`tuning.lightIntensity` を確定した実装値に置き換えた。

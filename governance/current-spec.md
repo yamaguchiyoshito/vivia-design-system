@@ -1,6 +1,6 @@
 # 現在有効な仕様
 
-**vivia Design System：0.23.0。基準日：2026-12-26。** ブランドの基準版は`vivia-v0.4.18`、図解規格は`fig-design-system v0.1.0`。これらは異なる成果物の版であり、一つの番号へ統合しない。
+**vivia Design System：0.24.0。基準日：2026-12-26。** ブランドの基準版は`vivia-v0.4.18`、図解規格は`fig-design-system v0.1.0`。これらは異なる成果物の版であり、一つの番号へ統合しない。
 
 ## VDS-GOV-001 — 正本と適用範囲を分ける
 
@@ -144,3 +144,8 @@ VDS-WLD-189〜194 と motion.shorelineMemory を追加。広い水際変動、�
 ## 0.23.0 — 実装との整合
 
 [VDS-VIV-003](../brands/vivia.md) に vivia-reader での B01-R1 の用途（favicon、ヘッダーの識別マーク）を追加。銀河の光の規則を公開済みの実装に合わせ、[VDS-WLD-213〜217](../media/world-motifs.md) と [VDS-UIX-005](../media/ui.md) を追加。motion.galaxy.tuning は Reader の実装値。資産ファイル、ブランド基準、FIG版は維持する。
+
+
+## 0.24.0 — 銀河の奥行き
+
+[VDS-WLD-218](../media/world-motifs.md) と motion.galaxy.depth を追加。奥行きはページの作成日だけを表し、面の上の位置は引き続き尺度を持たない。光の強さは、所有者の確認後に弱めた Reader の実装値を記録した。

@@ -1,8 +1,8 @@
 # 銀河と光 — Epistemic Galaxy
 
-適用: VDS 0.23.0 / [VDS-WLD-201〜217](../media/world-motifs.md)。対象: vivia-reader の夜タブ `#galaxy` と、その中の星座。ブランド基準版・FIG版・既存モチーフは変更しない。
+適用: VDS 0.24.0 / [VDS-WLD-201〜218](../media/world-motifs.md)。対象: vivia-reader の夜タブ `#galaxy` と、その中の星座。ブランド基準版・FIG版・既存モチーフは変更しない。
 
-この文書は構想、出典、既存規則との整合、確定した原則と調整中の値の区別を記録する。規則の正本は media/world-motifs.md、値の正本は motion.galaxy。
+この文書は構想、出典、既存規則との整合、確定した原則と実装値の区別を記録する。規則の正本は media/world-motifs.md、値の正本は motion.galaxy。
 
 ## 構想
 
@@ -26,7 +26,7 @@
 | 余白：描かない部分が内容になる | [余白の美](https://www.seattlejapanesegarden.org/blog/2016/03/15/yohaku-no-bi-the-beauty-of-empty-space) | 闇を欠落として扱わない（VDS-WLD-205） |
 | 認識の比喩：光はものを知りうるものにする | [プラトンの太陽の比喩](https://en.wikipedia.org/wiki/Analogy_of_the_Sun) | 明るさ＝他のページから見られている数。星座では観測点が光源（VDS-WLD-207、211） |
 | 明暗法：闇の中の少数の光が視線を導く | [キアロスクーロ](https://www.theartstory.org/definition/chiaroscuro-tenebrism-sfumato/) | 光条を少数に限る（VDS-WLD-209） |
-| 過去の光：星を見ることは過去を見ること | [ルックバックタイム](https://astronomy.swin.edu.au/cosmos/L/Lookback+Time) | 時間は色ではなく、さかのぼる操作で表す（VDS-WLD-203） |
+| 過去の光：星を見ることは過去を見ること | [ルックバックタイム](https://astronomy.swin.edu.au/cosmos/L/Lookback+Time) | 時間は色ではなく、さかのぼる操作と奥行きで表す。奥ほど古い（VDS-WLD-203、218） |
 
 出典は着想の根拠であり、天文学的な正確さや認識上の効果を保証するものではない。
 
@@ -41,17 +41,19 @@
 | 光条 | 特に明るい点光源だけに出る十字の筋（[光条](https://science.nasa.gov/asset/webb/webbs-diffraction-spikes)） | 表示中の日のリンク数の順位 | VDS-WLD-209 |
 | 合流の光 | 銀河の合体は星を一斉に生む（[合体後の銀河](https://science.nasa.gov/missions/hubble/hubble-sees-a-merged-galaxy)） | 合流した日のリンクと、流れ込んだ星 | VDS-WLD-210 |
 | 観測点の光源 | 光源があって初めて見える | 観測点からのリンク距離（星座のみ） | VDS-WLD-211 |
+| 奥行き | 遠くの光ほど過去の姿 | ページの作成日 | VDS-WLD-218 |
 
 ## 採用しなかった光
 
 | 光 | 不採用の理由 |
 | --- | --- |
-| 年齢の色（[若い星は青白く、古い星は赤い](https://openstax.org/books/astronomy-2e/pages/25-5-stellar-populations-in-the-galaxy)） | 見本で読み取れなかった。作成日が特定の日に集中している。時間は「さかのぼる」操作が担う |
+| 年齢の色（[若い星は青白く、古い星は赤い](https://openstax.org/books/astronomy-2e/pages/25-5-stellar-populations-in-the-galaxy)） | 見本で読み取れなかった。作成日が特定の日に集中している。時間は「さかのぼる」操作と奥行きが担う |
 | またたき | 大気のゆらぎが原因で、星の性質ではない。対応するデータがない |
 | 暗黒帯 | 消えたリンクの記録がない。描けば作り物になる |
 | 拡散光 | 意味は合うが、合流の光と役割が重なる |
 | 二重核 | 実データで起きていなかった。僅差の核が複数並ぶのが実態 |
 | 残り続ける潮汐の尾 | 重なると線が絡まり、読めなくなる |
+| 揺れ、影、被写界深度のぼかし | 奥行きを強める効果だが、対応するデータがない |
 
 削除の記録が蓄積された場合、暗黒帯は再検討できる。その場合も VDS-WLD-206 の条件（対応するデータの定義）を満たすこと。
 
@@ -75,11 +77,10 @@
 
 | 区分 | 内容 | 正本 |
 | --- | --- | --- |
-| 原則 | VDS-WLD-201〜217。光ごとの対応データ、不採用の光、色の扱い、星座・吸収・年表の決まり | media/world-motifs.md、motion.galaxy の terms / light / rejected / colour / constellation / lineage / chronicle |
-| 実装値 | 光条 5、全体表示で名前を出す銀河 3（拡大時 8、6星以上）、輪の半径 90·n^0.62、候補 最大4（題名の重なり 0.12以上）、成り立ち 最大12、年表 種類ごとに8、日送り1.1秒、位置の補間0.7秒 | motion.galaxy.tuning（`status: reader-implemented`、2026-12-26） |
-| 調整中 | 光の強さ（暈と芯の濃さ、対数の底）。公開後に「鮮やかすぎる」との所有者の指摘があり、弱める方向で調整している | motion.galaxy.tuning.lightIntensity（`status: provisional`） |
+| 原則 | VDS-WLD-201〜218。光ごとの対応データ、不採用の光、色の扱い、星座・吸収・年表・奥行きの決まり | media/world-motifs.md、motion.galaxy の terms / light / rejected / colour / constellation / lineage / chronicle / depth |
+| 実装値 | 光条 5、全体表示で名前を出す銀河 3（拡大時 8、6星以上）、輪の半径 90·n^0.62、候補 最大4（題名の重なり 0.12以上）、成り立ち 最大12、年表 種類ごとに8、日送り1.1秒、位置の補間0.7秒、開いた時点の傾き25度（0〜60度、15度刻み、0.32秒）、奥行きの厚みは画面の高さの1割、光の強さ | motion.galaxy.tuning（`status: reader-implemented`、2026-12-26） |
 
-0.22.0で調整中としていた値は、公開された実装で次のように決まった。合流の筋は合流した日だけ表示する。光のための動きは追加しない。外から来た核の印は、光条のある星のまわりの輪一つ。星座では観測点だけに光条を付ける。
+0.22.0で調整中としていた値は、公開された実装で次のように決まった。合流の筋は合流した日だけ表示する。光のための動きは追加しない。外から来た核の印は、光条のある星のまわりの輪一つ。星座では観測点だけに光条を付ける。光の強さは、公開後に「鮮やかすぎる」という所有者の指摘を受けて弱めた値で確定した。
 
 ## 未実施
 
