@@ -1860,16 +1860,16 @@
         "drifting-titles"
       ],
       "tuning": {
-        "status": "reader-proposed",
-        "source": "vivia-reader PR 105 (not merged)",
+        "status": "reader-implemented",
+        "source": "vivia-reader PR 105",
         "asOf": "2026-12-26",
         "tonePercent": {
           "min": 4,
           "max": 58,
           "curve": "log1p(count)/log1p(max)"
         },
-        "layerHeightPx": "3 + u*sqrt(pages); u 1.2..2.6 fitted to the frame",
-        "seamPx": 2,
+        "layerHeightPx": "fit*(3 + 2.6*sqrt(pages)); fit 0.3..1, the whole section fitted to the frame",
+        "seamPx": "fit*2",
         "lanes": {
           "wide": 4,
           "narrow": 3
@@ -1892,7 +1892,8 @@
           "inkOnPalest": 10.33,
           "palestEchoOnDarkest": 4.84
         },
-        "contrastNight": "not-measured"
+        "contrastNight": "not-measured",
+        "sectionScrolls": false
       },
       "measured": {
         "pages": 1399,

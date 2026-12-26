@@ -330,7 +330,7 @@ class IntegrityTests(unittest.TestCase):
         self.assertFalse(strata["boundary"]["depthTiltGlowInStrata"])
         self.assertIn("fidelity-as-the-aim", strata["rejected"])
         self.assertIn("borrowed-earth-brown", strata["rejected"])
-        self.assertEqual(strata["tuning"]["status"], "reader-proposed")
+        self.assertEqual(strata["tuning"]["status"], "reader-implemented")
         self.assertGreaterEqual(strata["tuning"]["contrastDay"]["palestEchoOnDarkest"], 4.5)
         self.assertTrue((ROOT / "docs/strata.md").exists())
         self.assertFalse(sky["twinkle"]["extendsToOtherMotifs"])
