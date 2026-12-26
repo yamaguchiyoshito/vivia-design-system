@@ -249,7 +249,7 @@ class IntegrityTests(unittest.TestCase):
         self.assertIn(path, [r["path"] for r in result["references"]])
         self.assertTrue(any("VDS-WLD-101" in r for r in result["review_checklist"]))
         self.assertEqual(re.findall(r"^## (VDS-WLD-\d{3}) —", (ROOT / path).read_text(encoding="utf-8"), re.M),
-                         [f"VDS-WLD-{i:03d}" for i in range(101, 233)])
+                         [f"VDS-WLD-{i:03d}" for i in range(101, 242)])
         motion = resolve_tokens("atlas")["motion"]
         self.assertEqual(motion["wandering"]["settleMaxMs"], 250)
         self.assertEqual(motion["wanderingWorld"]["gridSize"], 9)
@@ -313,6 +313,19 @@ class IntegrityTests(unittest.TestCase):
         self.assertEqual(sky["halo"]["datum"], "observer-acts")
         self.assertFalse(sky["bridge"]["drawnInSky"])
         self.assertEqual(sky["twinkle"]["exceptionTo"], ["VDS-MOT-104", "VDS-MOT-105"])
+        strata = motion["strata"]
+        self.assertFalse(strata["vertical"]["timeScale"])
+        self.assertEqual(strata["vertical"]["direction"], "newest-on-top")
+        self.assertEqual(strata["layer"]["thickness"]["scale"], "proportional")
+        self.assertFalse(strata["seam"]["drawnAsThickness"])
+        self.assertFalse(strata["colour"]["alternationWithoutDatum"])
+        self.assertFalse(strata["colour"]["gold"])
+        self.assertEqual(strata["links"]["shown"], "for-the-chosen-page-only")
+        self.assertFalse(strata["boundary"]["depthTiltGlowInStrata"])
+        self.assertIn("colour-cycling-by-layer-index", strata["rejected"])
+        self.assertEqual(strata["reader"]["status"], "pre-rule")
+        self.assertFalse(strata["reader"]["conforms"])
+        self.assertTrue((ROOT / "docs/strata.md").exists())
         self.assertFalse(sky["twinkle"]["extendsToOtherMotifs"])
         self.assertIn("reduced-motion", sky["twinkle"]["stopsOn"])
         self.assertGreater(sky["tuning"]["articleStarPx"], sky["tuning"]["sceneryStarMaxPx"])

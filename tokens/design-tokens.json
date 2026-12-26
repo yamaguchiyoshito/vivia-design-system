@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "0.27.0",
+  "version": "0.28.0",
   "brand_baseline": "vivia-v0.4.18",
   "baseline_tokens_sha256": "8f60c6b52d711f331dd220189b182831ff3a8fb6b587a1a1894f2ddba8973c00",
   "status": "normative-runtime-source",
@@ -1735,6 +1735,122 @@
         ]
       }
     },
+    "strata": {
+      "scope": "interface.contemplative.strata",
+      "rules": "VDS-WLD-233..241",
+      "viewpoint": "in-front-of-a-cut-face",
+      "question": "how-it-was-laid-down",
+      "vertical": {
+        "datum": [
+          "creation-order",
+          "page-count"
+        ],
+        "timeScale": false,
+        "direction": "newest-on-top",
+        "reorderable": false,
+        "declaredInCaption": true
+      },
+      "layer": {
+        "unit": "one-unbroken-run-of-writing",
+        "thickness": {
+          "datum": "page-count",
+          "scale": "proportional"
+        },
+        "alsoInWords": true
+      },
+      "seam": {
+        "datum": "unwritten-time",
+        "drawnAsThickness": false,
+        "cues": [
+          "darkness",
+          "weight"
+        ],
+        "alsoInWords": true
+      },
+      "colour": {
+        "datum": "kind-of-page-laid-down",
+        "alternationWithoutDatum": false,
+        "withoutDatum": "one-colour",
+        "hueForAge": false,
+        "gold": false,
+        "legend": true
+      },
+      "links": {
+        "shown": "for-the-chosen-page-only",
+        "colour": "ink",
+        "acrossWholeSection": false,
+        "alsoIn": [
+          "list",
+          "linked-page"
+        ]
+      },
+      "notLaidDown": {
+        "declaredInCaption": true,
+        "includes": [
+          "later-rewrites",
+          "deleted-pages",
+          "pages-brought-in-together"
+        ]
+      },
+      "ornament": {
+        "shapesWithoutDatum": false,
+        "driftingTitles": {
+          "layer": "ambient",
+          "position": "true-depth",
+          "stopsOn": [
+            "setting",
+            "reduced-motion",
+            "hidden-tab",
+            "out-of-view"
+          ],
+          "whenStopped": "titles-remain-in-the-list"
+        }
+      },
+      "boundary": {
+        "withGalaxyDepth": {
+          "galaxy": "when-it-was-written; calendar-as-distance",
+          "strata": "how-it-was-laid-down; no-time-scale"
+        },
+        "depthTiltGlowInStrata": false,
+        "layersMineralsSeamsInGalaxy": false,
+        "bridge": "words-and-links"
+      },
+      "controls": {
+        "follows": "VDS-UIX-006",
+        "fullscreenLegend": true
+      },
+      "rejected": [
+        "equal-day-spacing",
+        "compressed-thickness",
+        "colour-cycling-by-layer-index",
+        "hue-for-age",
+        "gold-for-recorded-links",
+        "veins-across-the-whole-section",
+        "decorative-waves"
+      ],
+      "reader": {
+        "status": "pre-rule",
+        "asOf": "2026-12-26",
+        "conforms": false,
+        "gaps": [
+          "thickness is 22 + 9*sqrt(pages) px (VDS-WLD-235)",
+          "three colours cycle by layer index (VDS-WLD-237)",
+          "seam is darkness only (VDS-WLD-236)",
+          "grain, line and vein marks have no legend; veins cover the section (VDS-WLD-238, 240)",
+          "gold foil marks a recorded link (VDS-WLD-238)",
+          "decorative wave bands at the 90 and 15 minute scales (VDS-WLD-240)",
+          "rewrites and deletions are not declared (VDS-WLD-239)",
+          "three text buttons for the scale (VDS-WLD-241)"
+        ],
+        "measured": {
+          "pages": 1399,
+          "layers": 65,
+          "layerBreakMinutes": 90,
+          "spanDays": 27.2,
+          "shareOfTimeInsideLayers": 0.19
+        }
+      }
+    },
     "shorelineMemory": {
       "scope": "interface.contemplative.shoreline.littoral-memory",
       "extends": "motion.shorelineDynamic",
@@ -1974,4 +2090,3 @@
     }
   }
 }
-

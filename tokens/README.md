@@ -122,3 +122,7 @@ motion.galaxy.controls、timeBand、fullscreen は操作の役割と、光の帯
 ## 0.27.0 — 全画面の凡例と札
 
 motion.galaxy.fullscreen に legend、motion.galaxy に sheet を追加。札の高さの上限と凡例の項目数は `tuning` にある。
+
+## 0.28.0 — 堆層
+
+motion.strata を追加。縦・層・境目・色・リンクごとに対応するデータを定義する。`reader` は vivia-reader の現状（status: pre-rule）と規則との差で、実装値ではない。Reader が規則に合わせた時点で `tuning`（status: reader-implemented）に置き換える。
