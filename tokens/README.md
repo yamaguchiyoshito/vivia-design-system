@@ -162,3 +162,7 @@ motion.garden.delivery を改めた。`shown`、`halfMadePictureShown`、`swapAf
 ## 0.37.0 — 銀河は撓み、日と日のあいだも時間が進む
 
 motion.galaxy に `time`（日と日のあいだの扱い）を追加した（VDS-WLD-265）。`depth` に `sheet`、`offSheet`、`sagDatum`、`sameDay`、`rigidPlate` 、`constellationDepth`（星座はページ自身の作成日で測る）を追加した（VDS-WLD-218 改訂）。`rejected` に `integral-sign-warp-without-datum` を追加。tuning に `depthSagOfFieldHeight`（0.22）、`depthNeighbourhoodOfFieldHeight`（0.11）、`dayGlideMs`（700）、`dayGlideMostMs`（1400）、`appearShareOfDay`（0.3）、`measured` を追加。値は vivia-reader の PR 140。
+
+## 痕
+
+`motion.traces` は四方式の比較条件・論理画布・材料の解像度・処理予算を定める。色と形は記事の重要性を表さない。
