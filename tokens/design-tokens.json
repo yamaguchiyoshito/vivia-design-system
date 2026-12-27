@@ -2680,6 +2680,9 @@
         "from": "where-it-stands; first-write-when-at-the-end",
         "halt": "same-icon; band-takes-over",
         "between": "on-the-way-not-a-record",
+        "progress": "continuous-every-frame; played-or-dragged",
+        "bandMark": "moves-with-the-writing; passes-through-the-day",
+        "keys": "one-day-steps",
         "reducedMotion": "one-day-steps",
         "awayFromTab": "stops"
       },
@@ -2695,7 +2698,8 @@
         "readerPrs": [
           149,
           152,
-          153
+          153,
+          154
         ],
         "layer": [
           1,
@@ -2711,7 +2715,9 @@
         ],
         "nightLayersCoveredGain": 1.7,
         "playSeconds": 24,
-        "playFps": 12,
+        "stepsPerDay": 200,
+        "settleMs": 220,
+        "stripLevelStep": 1.08,
         "stepMs": 700,
         "stampUntilZoom": 1.3
       }

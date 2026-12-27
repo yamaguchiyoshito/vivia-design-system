@@ -587,7 +587,9 @@ class WrittenOverTest(unittest.TestCase):
         self.assertEqual(traces["play"]["reducedMotion"], "one-day-steps")
         self.assertEqual(traces["name"], {"screen": "覆字", "pack": "痕跡", "question": "何をくり返し書いてきたか"})
         self.assertEqual(traces["tuning"]["status"], "reader-implemented")
-        self.assertEqual(traces["tuning"]["readerPrs"], [149, 152, 153])
+        self.assertEqual(traces["tuning"]["readerPrs"], [149, 152, 153, 154])
+        self.assertEqual(traces["play"]["progress"], "continuous-every-frame; played-or-dragged")
+        self.assertNotIn("playFps", traces["tuning"])
         text = (ROOT / "media/world-motifs.md").read_text(encoding="utf-8")
         for heading in ("一回書いたら一つの字", "一続きに書き、上から覆う", "色は層とともに替わる", "昼は大胆に、夜は淡く", "書いた順に再生する"):
             self.assertIn(heading, text)
