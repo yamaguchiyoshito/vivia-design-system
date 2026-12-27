@@ -249,7 +249,7 @@ class IntegrityTests(unittest.TestCase):
         self.assertIn(path, [r["path"] for r in result["references"]])
         self.assertTrue(any("VDS-WLD-101" in r for r in result["review_checklist"]))
         self.assertEqual(re.findall(r"^## (VDS-WLD-\d{3}) —", (ROOT / path).read_text(encoding="utf-8"), re.M),
-                         [f"VDS-WLD-{i:03d}" for i in range(101, 277)])
+                         [f"VDS-WLD-{i:03d}" for i in range(101, 284)])
         motion = resolve_tokens("atlas")["motion"]
         self.assertEqual(motion["wandering"]["settleMaxMs"], 250)
         self.assertEqual(motion["wanderingWorld"]["gridSize"], 9)
@@ -560,6 +560,37 @@ class GalaxyRevolutionAndRotationTest(unittest.TestCase):
         self.assertIn("時間が星を回す", text)
         self.assertIn("弧は通ってきた道", text)
         self.assertIn("手が入ったページは平たい", text)
+
+
+class OffingIslandsTest(unittest.TestCase):
+    def test_distance_is_time_and_coming_nearer_does_not_clear_the_haze(self):
+        offing = json.loads((ROOT / "tokens/design-tokens.json").read_text(encoding="utf-8"))["motion"]["offing"]
+        self.assertEqual(offing["rules"], "VDS-WLD-277..283")
+        self.assertEqual(offing["distance"]["means"], "time-since-the-island's-own-last-page")
+        self.assertEqual(offing["distance"]["mixedWith"], [])
+        self.assertFalse(offing["distance"]["neglectShown"])
+        self.assertFalse(offing["distance"]["promptsToWrite"])
+        self.assertEqual(offing["islands"]["source"], "the-map's-islands")
+        self.assertFalse(offing["islands"]["droppedFromThePicture"])
+        self.assertFalse(offing["islands"]["evenSpacing"])
+        self.assertEqual(offing["haze"], {"means": "time", "clearsWhenNearer": False, "size": "where-the-reader-is"})
+        self.assertFalse(offing["pastHorizon"]["vanishes"])
+        self.assertFalse(offing["pastHorizon"]["mirroredInTheSea"])
+        self.assertEqual(offing["hand"]["card"], ["title", "when-written", "way-out-to-the-page"])
+        self.assertFalse(offing["hand"]["textButtons"])
+        self.assertTrue(offing["hand"]["keyboardSameWays"])
+        self.assertGreaterEqual(offing["hand"]["minTargetPx"], 44)
+        self.assertFalse(offing["time"]["ambientPlay"])
+        self.assertTrue(offing["time"]["changedTogetherWhenReady"])
+        self.assertEqual(offing["water"]["islandsAnsweredAtOnce"], 1)
+        self.assertFalse(offing["water"]["spray"]["roundDots"])
+        self.assertFalse(offing["scenery"]["gold"])
+        self.assertEqual(offing["tuning"]["status"], "reader-implemented")
+        self.assertEqual(offing["tuning"]["readerPrs"], [120, 134, 155, 157])
+        text = (ROOT / "media/world-motifs.md").read_text(encoding="utf-8")
+        for heading in ("遠さは、最後に書いてからの時間", "島は、地図の島", "寄っても、霞は晴れない", "水平線の先は低く、消えない",
+                        "見回す、寄る、原文へ出る", "過去の日は、同じ街の少ない部屋", "水は、動くものに応える"):
+            self.assertIn(heading, text)
 
 
 class WrittenOverTest(unittest.TestCase):
