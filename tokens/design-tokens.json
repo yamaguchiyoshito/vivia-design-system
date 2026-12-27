@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "0.39.0",
+  "version": "0.40.0",
   "brand_baseline": "vivia-v0.4.18",
   "baseline_tokens_sha256": "8f60c6b52d711f331dd220189b182831ff3a8fb6b587a1a1894f2ddba8973c00",
   "status": "normative-runtime-source",
@@ -2603,26 +2603,117 @@
       }
     },
     "traces": {
-      "source": "current-public-title-excerpt; one-mark-per-article-id",
+      "rules": "VDS-WLD-266..270,274..276",
+      "source": "record-book; which-of-the-most-written-words-each-page-writes-in-order; no-sentences",
+      "words": {
+        "count": 16,
+        "chosenBy": "count-only",
+        "byHand": false,
+        "byReader": false
+      },
+      "writing": {
+        "unit": "one-mark-per-write",
+        "order": "page-creation",
+        "wraps": "over-older-writing",
+        "positionsFixedAcrossDays": true
+      },
       "modes": [
-        "layers",
-        "flow",
-        "veil",
-        "erosion"
+        "overwrite"
       ],
-      "comparison": "shared-term-date-source-ids; atomic-completed-scenes",
-      "meaning": "hue-size-pose-opacity-expressive-not-importance",
-      "access": "list-and-source-link",
-      "time": "JST-known-creation-days; calendar-age",
+      "retired": [
+        "layers-flow-veil-erosion-comparison",
+        "term-input",
+        "single-kanji-name"
+      ],
+      "meaning": {
+        "clarity": "nearness-to-where-the-writing-stands",
+        "depthWithinFamily": "rising-steady-falling",
+        "family": "pass-in-layers; none-when-single",
+        "positionTiltSize": "none"
+      },
+      "colour": {
+        "default": "layers",
+        "layers": "next-family-with-every-pass",
+        "monochrome": true,
+        "monochromeInLayers": false,
+        "gold": "candidates-only",
+        "unavailableChoice": "drawn-as-layers; choice-kept",
+        "day": {
+          "character": "bold",
+          "red": false,
+          "coveredPasses": "kept-strong",
+          "families": [
+            "green",
+            "water",
+            "teal"
+          ],
+          "offered": [
+            "layers",
+            "green",
+            "water",
+            "teal",
+            "mono"
+          ]
+        },
+        "night": {
+          "character": "pale",
+          "families": [
+            "green",
+            "water",
+            "sand",
+            "red"
+          ],
+          "offered": [
+            "layers",
+            "green",
+            "water",
+            "sand",
+            "red",
+            "mono"
+          ]
+        }
+      },
+      "play": {
+        "control": "one-icon-beside-the-band",
+        "ambient": false,
+        "unit": "one-write",
+        "from": "where-it-stands; first-write-when-at-the-end",
+        "halt": "same-icon; band-takes-over",
+        "between": "on-the-way-not-a-record",
+        "reducedMotion": "one-day-steps",
+        "awayFromTab": "stops"
+      },
+      "access": "choose-a-mark; list-of-words; source-link",
+      "name": {
+        "screen": "覆字",
+        "pack": "痕跡",
+        "question": "何をくり返し書いてきたか"
+      },
+      "time": "JST-known-creation-days",
       "tuning": {
-        "logicalWidth": 960,
-        "logicalHeight": 640,
-        "sceneScale": 1.6,
-        "glyphScale": 1.45,
-        "plateDays": 7,
-        "flowLanes": 7,
-        "workSliceMs": 12,
-        "estimatedGlyphCacheMiB": 32
+        "status": "reader-implemented",
+        "readerPrs": [
+          149,
+          152,
+          153
+        ],
+        "layer": [
+          1,
+          0.2,
+          0.09,
+          0.05
+        ],
+        "riseAbove": 1.25,
+        "fallBelow": 0.8,
+        "dayGain": [
+          2,
+          4.4
+        ],
+        "nightLayersCoveredGain": 1.7,
+        "playSeconds": 24,
+        "playFps": 12,
+        "stepMs": 700,
+        "stampUntilZoom": 1.3
       }
     }
   },
