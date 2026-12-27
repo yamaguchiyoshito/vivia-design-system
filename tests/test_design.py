@@ -249,7 +249,7 @@ class IntegrityTests(unittest.TestCase):
         self.assertIn(path, [r["path"] for r in result["references"]])
         self.assertTrue(any("VDS-WLD-101" in r for r in result["review_checklist"]))
         self.assertEqual(re.findall(r"^## (VDS-WLD-\d{3}) —", (ROOT / path).read_text(encoding="utf-8"), re.M),
-                         [f"VDS-WLD-{i:03d}" for i in range(101, 274)])
+                         [f"VDS-WLD-{i:03d}" for i in range(101, 277)])
         motion = resolve_tokens("atlas")["motion"]
         self.assertEqual(motion["wandering"]["settleMaxMs"], 250)
         self.assertEqual(motion["wanderingWorld"]["gridSize"], 9)
@@ -560,6 +560,40 @@ class GalaxyRevolutionAndRotationTest(unittest.TestCase):
         self.assertIn("時間が星を回す", text)
         self.assertIn("弧は通ってきた道", text)
         self.assertIn("手が入ったページは平たい", text)
+
+
+class WrittenOverTest(unittest.TestCase):
+    def test_colour_changes_with_the_layer_and_play_never_starts_by_itself(self):
+        traces = json.loads((ROOT / "tokens/design-tokens.json").read_text(encoding="utf-8"))["motion"]["traces"]
+        self.assertEqual(traces["rules"], "VDS-WLD-266..270,274..276")
+        self.assertEqual(traces["modes"], ["overwrite"])
+        self.assertFalse(traces["words"]["byHand"])
+        self.assertFalse(traces["words"]["byReader"])
+        self.assertTrue(traces["writing"]["positionsFixedAcrossDays"])
+        self.assertEqual(traces["meaning"]["positionTiltSize"], "none")
+        colour = traces["colour"]
+        self.assertEqual(colour["default"], "layers")
+        self.assertEqual(colour["gold"], "candidates-only")
+        self.assertTrue(colour["monochrome"])
+        self.assertFalse(colour["monochromeInLayers"])
+        self.assertFalse(colour["day"]["red"])
+        for name in ("red", "sand"):
+            self.assertNotIn(name, colour["day"]["families"])
+            self.assertNotIn(name, colour["day"]["offered"])
+        self.assertEqual(colour["night"]["character"], "pale")
+        self.assertIn("mono", colour["day"]["offered"])
+        self.assertIn("mono", colour["night"]["offered"])
+        self.assertFalse(traces["play"]["ambient"])
+        self.assertEqual(traces["play"]["reducedMotion"], "one-day-steps")
+        self.assertEqual(traces["name"], {"screen": "覆字", "pack": "痕跡", "question": "何をくり返し書いてきたか"})
+        self.assertEqual(traces["tuning"]["status"], "reader-implemented")
+        self.assertEqual(traces["tuning"]["readerPrs"], [149, 152, 153, 154])
+        self.assertEqual(traces["play"]["progress"], "continuous-every-frame; played-or-dragged")
+        self.assertNotIn("playFps", traces["tuning"])
+        text = (ROOT / "media/world-motifs.md").read_text(encoding="utf-8")
+        for heading in ("一回書いたら一つの字", "一続きに書き、上から覆う", "色は層とともに替わる", "昼は大胆に、夜は淡く", "書いた順に再生する"):
+            self.assertIn(heading, text)
+        self.assertNotIn("同じ記録を四つの材質で", text)
 
 
 if __name__ == "__main__":
