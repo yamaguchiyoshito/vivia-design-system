@@ -158,3 +158,7 @@ motion.galaxy に `opening`（開いたときの見方）を追加した（VDS-W
 ## 0.36.0 — 仕上がった絵だけを見せる
 
 motion.garden.delivery を改めた。`shown`、`halfMadePictureShown`、`swapAfterFirstPaint`、`until`、`arrival`、光と大きさが替わるときの扱い、`appliesTo` と `exempt` を持つ。`sceneFirst` は廃止。tuning に `fadeMs`（700）と `measured.firstShownMs` を追加し、`sliceMs` は 10。値は vivia-reader の PR 135。
+
+## 0.37.0 — 銀河は撓み、日と日のあいだも時間が進む
+
+motion.galaxy に `time`（日と日のあいだの扱い）を追加した（VDS-WLD-265）。`depth` に `sheet`、`offSheet`、`sagDatum`、`sameDay`、`rigidPlate` 、`constellationDepth`（星座はページ自身の作成日で測る）を追加した（VDS-WLD-218 改訂）。`rejected` に `integral-sign-warp-without-datum` を追加。tuning に `depthSagOfFieldHeight`（0.22）、`depthNeighbourhoodOfFieldHeight`（0.11）、`dayGlideMs`（700）、`dayGlideMostMs`（1400）、`appearShareOfDay`（0.3）、`measured` を追加。値は vivia-reader の PR 140。

@@ -99,3 +99,8 @@ LPはEditorial System、操作するUIはQuiet Instrumentsを適用する。認�
 ## Whole or Not at All (0.36.0)
 
 描くのに時間がかかる静かな景色は [VDS-WLD-261](media/world-motifs.md)（改訂）と motion.garden.delivery を参照。作りかけの絵を先に出してあとから入れ替えない。仕上がるまでは景色の地の色だけにし、仕上がった絵が一度だけ静かに現れる。画面の応答は止めず、待ちは計算を速めて縮める。庭に限らない。動き続ける景色、現れ方が内容のもの、言葉での読み込み表示は対象外。実装値は vivia-reader の PR 135。
+
+
+## Sag and Continuous Time (0.37.0)
+
+銀河の撓みと日付の進みは[個別規則](media/world-motifs.md) VDS-WLD-218（改訂）、265 と motion.galaxy の depth / time を参照。傾けた銀河は硬い板にしない。面はまわりのページの作成日の平均で撓み、奥行きが表すのは作成日だけ。本物の銀河の S 字の反りは、対応するデータがないので描かない。日と日のあいだは次の記録へ向かう途中で、記録ではない。文字は常に丸一日を伝える。星座と軽減モーションでは一日ずつ切り替える。実装値は vivia-reader の PR 140。
