@@ -108,3 +108,7 @@ LPはEditorial System、操作するUIはQuiet Instrumentsを適用する。認�
 ## Traces (0.38.0)
 
 痕の制作は [VDS-WLD-266〜270](media/world-motifs.md) と `motion.traces` を参照。同じ記録を四方式で比較し、色や形を意味の尺度にしない。記事への出口・取消・完了画像・幅別検証が必須。
+
+## Revolution and Rotation (0.39.0)
+
+星座の中の動きは[個別規則](media/world-motifs.md) VDS-WLD-271〜273、213・265（改訂）と motion.galaxy.orbit を参照。公転はリンク、自転は書き直し。星は時間を動かしたときだけ観測点のまわりを回り、操作なしに回り続けない。弧は星が通ってきた道。手が入ったページの光は平たくし、回転させない。速さや向きを、対応するデータなしに作らない。実装値は vivia-reader の PR 142。

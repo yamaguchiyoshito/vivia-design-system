@@ -249,7 +249,7 @@ class IntegrityTests(unittest.TestCase):
         self.assertIn(path, [r["path"] for r in result["references"]])
         self.assertTrue(any("VDS-WLD-101" in r for r in result["review_checklist"]))
         self.assertEqual(re.findall(r"^## (VDS-WLD-\d{3}) —", (ROOT / path).read_text(encoding="utf-8"), re.M),
-                         [f"VDS-WLD-{i:03d}" for i in range(101, 271)])
+                         [f"VDS-WLD-{i:03d}" for i in range(101, 274)])
         motion = resolve_tokens("atlas")["motion"]
         self.assertEqual(motion["wandering"]["settleMaxMs"], 250)
         self.assertEqual(motion["wanderingWorld"]["gridSize"], 9)
@@ -531,12 +531,35 @@ class GalaxySagAndContinuousTimeTest(unittest.TestCase):
         self.assertIn("integral-sign-warp-without-datum", galaxy["rejected"])
         self.assertIn("not-a-record", galaxy["time"]["between"])
         self.assertEqual(galaxy["time"]["words"], "always-of-a-whole-day")
-        self.assertEqual(galaxy["time"]["constellation"], "stepped")
+        self.assertEqual(galaxy["time"]["constellation"], "continuous-since-0.39.0")
         self.assertEqual(galaxy["time"]["reducedMotion"], "stepped")
         self.assertEqual(galaxy["tuning"]["readerPrTimeAndSag"], 140)
         text = (ROOT / "media/world-motifs.md").read_text(encoding="utf-8")
         self.assertIn("日と日のあいだも時間は進む", text)
         self.assertIn("傾けた銀河は硬い板にしない", text)
+
+
+class GalaxyRevolutionAndRotationTest(unittest.TestCase):
+    def test_time_turns_the_figure_and_a_returned_page_is_flattened(self):
+        galaxy = json.loads((ROOT / "tokens/design-tokens.json").read_text(encoding="utf-8"))["motion"]["galaxy"]
+        self.assertIn("271..273", galaxy["rules"])
+        orbit = galaxy["orbit"]
+        self.assertEqual(orbit["scope"], "constellation-only")
+        self.assertEqual(orbit["revolution"]["driver"], "time-control-only")
+        self.assertFalse(orbit["revolution"]["ambient"])
+        self.assertFalse(orbit["revolution"]["speedFromDistance"])
+        self.assertFalse(orbit["way"]["fullCircle"])
+        self.assertEqual(orbit["rotation"]["datum"], "days-from-writing-to-last-touch")
+        self.assertEqual(orbit["rotation"]["independentOf"], "link-count")
+        self.assertFalse(orbit["rotation"]["spins"])
+        self.assertIn("ambient-orbit", orbit["rejected"])
+        self.assertEqual(orbit["reducedMotion"], "stepped")
+        self.assertEqual(galaxy["tuning"]["orbit"]["status"], "reader-implemented")
+        self.assertEqual(galaxy["tuning"]["orbit"]["readerPr"], 142)
+        text = (ROOT / "media/world-motifs.md").read_text(encoding="utf-8")
+        self.assertIn("時間が星を回す", text)
+        self.assertIn("弧は通ってきた道", text)
+        self.assertIn("手が入ったページは平たい", text)
 
 
 if __name__ == "__main__":

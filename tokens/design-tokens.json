@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "0.38.0",
+  "version": "0.39.0",
   "brand_baseline": "vivia-v0.4.18",
   "baseline_tokens_sha256": "8f60c6b52d711f331dd220189b182831ff3a8fb6b587a1a1894f2ddba8973c00",
   "status": "normative-runtime-source",
@@ -1392,7 +1392,7 @@
     },
     "galaxy": {
       "scope": "interface.exploratory.galaxy",
-      "rules": "VDS-WLD-201..218, 229..232, 264, 265",
+      "rules": "VDS-WLD-201..218, 229..232, 264, 265, 271..273",
       "terms": {
         "galaxy": "pages-joined-by-links",
         "constellation": "figure-from-a-chosen-star",
@@ -1535,7 +1535,26 @@
           "days": 29,
           "pages": 1416
         },
-        "readerPrTimeAndSag": 140
+        "readerPrTimeAndSag": 140,
+        "orbit": {
+          "status": "reader-implemented",
+          "asOf": "2026-12-27",
+          "readerPr": 142,
+          "wayDays": 7,
+          "wayStrokesPx": [
+            5,
+            2.2,
+            0.9
+          ],
+          "wayPeakAlpha": 0.2,
+          "wayFadePower": 1.6,
+          "standArcHalfPx": 10,
+          "standArcAlpha": 0.1,
+          "flatten": "1+0.56*log1p(days)/log1p(21)",
+          "flattenMax": 1.56,
+          "flattenFullDays": 21,
+          "thinBelowScale": 0.45
+        }
       },
       "constellation": {
         "direction": "bearing-from-observer-in-galaxy",
@@ -1543,7 +1562,7 @@
         "unreached": "not-drawn",
         "candidateBasis": "title-character-overlap",
         "candidateLinked": false,
-        "distanceMark": "faint-arc-where-a-star-stands",
+        "distanceMark": "short-arc-where-a-star-stands-and-the-way-it-came",
         "fullRings": false,
         "chosenStarDistance": "band-of-light-on-its-arc-and-link-count-in-words"
       },
@@ -1687,7 +1706,43 @@
         "play": "even-speed; no-halt-on-each-day",
         "stopped": "the-day-in-progress-comes-in",
         "keys": "whole-days",
-        "constellation": "stepped",
+        "constellation": "continuous-since-0.39.0",
+        "reducedMotion": "stepped"
+      },
+      "orbit": {
+        "scope": "constellation-only",
+        "revolution": {
+          "datum": "change-of-bearing-in-the-galaxy-from-day-to-day",
+          "driver": "time-control-only",
+          "ambient": false,
+          "speedFromDistance": false,
+          "inward": "on-the-day-a-new-link-shortens-the-way",
+          "newlyReached": "appears-at-its-place-with-its-line",
+          "words": "turning-is-the-result-of-the-layout"
+        },
+        "way": {
+          "replaces": "symmetric-arc",
+          "brightest": "at-the-star",
+          "fades": "into-the-past",
+          "unmoved": "short-arc-only",
+          "fullCircle": false,
+          "seenSmall": "thinned"
+        },
+        "rotation": {
+          "datum": "days-from-writing-to-last-touch",
+          "independentOf": "link-count",
+          "shape": "light-flattened-along-its-arc",
+          "spins": false,
+          "lightAmount": "unchanged",
+          "words": "days-until-touched-in-the-chosen-star's-sheet",
+          "untouched": "not-drawn-as-lack"
+        },
+        "rejected": [
+          "ambient-orbit",
+          "speed-by-distance",
+          "turning-by-hand (not chosen)",
+          "28-day-way (closes into circles)"
+        ],
         "reducedMotion": "stepped"
       }
     },
