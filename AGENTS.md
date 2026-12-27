@@ -104,3 +104,7 @@ LPはEditorial System、操作するUIはQuiet Instrumentsを適用する。認�
 ## Sag and Continuous Time (0.37.0)
 
 銀河の撓みと日付の進みは[個別規則](media/world-motifs.md) VDS-WLD-218（改訂）、265 と motion.galaxy の depth / time を参照。傾けた銀河は硬い板にしない。面はまわりのページの作成日の平均で撓み、奥行きが表すのは作成日だけ。本物の銀河の S 字の反りは、対応するデータがないので描かない。日と日のあいだは次の記録へ向かう途中で、記録ではない。文字は常に丸一日を伝える。星座と軽減モーションでは一日ずつ切り替える。実装値は vivia-reader の PR 140。
+
+## Traces (0.38.0)
+
+痕の制作は [VDS-WLD-266〜270](media/world-motifs.md) と `motion.traces` を参照。同じ記録を四方式で比較し、色や形を意味の尺度にしない。記事への出口・取消・完了画像・幅別検証が必須。

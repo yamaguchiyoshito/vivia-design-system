@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "0.37.0",
+  "version": "0.38.0",
   "brand_baseline": "vivia-v0.4.18",
   "baseline_tokens_sha256": "8f60c6b52d711f331dd220189b182831ff3a8fb6b587a1a1894f2ddba8973c00",
   "status": "normative-runtime-source",
@@ -2545,6 +2545,29 @@
         ],
         "timestackHz": 10,
         "projectedHeight": 700
+      }
+    },
+    "traces": {
+      "source": "current-public-title-excerpt; one-mark-per-article-id",
+      "modes": [
+        "layers",
+        "flow",
+        "veil",
+        "erosion"
+      ],
+      "comparison": "shared-term-date-source-ids; atomic-completed-scenes",
+      "meaning": "hue-size-pose-opacity-expressive-not-importance",
+      "access": "list-and-source-link",
+      "time": "JST-known-creation-days; calendar-age",
+      "tuning": {
+        "logicalWidth": 960,
+        "logicalHeight": 640,
+        "sceneScale": 1.6,
+        "glyphScale": 1.45,
+        "plateDays": 7,
+        "flowLanes": 7,
+        "workSliceMs": 12,
+        "estimatedGlyphCacheMiB": 32
       }
     }
   },
