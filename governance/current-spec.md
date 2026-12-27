@@ -1,6 +1,6 @@
 # 現在有効な仕様
 
-**vivia Design System：0.38.0。基準日：2026-12-27。** ブランドの基準版は`vivia-v0.4.18`、図解規格は`fig-design-system v0.1.0`。これらは異なる成果物の版であり、一つの番号へ統合しない。
+**vivia Design System：0.39.0。基準日：2026-12-27。** ブランドの基準版は`vivia-v0.4.18`、図解規格は`fig-design-system v0.1.0`。これらは異なる成果物の版であり、一つの番号へ統合しない。
 
 ## VDS-GOV-001 — 正本と適用範囲を分ける
 
@@ -209,3 +209,7 @@ VDS-WLD-189〜194 と motion.shorelineMemory を追加。広い水際変動、�
 ## 痕（0.38.0）
 
 [世界表現 VDS-WLD-266〜270](../media/world-motifs.md) と `motion.traces` は痕に適用する。既存の他の景色と基準ブランドは変更しない。
+
+## 公転と自転（0.39.0）
+
+[世界表現 VDS-WLD-271〜273](../media/world-motifs.md) と `motion.galaxy.orbit` は銀河の星座に適用する。VDS-WLD-213 と 265 を改訂した。星空、痕、ほかの景色と基準ブランドは変更しない。
