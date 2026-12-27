@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "0.40.0",
+  "version": "0.41.0",
   "brand_baseline": "vivia-v0.4.18",
   "baseline_tokens_sha256": "8f60c6b52d711f331dd220189b182831ff3a8fb6b587a1a1894f2ddba8973c00",
   "status": "normative-runtime-source",
@@ -2720,6 +2720,153 @@
         "stripLevelStep": 1.08,
         "stepMs": 700,
         "stampUntilZoom": 1.3
+      }
+    },
+    "offing": {
+      "scope": "interface.exploratory.offing",
+      "rules": "VDS-WLD-277..283",
+      "purpose": "which-of-my-thoughts-is-near-now-and-which-has-gone-off",
+      "name": {
+        "screen": "沖合",
+        "pack": "異界"
+      },
+      "distance": {
+        "means": "time-since-the-island's-own-last-page",
+        "mixedWith": [],
+        "curve": "fast-in-the-first-hours",
+        "horizonAfter": "ten-days",
+        "sentenceSaysTheSame": true,
+        "neglectShown": false,
+        "promptsToWrite": false,
+        "periodOrHabitClaimed": false
+      },
+      "islands": {
+        "source": "the-map's-islands",
+        "named": "as-the-map-names-them",
+        "room": "a-page",
+        "pageOnTwoIslands": "a-room-on-both",
+        "unmappedPages": "small-rocks-one-for-each-day-written",
+        "droppedFromThePicture": false,
+        "alongTheHorizon": "more-shared-pages-nearer",
+        "evenSpacing": false,
+        "smallRockBearing": "scenery-said-in-words",
+        "fallbackWithoutMap": "one-town-of-all-pages"
+      },
+      "haze": {
+        "means": "time",
+        "clearsWhenNearer": false,
+        "size": "where-the-reader-is"
+      },
+      "pastHorizon": {
+        "lowerWithEachDay": true,
+        "vanishes": false,
+        "comingToItRaisesIt": true,
+        "mirroredInTheSea": false,
+        "rowAsScale": false
+      },
+      "hand": {
+        "dragSideways": "look-round",
+        "dragUpAndDown": "left-to-the-page",
+        "pressIsland": "come-to-it",
+        "pressRoom": "card",
+        "pressSea": "close-the-card-then-leave",
+        "card": [
+          "title",
+          "when-written",
+          "way-out-to-the-page"
+        ],
+        "chosenRoom": "lighter-not-outlined",
+        "textButtons": false,
+        "keyboardSameWays": true,
+        "minTargetPx": 44,
+        "canvasHiddenFromAssistiveTech": true,
+        "sentenceCarries": [
+          "island-name",
+          "time-since",
+          "page-count"
+        ],
+        "cardOverItsIslandWhenNarrow": false
+      },
+      "time": {
+        "shownAs": "band-of-light",
+        "brighter": "more-pages-written-that-day",
+        "step": "one-day",
+        "pastDay": "its-end",
+        "islandWithoutPagesYet": "not-there",
+        "town": "same-town-with-the-rooms-written-by-then",
+        "roomsStandWhereTheyStand": true,
+        "changedTogetherWhenReady": true,
+        "ambientPlay": false,
+        "reducedMotion": "placed-not-moved"
+      },
+      "water": {
+        "drawnAs": "surface-not-pattern",
+        "colourFrom": "slope",
+        "answers": "the-island-that-moves",
+        "islandsAnsweredAtOnce": 1,
+        "spray": {
+          "thrownAndFalls": true,
+          "losesSpeedToTheAir": true,
+          "finerAndPalerHigher": true,
+          "roundDots": false,
+          "white": false
+        },
+        "readerMoving": "the-sea-passes-under",
+        "reducedMotion": "still-no-wake-no-spray"
+      },
+      "scenery": {
+        "rule": "VDS-WLD-253",
+        "notData": [
+          "rock",
+          "sea",
+          "waves",
+          "spray",
+          "roofs",
+          "windows",
+          "colours"
+        ],
+        "gold": false
+      },
+      "tuning": {
+        "status": "reader-implemented",
+        "readerPrs": [
+          120,
+          134,
+          155,
+          157
+        ],
+        "farCurve": "(hours/240)^0.4",
+        "horizonHours": 240,
+        "pastHorizon": {
+          "fullAtHours": 960,
+          "underAtMost": 0.68
+        },
+        "hazeAtHorizon": 0.78,
+        "comeToSeconds": 2.8,
+        "leaveSeconds": 2.2,
+        "comeToFill": {
+          "wide": 0.5,
+          "narrow": 0.86
+        },
+        "comeToZoomMax": 3.4,
+        "neighbourGrowth": 0.25,
+        "openingSeconds": [
+          3,
+          12
+        ],
+        "dayChangeSeconds": [
+          0.9,
+          3.3
+        ],
+        "farTargetReachPx": 22,
+        "dragThresholdPx": 6,
+        "verified": "chromium-1440-and-390",
+        "unverified": [
+          "touch-on-a-real-phone",
+          "screen-reader",
+          "safari",
+          "firefox"
+        ]
       }
     }
   },
