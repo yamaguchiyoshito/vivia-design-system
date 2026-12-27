@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "0.41.0",
+  "version": "0.42.0",
   "brand_baseline": "vivia-v0.4.18",
   "baseline_tokens_sha256": "8f60c6b52d711f331dd220189b182831ff3a8fb6b587a1a1894f2ddba8973c00",
   "status": "normative-runtime-source",
@@ -2603,7 +2603,7 @@
       }
     },
     "traces": {
-      "rules": "VDS-WLD-266..270,274..276",
+      "rules": "VDS-WLD-266..270,274..276,284",
       "source": "record-book; which-of-the-most-written-words-each-page-writes-in-order; no-sentences",
       "words": {
         "count": 16,
@@ -2686,6 +2686,27 @@
         "reducedMotion": "one-day-steps",
         "awayFromTab": "stops"
       },
+      "settings": {
+        "control": "one-icon-in-the-head",
+        "opens": "small-panel-beside-the-icon; not-modal",
+        "form": "label-and-three-choices; as-in-rain",
+        "size": [
+          "小さめ",
+          "ふつう",
+          "大きめ"
+        ],
+        "speed": [
+          "ゆっくり",
+          "ふつう",
+          "速め"
+        ],
+        "default": "ふつう",
+        "kept": "until-the-next-visit",
+        "meaning": "none",
+        "says": "passes-over-the-surface-change-with-size",
+        "startsPlaying": false,
+        "reducedMotion": "speed-sets-the-day-interval"
+      },
       "access": "choose-a-mark; list-of-words; source-link",
       "name": {
         "screen": "覆字",
@@ -2699,7 +2720,8 @@
           149,
           152,
           153,
-          154
+          154,
+          156
         ],
         "layer": [
           1,
@@ -2719,7 +2741,22 @@
         "settleMs": 220,
         "stripLevelStep": 1.08,
         "stepMs": 700,
-        "stampUntilZoom": 1.3
+        "stampUntilZoom": 1.3,
+        "sizeScale": [
+          0.75,
+          1,
+          1.4
+        ],
+        "playSecondsBySpeed": [
+          48,
+          24,
+          12
+        ],
+        "stepMsBySpeed": [
+          1100,
+          700,
+          450
+        ]
       }
     },
     "offing": {
