@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "0.36.0",
+  "version": "0.37.0",
   "brand_baseline": "vivia-v0.4.18",
   "baseline_tokens_sha256": "8f60c6b52d711f331dd220189b182831ff3a8fb6b587a1a1894f2ddba8973c00",
   "status": "normative-runtime-source",
@@ -1392,7 +1392,7 @@
     },
     "galaxy": {
       "scope": "interface.exploratory.galaxy",
-      "rules": "VDS-WLD-201..218, 229..232, 264",
+      "rules": "VDS-WLD-201..218, 229..232, 264, 265",
       "terms": {
         "galaxy": "pages-joined-by-links",
         "constellation": "figure-from-a-chosen-star",
@@ -1439,7 +1439,8 @@
         "dust-lane",
         "intracluster-light",
         "double-nucleus",
-        "persistent-tidal-tail"
+        "persistent-tidal-tail",
+        "integral-sign-warp-without-datum"
       ],
       "colour": {
         "light": "ink-only",
@@ -1448,10 +1449,10 @@
         "incomingCore": "soft-band-of-light",
         "candidate": "hollow-gold-ring"
       },
-      "reducedMotion": "no-position-easing; tilt changes at once; light is static",
+      "reducedMotion": "days are stepped without easing; tilt changes at once; light is static",
       "tuning": {
         "status": "reader-implemented",
-        "asOf": "2026-12-26",
+        "asOf": "2026-12-27",
         "spikeCount": 5,
         "namedGalaxiesNear": 8,
         "namedGalaxiesWholeView": 3,
@@ -1522,7 +1523,19 @@
         "fieldHeightOfWindow": 0.72,
         "sheetWidthPx": 320,
         "constellationDepthOfFigureWidth": 0.1,
-        "readerPr": 115
+        "readerPr": 115,
+        "depthSagOfFieldHeight": 0.22,
+        "depthNeighbourhoodOfFieldHeight": 0.11,
+        "dayGlideMs": 700,
+        "dayGlideMostMs": 1400,
+        "appearShareOfDay": 0.3,
+        "pageUpDownDays": 7,
+        "measured": {
+          "radiusToCreationDayCorrelation": 0.74,
+          "days": 29,
+          "pages": 1416
+        },
+        "readerPrTimeAndSag": 140
       },
       "constellation": {
         "direction": "bearing-from-observer-in-galaxy",
@@ -1564,7 +1577,13 @@
         "range": "face-on-to-nearly-edge-on",
         "nearlyEdgeOn": "the-disc-is-a-band-whose-thickness-is-time-older-above",
         "crowding": "faint-light-thinned-core-meaning-kept",
-        "wholeView": "fitted-to-the-field-as-it-stands-at-each-angle"
+        "wholeView": "fitted-to-the-field-as-it-stands-at-each-angle",
+        "sheet": "bends-by-the-mean-creation-day-of-the-pages-around-a-place",
+        "offSheet": "own-day-relative-to-the-neighbourhood",
+        "sagDatum": "page-creation-day-only",
+        "sameDay": "spread-in-the-order-made; no-day-is-a-layer",
+        "rigidPlate": false,
+        "constellationDepth": "each-page's-own-day; the-sheet-of-the-galaxy-is-not-carried-over"
       },
       "controls": {
         "first": "the-field-itself",
@@ -1655,6 +1674,21 @@
         ],
         "whileLeaning": "keeps-the-view-the-reader-is-in",
         "caption": "after-the-chronicle-not-under-the-field"
+      },
+      "time": {
+        "record": "whole-days",
+        "between": "the-way-from-one-recorded-day-to-the-next; not-a-record",
+        "olderStars": "on-their-way-to-the-next-day's-places",
+        "bornThatDay": "appear-in-the-order-made",
+        "hourNotKept": "spread-evenly-through-the-day",
+        "light": "passes-from-the-day-before",
+        "words": "always-of-a-whole-day",
+        "hand": "moves-freely; rests-on-the-nearest-day-when-let-go",
+        "play": "even-speed; no-halt-on-each-day",
+        "stopped": "the-day-in-progress-comes-in",
+        "keys": "whole-days",
+        "constellation": "stepped",
+        "reducedMotion": "stepped"
       }
     },
     "sky": {

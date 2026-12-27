@@ -249,7 +249,7 @@ class IntegrityTests(unittest.TestCase):
         self.assertIn(path, [r["path"] for r in result["references"]])
         self.assertTrue(any("VDS-WLD-101" in r for r in result["review_checklist"]))
         self.assertEqual(re.findall(r"^## (VDS-WLD-\d{3}) —", (ROOT / path).read_text(encoding="utf-8"), re.M),
-                         [f"VDS-WLD-{i:03d}" for i in range(101, 265)])
+                         [f"VDS-WLD-{i:03d}" for i in range(101, 266)])
         motion = resolve_tokens("atlas")["motion"]
         self.assertEqual(motion["wandering"]["settleMaxMs"], 250)
         self.assertEqual(motion["wanderingWorld"]["gridSize"], 9)
@@ -520,6 +520,24 @@ class IntegrityTests(unittest.TestCase):
             self.assertEqual(list(existing.iterdir()), [marker])
 
 
+class GalaxySagAndContinuousTimeTest(unittest.TestCase):
+    def test_sheet_bends_by_creation_day_and_time_runs_between_days(self):
+        galaxy = json.loads((ROOT / "tokens/design-tokens.json").read_text(encoding="utf-8"))["motion"]["galaxy"]
+        self.assertIn("265", galaxy["rules"])
+        self.assertEqual(galaxy["depth"]["datum"], "page-creation-day")
+        self.assertEqual(galaxy["depth"]["sagDatum"], "page-creation-day-only")
+        self.assertFalse(galaxy["depth"]["rigidPlate"])
+        self.assertIn("no-day-is-a-layer", galaxy["depth"]["sameDay"])
+        self.assertIn("integral-sign-warp-without-datum", galaxy["rejected"])
+        self.assertIn("not-a-record", galaxy["time"]["between"])
+        self.assertEqual(galaxy["time"]["words"], "always-of-a-whole-day")
+        self.assertEqual(galaxy["time"]["constellation"], "stepped")
+        self.assertEqual(galaxy["time"]["reducedMotion"], "stepped")
+        self.assertEqual(galaxy["tuning"]["readerPrTimeAndSag"], 140)
+        text = (ROOT / "media/world-motifs.md").read_text(encoding="utf-8")
+        self.assertIn("日と日のあいだも時間は進む", text)
+        self.assertIn("傾けた銀河は硬い板にしない", text)
+
+
 if __name__ == "__main__":
     unittest.main()
-
