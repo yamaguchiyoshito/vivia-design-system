@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "0.42.0",
+  "version": "0.43.0",
   "brand_baseline": "vivia-v0.4.18",
   "baseline_tokens_sha256": "8f60c6b52d711f331dd220189b182831ff3a8fb6b587a1a1894f2ddba8973c00",
   "status": "normative-runtime-source",
@@ -2761,21 +2761,25 @@
     },
     "offing": {
       "scope": "interface.exploratory.offing",
-      "rules": "VDS-WLD-277..283",
+      "rules": "VDS-WLD-277..283,285..287",
       "purpose": "which-of-my-thoughts-is-near-now-and-which-has-gone-off",
       "name": {
-        "screen": "沖合",
-        "pack": "異界"
+        "screen": "雲居",
+        "formerly": "沖合",
+        "pack": "異界",
+        "hash": "#offing"
       },
       "distance": {
         "means": "time-since-the-island's-own-last-page",
         "mixedWith": [],
         "curve": "fast-in-the-first-hours",
-        "horizonAfter": "ten-days",
+        "horizonAfter": "none",
         "sentenceSaysTheSame": true,
         "neglectShown": false,
         "promptsToWrite": false,
-        "periodOrHabitClaimed": false
+        "periodOrHabitClaimed": false,
+        "capped": false,
+        "hazeFullAfter": "ten-days"
       },
       "islands": {
         "source": "the-map's-islands",
@@ -2794,19 +2798,11 @@
         "clearsWhenNearer": false,
         "size": "where-the-reader-is"
       },
-      "pastHorizon": {
-        "lowerWithEachDay": true,
-        "vanishes": false,
-        "comingToItRaisesIt": true,
-        "mirroredInTheSea": false,
-        "rowAsScale": false
-      },
       "hand": {
         "dragSideways": "look-round",
         "dragUpAndDown": "left-to-the-page",
         "pressIsland": "come-to-it",
         "pressRoom": "card",
-        "pressSea": "close-the-card-then-leave",
         "card": [
           "title",
           "when-written",
@@ -2822,7 +2818,8 @@
           "time-since",
           "page-count"
         ],
-        "cardOverItsIslandWhenNarrow": false
+        "cardOverItsIslandWhenNarrow": false,
+        "pressSky": "close-the-card-then-leave"
       },
       "time": {
         "shownAs": "band-of-light",
@@ -2834,30 +2831,28 @@
         "roomsStandWhereTheyStand": true,
         "changedTogetherWhenReady": true,
         "ambientPlay": false,
-        "reducedMotion": "placed-not-moved"
-      },
-      "water": {
-        "drawnAs": "surface-not-pattern",
-        "colourFrom": "slope",
-        "answers": "the-island-that-moves",
-        "islandsAnsweredAtOnce": 1,
-        "spray": {
-          "thrownAndFalls": true,
-          "losesSpeedToTheAir": true,
-          "finerAndPalerHigher": true,
-          "roundDots": false,
-          "white": false
+        "reducedMotion": "placed-not-moved",
+        "play": {
+          "startedBy": "the-reader",
+          "control": "one-icon-by-the-band",
+          "stopsAt": "now",
+          "sameIconStops": true
         },
-        "readerMoving": "the-sea-passes-under",
-        "reducedMotion": "still-no-wake-no-spray"
+        "buildingOn": {
+          "order": "as-written",
+          "newRoom": "lighter-for-a-while",
+          "unfinishedTownShown": false
+        }
       },
       "scenery": {
         "rule": "VDS-WLD-253",
         "notData": [
           "rock",
-          "sea",
-          "waves",
-          "spray",
+          "cloud",
+          "shadow",
+          "height-of-an-island",
+          "rise-and-fall",
+          "stones' place",
           "roofs",
           "windows",
           "colours"
@@ -2870,15 +2865,12 @@
           120,
           134,
           155,
-          157
+          157,
+          161,
+          162,
+          163
         ],
         "farCurve": "(hours/240)^0.4",
-        "horizonHours": 240,
-        "pastHorizon": {
-          "fullAtHours": 960,
-          "underAtMost": 0.68
-        },
-        "hazeAtHorizon": 0.78,
         "comeToSeconds": 2.8,
         "leaveSeconds": 2.2,
         "comeToFill": {
@@ -2903,7 +2895,95 @@
           "screen-reader",
           "safari",
           "firefox"
-        ]
+        ],
+        "deepCurve": "(hours/240)^0.4",
+        "deepMax": 2.4,
+        "hazeFullHours": 240,
+        "horizonAt": 0.4,
+        "perspective": "1/(1+2.6*depth)",
+        "sameTimeWithinDepth": 0.05,
+        "stonesMax": 7,
+        "playSecondsPerDay": 1.15,
+        "playSecondsPerDayReduced": 1.8,
+        "newRoomLighterSeconds": 1.5,
+        "riseAndFallSeconds": [
+          24,
+          57
+        ],
+        "riseAndFallOfStageHeight": 0.013,
+        "damping": [
+          0.92,
+          0.98
+        ],
+        "paceCap": "0.045*(1+2.6*depth) per second",
+        "cloudRows": 11,
+        "cloudPxPerSecondAt1440": [
+          0.6,
+          3.2
+        ],
+        "farHeadsPxPerSecondAt1440": 0.25,
+        "shadowAlphaMax": 0.3,
+        "motionCheckedBy": "sampled-frames-and-numbers-not-watched-through"
+      },
+      "setting": {
+        "where": "in-the-air-over-a-sea-of-cloud",
+        "since": "0.43.0",
+        "before": "on-a-sea"
+      },
+      "farther": {
+        "smallerAndPaler": true,
+        "vanishes": false,
+        "sunkPastTheHorizon": false,
+        "sameDistanceInARow": false,
+        "sameTimeIslands": "set-apart-in-depth-said-as-scenery",
+        "passThroughEachOther": false,
+        "overlappingAtOneDepth": "push-apart-sideways",
+        "appearing": "comes-from-far-off-not-faded-in",
+        "rowAsScale": false
+      },
+      "air": {
+        "islands": "still-afloat",
+        "passes": "only-the-cloud-below",
+        "idle": {
+          "riseAndFall": "slow-own-period-each",
+          "sidewaysDrift": false
+        },
+        "moving": {
+          "as": "a-heavy-thing-afloat",
+          "scriptedCurve": false,
+          "startsAtOnce": false,
+          "runsPastAndBack": false,
+          "paceCappedOnTheStage": true
+        },
+        "waves": false,
+        "spray": false,
+        "reflection": false,
+        "reducedMotion": "cloud-and-islands-still"
+      },
+      "rock": {
+        "groundEndsAtTheLip": true,
+        "topSheetOverTheEdge": false,
+        "underTheLip": "a-cliff-of-uneven-height",
+        "root": "beds-in-steps-and-several-points",
+        "singleCone": false,
+        "lipFollowsTheGrid": false,
+        "openGround": "dark-stone-not-one-pale-green",
+        "moss": "inland-where-it-could-grow"
+      },
+      "shadow": {
+        "shape": "the-island's-own-outline-laid-flat-and-softened",
+        "higher": "wider-and-fainter",
+        "disc": false,
+        "outlined": false,
+        "for": "reading-the-height"
+      },
+      "stones": {
+        "between": "neighbouring-islands-that-share-pages",
+        "more": "more-shared-pages",
+        "capped": true,
+        "coupledIslandsMoveTogether": true,
+        "lineBetweenIslands": false,
+        "placeAndShape": "scenery"
       }
     }
   },
