@@ -4,7 +4,7 @@
 
 vivia-v0.4.18を基準に、Web、UI、記事、文書、HTMLスライド、ブランド素材を制作する共通規格です。ブランド・成果物・出力先を別々に指定し、人間とAIが同じ正本を参照します。図解はFIG Design System v0.1.0へ接続します。
 
-**体系版 0.44.0 / ブランド基準 vivia-v0.4.18 / FIG規格 0.1.0。**
+**体系版 0.45.0 / ブランド基準 vivia-v0.4.18 / FIG規格 0.1.0。**
 
 [閲覧サイト](https://yamaguchiyoshito.github.io/vivia-design-system/) · [配布版](https://github.com/yamaguchiyoshito/vivia-design-system/releases) · [利用開始](docs/getting-started.md)
 
