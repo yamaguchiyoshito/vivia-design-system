@@ -113,6 +113,10 @@ LPはEditorial System、操作するUIはQuiet Instrumentsを適用する。認�
 
 覆字の設定は[個別規則](media/world-motifs.md) VDS-WLD-284 と `motion.traces.settings` を参照。文字の大きさと再生の速さは読む人が選ぶ。一つのアイコンのそばに小さな札で開き、雨景の設定と同じ形（項目名と三つの選択肢）にする。大きさと速さは意味を持たず、大きさで面を覆う回数が変わることは言葉で示す。自分からは再生しない。実装値は vivia-reader の PR 156。
 
+## Round Again Only When Asked (0.44.0)
+
+覆字のくり返しは[個別規則](media/world-motifs.md) VDS-WLD-288 と `motion.traces.repeat` を参照。再生の横のアイコン一つで、読む人が入れたときだけくり返す。最後の一回で書き終えた面を一息見せてから、最初の一回から書き直す。くり返しは再生を始めず、最初から入れておかない。実装値は vivia-reader の PR 169。
+
 ## Revolution and Rotation (0.39.0)
 
 星座の中の動きは[個別規則](media/world-motifs.md) VDS-WLD-271〜273、213・265（改訂）と motion.galaxy.orbit を参照。公転はリンク、自転は書き直し。星は時間を動かしたときだけ観測点のまわりを回り、操作なしに回り続けない。弧は星が通ってきた道。手が入ったページの光は平たくし、回転させない。速さや向きを、対応するデータなしに作らない。実装値は vivia-reader の PR 142。

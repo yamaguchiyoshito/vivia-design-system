@@ -249,7 +249,7 @@ class IntegrityTests(unittest.TestCase):
         self.assertIn(path, [r["path"] for r in result["references"]])
         self.assertTrue(any("VDS-WLD-101" in r for r in result["review_checklist"]))
         self.assertEqual(re.findall(r"^## (VDS-WLD-\d{3}) —", (ROOT / path).read_text(encoding="utf-8"), re.M),
-                         [f"VDS-WLD-{i:03d}" for i in range(101, 288)])
+                         [f"VDS-WLD-{i:03d}" for i in range(101, 289)])
         motion = resolve_tokens("atlas")["motion"]
         self.assertEqual(motion["wandering"]["settleMaxMs"], 250)
         self.assertEqual(motion["wanderingWorld"]["gridSize"], 9)
@@ -607,7 +607,7 @@ class OffingIslandsTest(unittest.TestCase):
 class WrittenOverTest(unittest.TestCase):
     def test_colour_changes_with_the_layer_and_play_never_starts_by_itself(self):
         traces = json.loads((ROOT / "tokens/design-tokens.json").read_text(encoding="utf-8"))["motion"]["traces"]
-        self.assertEqual(traces["rules"], "VDS-WLD-266..270,274..276,284")
+        self.assertEqual(traces["rules"], "VDS-WLD-266..270,274..276,284,288")
         self.assertEqual(traces["modes"], ["overwrite"])
         self.assertFalse(traces["words"]["byHand"])
         self.assertFalse(traces["words"]["byReader"])
@@ -629,7 +629,10 @@ class WrittenOverTest(unittest.TestCase):
         self.assertEqual(traces["play"]["reducedMotion"], "one-day-steps")
         self.assertEqual(traces["name"], {"screen": "覆字", "pack": "痕跡", "question": "何をくり返し書いてきたか"})
         self.assertEqual(traces["tuning"]["status"], "reader-implemented")
-        self.assertEqual(traces["tuning"]["readerPrs"], [149, 152, 153, 154, 156])
+        self.assertEqual(traces["tuning"]["readerPrs"], [149, 152, 153, 154, 156, 169])
+        self.assertFalse(traces["repeat"]["default"])
+        self.assertFalse(traces["repeat"]["startsPlaying"])
+        self.assertGreater(traces["tuning"]["repeatRestMs"], 0)
         settings = traces["settings"]
         self.assertEqual(len(settings["size"]), 3)
         self.assertEqual(len(settings["speed"]), 3)
