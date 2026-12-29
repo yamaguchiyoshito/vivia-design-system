@@ -113,6 +113,10 @@ LPはEditorial System、操作するUIはQuiet Instrumentsを適用する。認�
 
 覆字の設定は[個別規則](media/world-motifs.md) VDS-WLD-284 と `motion.traces.settings` を参照。文字の大きさと再生の速さは読む人が選ぶ。一つのアイコンのそばに小さな札で開き、雨景の設定と同じ形（項目名と三つの選択肢）にする。大きさと速さは意味を持たず、大きさで面を覆う回数が変わることは言葉で示す。自分からは再生しない。実装値は vivia-reader の PR 156。
 
+## Read at the Seam (0.45.0)
+
+継目は[個別規則](media/world-motifs.md) VDS-WLD-289〜292 と `motion.seams` を参照。継ぎ目は読んだ順の印で、リンクではない。二つの一節は継ぎ目で出会わせ、左の最後の行と右の最初の行を同じ高さに置く。継ぎ目に丸や記号を置かず、破れ目そのものを押す。替えるのは隣だけで、読んでいる一節は動かさない。並びは端末にだけ残し、二枚は読む人が押したときだけ写す。つながりを画面が説明しない。実装値は vivia-reader の PR 184、186。
+
 ## Round Again Only When Asked (0.44.0)
 
 覆字のくり返しは[個別規則](media/world-motifs.md) VDS-WLD-288 と `motion.traces.repeat` を参照。再生の横のアイコン一つで、読む人が入れたときだけくり返す。最後の一回で書き終えた面を一息見せてから、最初の一回から書き直す。くり返しは再生を始めず、最初から入れておかない。実装値は vivia-reader の PR 169。

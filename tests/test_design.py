@@ -249,7 +249,7 @@ class IntegrityTests(unittest.TestCase):
         self.assertIn(path, [r["path"] for r in result["references"]])
         self.assertTrue(any("VDS-WLD-101" in r for r in result["review_checklist"]))
         self.assertEqual(re.findall(r"^## (VDS-WLD-\d{3}) —", (ROOT / path).read_text(encoding="utf-8"), re.M),
-                         [f"VDS-WLD-{i:03d}" for i in range(101, 289)])
+                         [f"VDS-WLD-{i:03d}" for i in range(101, 293)])
         motion = resolve_tokens("atlas")["motion"]
         self.assertEqual(motion["wandering"]["settleMaxMs"], 250)
         self.assertEqual(motion["wanderingWorld"]["gridSize"], 9)
@@ -645,6 +645,29 @@ class WrittenOverTest(unittest.TestCase):
         for heading in ("一回書いたら一つの字", "一続きに書き、上から覆う", "色は層とともに替わる", "昼は大胆に、夜は淡く", "書いた順に再生する", "大きさと速さは読む人が選ぶ"):
             self.assertIn(heading, text)
         self.assertNotIn("同じ記録を四つの材質で", text)
+
+
+class SeamsTest(unittest.TestCase):
+    def test_reading_happens_at_the_seam_and_only_the_neighbour_changes(self):
+        seams = json.loads((ROOT / "tokens/design-tokens.json").read_text(encoding="utf-8"))["motion"]["seams"]
+        self.assertEqual(seams["rules"], "VDS-WLD-289..292")
+        self.assertFalse(seams["seam"]["isALink"])
+        self.assertFalse(seams["seam"]["claimsAConnection"])
+        self.assertEqual(seams["meet"]["place"], "at-the-seam")
+        self.assertFalse(seams["meet"]["markOnSeam"])
+        self.assertEqual(seams["neighbour"]["keeps"], "the-passage-being-read")
+        self.assertFalse(seams["neighbour"]["offeredInOwnOrder"])
+        self.assertFalse(seams["carry"]["ownOrder"]["sentElsewhere"])
+        self.assertTrue(seams["carry"]["ownOrder"]["erasable"])
+        self.assertFalse(seams["carry"]["pair"]["asksForABridge"])
+        self.assertFalse(seams["picture"]["carriesData"])
+        self.assertEqual(seams["tuning"]["status"], "reader-implemented")
+        self.assertEqual(seams["tuning"]["readerPrs"], [184, 186])
+        low, high = seams["tuning"]["sharedLineRange"]
+        self.assertTrue(low < seams["tuning"]["sharedLineAt"] < high)
+        text = (ROOT / "media/world-motifs.md").read_text(encoding="utf-8")
+        for rule in range(289, 293):
+            self.assertIn(f"## VDS-WLD-{rule} —", text)
 
 
 if __name__ == "__main__":

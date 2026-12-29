@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "0.44.0",
+  "version": "0.45.0",
   "brand_baseline": "vivia-v0.4.18",
   "baseline_tokens_sha256": "8f60c6b52d711f331dd220189b182831ff3a8fb6b587a1a1894f2ddba8973c00",
   "status": "normative-runtime-source",
@@ -2996,6 +2996,69 @@
         "coupledIslandsMoveTogether": true,
         "lineBetweenIslands": false,
         "placeAndShape": "scenery"
+      }
+    },
+    "seams": {
+      "scope": "interface.exploratory.seams",
+      "rules": "VDS-WLD-289..292",
+      "purpose": "the-same-passage-reads-differently-beside-another",
+      "seam": {
+        "records": "the-order-of-reading",
+        "isALink": false,
+        "authorLinkShownSeparately": true,
+        "claimsAConnection": false
+      },
+      "meet": {
+        "place": "at-the-seam",
+        "form": "last-line-of-the-left-and-first-line-of-the-right-share-a-height",
+        "markOnSeam": false,
+        "pressed": "the-tear-itself",
+        "papers": "turn-to-their-text-side",
+        "pictureUnder": "stays-as-a-pale-ground",
+        "whenItDoesNotFit": "fades-at-the-far-end-and-is-printed-whole-below",
+        "reducedMotion": "still"
+      },
+      "neighbour": {
+        "changes": "the-neighbour-alone",
+        "keeps": "the-passage-being-read",
+        "drawnFrom": "the-same-papers",
+        "offeredInOwnOrder": false,
+        "arrival": "the-new-neighbour-fades-in-and-the-kept-one-does-not-move"
+      },
+      "carry": {
+        "ownOrder": {
+          "keptOn": "this-device",
+          "sentElsewhere": false,
+          "erasable": true,
+          "limit": 12
+        },
+        "pair": {
+          "by": "the-reader's-press",
+          "asks": "what-the-order-did",
+          "asksForABridge": false,
+          "saysWhetherTheAuthorLinked": true,
+          "ifClipboardRefused": "shown-to-copy-by-hand"
+        }
+      },
+      "picture": {
+        "fictional": true,
+        "saidInWords": true,
+        "carriesData": false
+      },
+      "tuning": {
+        "status": "reader-implemented",
+        "readerPrs": [
+          184,
+          186
+        ],
+        "sharedLineAt": 0.56,
+        "sharedLineRange": [
+          0.34,
+          0.66
+        ],
+        "paperWash": 0.9,
+        "neighbourFadeMs": 420,
+        "narrowPaperWidth": 0.47
       }
     }
   },
