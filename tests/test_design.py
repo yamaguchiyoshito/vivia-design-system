@@ -725,5 +725,25 @@ class OwnTimeTest(unittest.TestCase):
             self.assertIn(f"## VDS-WLD-{rule} —", text)
 
 
+
+class FullscreenTest(unittest.TestCase):
+    def test_enlarged_the_picture_is_the_screen(self):
+        self.assertIn("VDS-UIX-008", (ROOT / "media/ui.md").read_text(encoding="utf-8"))
+        interface = json.loads((ROOT / "tokens/design-tokens.json").read_text(encoding="utf-8"))["systems"]["interface"]
+        full = interface["fullscreen"]
+        self.assertEqual(full["rules"], "VDS-UIX-008")
+        self.assertTrue(full["picture"]["edgeToEdge"])
+        for left in ("frame", "margin", "roundedCorner", "stretched", "meaningCropped"):
+            self.assertFalse(full["picture"][left], left)
+        self.assertTrue(full["words"]["passesPressesThrough"])
+        self.assertGreaterEqual(full["controls"]["minimumTarget"], int(interface["target"].removesuffix("px")))
+        self.assertTrue(full["controls"]["opensUnderTheHead"])
+        self.assertTrue(full["controls"]["escapeLeaves"])
+        self.assertFalse(full["paperSheets"]["thisForm"])
+        self.assertEqual(full["tuning"]["status"], "reader-implemented")
+        views = full["tuning"]["views"]
+        self.assertFalse(set(views["paper"]) & (set(views["bleed"]) | set(views["wordsOnThePicture"]) | set(views["wordsOnAThing"]) | set(views["ownGround"])))
+
+
 if __name__ == "__main__":
     unittest.main()
