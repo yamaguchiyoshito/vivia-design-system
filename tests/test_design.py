@@ -249,7 +249,7 @@ class IntegrityTests(unittest.TestCase):
         self.assertIn(path, [r["path"] for r in result["references"]])
         self.assertTrue(any("VDS-WLD-101" in r for r in result["review_checklist"]))
         self.assertEqual(re.findall(r"^## (VDS-WLD-\d{3}) —", (ROOT / path).read_text(encoding="utf-8"), re.M),
-                         [f"VDS-WLD-{i:03d}" for i in range(101, 293)])
+                         [f"VDS-WLD-{i:03d}" for i in range(101, 301)])
         motion = resolve_tokens("atlas")["motion"]
         self.assertEqual(motion["wandering"]["settleMaxMs"], 250)
         self.assertEqual(motion["wanderingWorld"]["gridSize"], 9)
@@ -692,6 +692,36 @@ class SeamsTest(unittest.TestCase):
         self.assertTrue(low < seams["tuning"]["sharedLineAt"] < high)
         text = (ROOT / "media/world-motifs.md").read_text(encoding="utf-8")
         for rule in range(289, 293):
+            self.assertIn(f"## VDS-WLD-{rule} —", text)
+
+
+class OwnTimeTest(unittest.TestCase):
+    def test_each_page_keeps_its_own_time_as_a_tumbling_fragment(self):
+        own = json.loads((ROOT / "tokens/design-tokens.json").read_text(encoding="utf-8"))["motion"]["kakkoku"]
+        self.assertEqual(own["rules"], "VDS-WLD-293..300")
+        self.assertEqual(len(own["moment"]["kinds"]), 3)
+        self.assertFalse(own["time"]["sharedYardstick"])
+        self.assertFalse(own["dark"]["drawn"])
+        self.assertFalse(own["dark"]["shownAsNeglect"])
+        self.assertFalse(own["dark"]["asksForUpkeep"])
+        self.assertFalse(own["fragment"]["asCounter"])
+        self.assertFalse(own["fragment"]["asGrains"])
+        self.assertFalse(own["fragment"]["gold"])
+        self.assertFalse(own["fragment"]["shapeCarriesData"])
+        self.assertEqual(own["motion"]["axes"], 3)
+        self.assertFalse(own["motion"]["still"])
+        self.assertFalse(own["motion"]["slidesOneWay"])
+        self.assertTrue(own["depth"]["near"]["quiet"])
+        self.assertFalse(own["depth"]["dust"]["isAPage"])
+        self.assertFalse(own["light"]["commonBeat"])
+        self.assertFalse(own["hand"]["stopsIt"])
+        self.assertGreaterEqual(own["hand"]["minimumTarget"], 44)
+        self.assertFalse(own["picture"]["smoothnessCarriesData"])
+        self.assertFalse(own["picture"]["enlargedFrame"])
+        self.assertEqual(own["tuning"]["status"], "reader-implemented")
+        self.assertLess(own["tuning"]["nearShare"], 0.1)
+        text = (ROOT / "media/world-motifs.md").read_text(encoding="utf-8")
+        for rule in range(293, 301):
             self.assertIn(f"## VDS-WLD-{rule} —", text)
 
 

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "0.46.0",
+  "version": "0.47.0",
   "brand_baseline": "vivia-v0.4.18",
   "baseline_tokens_sha256": "8f60c6b52d711f331dd220189b182831ff3a8fb6b587a1a1894f2ddba8973c00",
   "status": "normative-runtime-source",
@@ -3059,6 +3059,135 @@
         "paperWash": 0.9,
         "neighbourFadeMs": 420,
         "narrowPaperWidth": 0.47
+      }
+    },
+    "kakkoku": {
+      "scope": "interface.exploratory.kakkoku",
+      "rules": "VDS-WLD-293..300",
+      "purpose": "what-state-of-time-a-page-is-in-now",
+      "moment": {
+        "kinds": [
+          "rewritten-on-a-later-day",
+          "linked-from-a-later-page",
+          "opened"
+        ],
+        "closeOnesCountOnce": true,
+        "linkTimeIsAnEstimate": true,
+        "estimatesSaidInWords": true
+      },
+      "time": {
+        "interval": "from-the-page's-own-moments",
+        "position": "time-since-the-last-moment-over-its-own-interval",
+        "sharedYardstick": false
+      },
+      "dark": {
+        "drawn": false,
+        "shownAsNeglect": false,
+        "asksForUpkeep": false,
+        "pressable": true
+      },
+      "fragment": {
+        "form": "thin-chipped-fragment",
+        "asCounter": false,
+        "asGrains": false,
+        "ringOrLine": false,
+        "gold": false,
+        "shapeCarriesData": false,
+        "saidInWords": true,
+        "colour": "one-vivia-family-ivory-on-green-black"
+      },
+      "motion": {
+        "still": false,
+        "axes": 3,
+        "strays": "around-its-own-place-in-depth",
+        "slidesOneWay": false,
+        "pace": "the-page's-own-interval",
+        "sameSpeedForAll": false
+      },
+      "depth": {
+        "layers": 3,
+        "near": {
+          "holds": "the-few-longest-intervals",
+          "quiet": true,
+          "blurred": true
+        },
+        "far": {
+          "holds": "the-shortest-intervals",
+          "small": true,
+          "quick": true
+        },
+        "dust": {
+          "isAPage": false,
+          "saidInWords": true
+        }
+      },
+      "light": {
+        "means": [
+          "place-in-its-own-interval",
+          "the-order-of-its-real-gaps"
+        ],
+        "commonBeat": false
+      },
+      "hand": {
+        "press": "slows-that-one",
+        "stopsIt": false,
+        "sheet": [
+          "interval",
+          "place",
+          "last-moment",
+          "original"
+        ],
+        "startsByItself": true,
+        "stopControl": "one-icon",
+        "reducedMotion": "still-and-no-stop-control",
+        "minimumTarget": 44
+      },
+      "picture": {
+        "smoothnessCarriesData": false,
+        "where": "gpu-when-there-is-one",
+        "otherwise": "the-same-fragments-drawn-another-way",
+        "enlarged": "edge-to-edge-with-the-head-on-the-picture",
+        "enlargedFrame": false
+      },
+      "tuning": {
+        "status": "reader-implemented",
+        "readerPrs": [
+          200,
+          201
+        ],
+        "mergeSeconds": 3600,
+        "asleepAfterIntervals": 2,
+        "daySeconds": 1.6,
+        "shortestBeatSeconds": 1.2,
+        "nearShare": 0.05,
+        "middleShare": 0.5,
+        "scale": [
+          2.4,
+          1,
+          0.5
+        ],
+        "wanderPx": [
+          70,
+          105,
+          60
+        ],
+        "gain": [
+          0.3,
+          1,
+          0.8
+        ],
+        "dust": 420,
+        "chosenPace": 0.18,
+        "rimLight": 0.3,
+        "ground": "#0E1713",
+        "lightLow": "#7D967E",
+        "lightHigh": "#F1EEE5",
+        "spill": [
+          0.55,
+          0.5,
+          0.35
+        ],
+        "samplesPerPixel": 4
       }
     }
   },
