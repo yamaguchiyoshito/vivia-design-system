@@ -647,6 +647,31 @@ class WrittenOverTest(unittest.TestCase):
         self.assertNotIn("同じ記録を四つの材質で", text)
 
 
+class ReadingTypefaceTest(unittest.TestCase):
+    def test_the_reader_sends_the_face_and_marks_the_one_to_open_with(self):
+        face = json.loads((ROOT / "tokens/design-tokens.json").read_text(encoding="utf-8"))["systems"]["interface"]["typeface"]
+        self.assertEqual(face["rules"], "VDS-TYP-108")
+        self.assertEqual(face["control"]["act"], "send-to-the-next")
+        self.assertFalse(face["control"]["list"])
+        self.assertFalse(face["control"]["card"])
+        self.assertEqual(face["default"]["first"], "mincho")
+        self.assertFalse(face["default"]["sendingKeeps"])
+        self.assertEqual(face["default"]["kept"], "on-the-device-only")
+        self.assertNotIn("controls", face["changes"])
+        self.assertIn("controls", face["unchanged"])
+        self.assertIsNone(face["meaning"])
+        self.assertFalse(face["delivery"]["otherHosts"])
+        self.assertEqual(face["delivery"]["beforeFirstPress"], "nothing-is-fetched")
+        tuning = face["tuning"]
+        self.assertEqual(tuning["status"], "reader-implemented")
+        self.assertEqual(tuning["readerPrs"], [197])
+        self.assertEqual(tuning["faces"], len(tuning["deviceFaces"]) + len(tuning["bundledFaces"]))
+        self.assertGreaterEqual(tuning["targetPx"], 44)
+        text = (ROOT / "foundations/typography.md").read_text(encoding="utf-8")
+        self.assertIn("## VDS-TYP-108 —", text)
+        self.assertNotIn("全文展開まで明朝を維持する", text)
+
+
 class SeamsTest(unittest.TestCase):
     def test_reading_happens_at_the_seam_and_only_the_neighbour_changes(self):
         seams = json.loads((ROOT / "tokens/design-tokens.json").read_text(encoding="utf-8"))["motion"]["seams"]
