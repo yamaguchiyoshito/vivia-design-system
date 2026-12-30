@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "0.45.0",
+  "version": "0.46.0",
   "brand_baseline": "vivia-v0.4.18",
   "baseline_tokens_sha256": "8f60c6b52d711f331dd220189b182831ff3a8fb6b587a1a1894f2ddba8973c00",
   "status": "normative-runtime-source",
@@ -3185,6 +3185,80 @@
         "gap": "8px",
         "type": "12px",
         "leading": "1.5"
+      },
+      "typeface": {
+        "rules": "VDS-TYP-108",
+        "appliesTo": "shidoku",
+        "control": {
+          "form": "one-icon",
+          "act": "send-to-the-next",
+          "list": false,
+          "card": false,
+          "iconDrawnIn": "the-present-face"
+        },
+        "name": {
+          "shown": "after-a-send-then-gone",
+          "drawnIn": "its-own-face",
+          "saidToAssistiveTechnology": true
+        },
+        "default": {
+          "first": "mincho",
+          "setBy": "the-reader-marks-it",
+          "sendingKeeps": false,
+          "kept": "on-the-device-only",
+          "markFilledWhen": "present-face-is-the-default"
+        },
+        "changes": [
+          "passage",
+          "body",
+          "title"
+        ],
+        "unchanged": [
+          "size",
+          "leading",
+          "measure",
+          "controls",
+          "wordmark"
+        ],
+        "meaning": null,
+        "delivery": {
+          "bundled": true,
+          "otherHosts": false,
+          "beforeFirstPress": "nothing-is-fetched",
+          "nextFaceMadeReady": true,
+          "onFailure": "keep-the-present-face-and-say-so",
+          "licenceCarried": true
+        },
+        "tuning": {
+          "status": "reader-implemented",
+          "readerPrs": [
+            197
+          ],
+          "faces": 10,
+          "deviceFaces": [
+            "mincho",
+            "gothic"
+          ],
+          "bundledFaces": [
+            "Klee One",
+            "Shippori Mincho",
+            "Hina Mincho",
+            "Zen Antique Soft",
+            "Zen Maru Gothic",
+            "Yuji Syuku",
+            "Zen Kurenaido",
+            "DotGothic16"
+          ],
+          "licence": "SIL OFL 1.1",
+          "nameShownMs": 5000,
+          "targetPx": 44,
+          "savedFaceWaitMs": 1200,
+          "parts": [
+            "name",
+            "used-today-and-kana",
+            "rest-of-JIS-level-1"
+          ]
+        }
       }
     }
   }
