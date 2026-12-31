@@ -769,5 +769,32 @@ class SceneAndFrameTest(unittest.TestCase):
         self.assertEqual(sorted(views["notApplied"]), ["shoreline", "wandering"])
 
 
+class ReadingNoteTest(unittest.TestCase):
+    def test_every_view_has_one_i_with_one_name(self):
+        self.assertIn("## VDS-UIX-010 —", (ROOT / "media/ui.md").read_text(encoding="utf-8"))
+        part = json.loads((ROOT / "tokens/design-tokens.json").read_text(encoding="utf-8"))["systems"]["interface"]["readingNote"]
+        self.assertEqual(part["rules"], "VDS-UIX-010")
+        self.assertEqual(part["icon"]["perView"], 1)
+        self.assertTrue(part["icon"]["legendIconServesAsIt"])
+        self.assertGreaterEqual(part["icon"]["minimumTarget"], 44)
+        self.assertTrue(part["name"]["oneNameAcrossViews"])
+        self.assertFalse(part["opening"]["opensByItself"])
+        self.assertEqual(sorted(part["opening"]["closesBy"]), ["escape", "pressing-elsewhere", "the-icon-again"])
+        self.assertTrue(part["opening"]["escapeReturnsFocusToTheIcon"])
+        self.assertFalse(part["opening"]["stopsThePicture"])
+        self.assertEqual(len(part["says"]["topics"]), 3)
+        self.assertLessEqual(part["says"]["pairs"]["maximum"], 5)
+        for kept_out in ("factsOnlyInTheNote", "numbers", "tour", "explainsWhatTheViewLeavesUnexplained"):
+            self.assertFalse(part["says"][kept_out], kept_out)
+        self.assertFalse(part["entrancePage"]["icon"])
+        tuning = part["tuning"]
+        self.assertEqual(tuning["status"], "reader-implemented")
+        views = tuning["views"]
+        names = [name for group in views.values() for name in group]
+        self.assertEqual(len(names), len(set(names)))
+        self.assertEqual(len(views["note"]) + len(views["legend"]) + len(views["ownHelp"]), 39)
+        self.assertEqual(views["none"], ["entrance"])
+
+
 if __name__ == "__main__":
     unittest.main()
