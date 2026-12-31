@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "0.50.0",
+  "version": "0.51.0",
   "brand_baseline": "vivia-v0.4.18",
   "baseline_tokens_sha256": "8f60c6b52d711f331dd220189b182831ff3a8fb6b587a1a1894f2ddba8973c00",
   "status": "normative-runtime-source",
@@ -3697,6 +3697,143 @@
             "screen readers",
             "Escape inside the browser's own fullscreen leaves fullscreen first"
           ]
+        }
+      },
+      "shelfNotice": {
+        "rules": "VDS-UIX-011",
+        "unit": "the-screens-own",
+        "sharedMeasureAcrossScreens": false,
+        "states": [
+          "none",
+          "thin"
+        ],
+        "thresholdsDerivedFromTheRecord": true,
+        "shelf": {
+          "onlyPacksNotAdded": true,
+          "onlyPacksWithLackingScreens": true,
+          "says": "screen-name-and-the-screens-own-sentence",
+          "coverOfNone": "dimmed",
+          "hidesTheScreen": false,
+          "blocksAdding": false,
+          "asked": "once-when-the-shelf-first-opens"
+        },
+        "screen": {
+          "opens": true,
+          "saysTheSameSentence": true,
+          "fillsWithRandom": false
+        },
+        "urges": {
+          "writing": false,
+          "progress": false,
+          "countdown": false
+        },
+        "speaksForScreensThatNameNoAmount": false,
+        "tuning": {
+          "status": "reader-implemented",
+          "source": "vivia-reader PR 232",
+          "screens": {
+            "towers": {
+              "none": "no-named-word"
+            },
+            "traces": {
+              "none": "no-chosen-word",
+              "thin": "cannot-cover-the-smallest-face-once",
+              "smallestFace": [
+                300,
+                464
+              ]
+            },
+            "kakkoku": {
+              "none": "no-page-with-an-interval",
+              "thin": "fewer-than-10-lit-pages"
+            }
+          },
+          "coverOpacity": 0.3,
+          "measured": {
+            "cut": "first-pages-by-creation",
+            "at50": {
+              "none": [
+                "towers"
+              ],
+              "thin": [
+                "traces",
+                "kakkoku"
+              ]
+            },
+            "at300": {
+              "none": [],
+              "thin": []
+            },
+            "screensMeasured": 19,
+            "screensNotMeasured": 20
+          }
+        }
+      },
+      "packLook": {
+        "rules": "VDS-UIX-012",
+        "names": [
+          "bg",
+          "paper",
+          "raised",
+          "ink",
+          "muted",
+          "rule",
+          "sage",
+          "active",
+          "action",
+          "on-active",
+          "control",
+          "focus",
+          "candidate",
+          "error"
+        ],
+        "schemes": [
+          "dark",
+          "light"
+        ],
+        "wholeSetOnly": true,
+        "wornOn": "the-packs-own-screens",
+        "sameByDayAndNight": "allowed",
+        "onTools": false,
+        "onOtherPacks": false,
+        "tellsThePicture": false,
+        "whenGroundsDiffer": "the-frame-takes-the-pictures-ground-first",
+        "pictureColourChange": "shown-first",
+        "wordmarkFollowsScheme": true,
+        "themeColourFollowsGround": true,
+        "typeface": false,
+        "encodesData": false,
+        "tuning": {
+          "status": "reader-implemented",
+          "source": "vivia-reader PR 237",
+          "packs": {
+            "matter": {
+              "scheme": "dark",
+              "colors": {
+                "bg": "#0B130F",
+                "paper": "#101C16",
+                "raised": "#192822",
+                "ink": "#F1EEE5",
+                "muted": "#B9C8AE",
+                "rule": "#34463A",
+                "sage": "#22332A",
+                "active": "#F1EEE5",
+                "action": "#F1EEE5",
+                "on-active": "#0B130F",
+                "control": "#7C927F",
+                "focus": "#F1EEE5",
+                "candidate": "#C6AC73",
+                "error": "#F0A38F"
+              }
+            }
+          },
+          "packsWithoutLook": [
+            "nature",
+            "city",
+            "otherworld",
+            "traces"
+          ],
+          "shelf": "follows-the-frame"
         }
       }
     }

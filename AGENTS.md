@@ -148,3 +148,7 @@ LPはEditorial System、操作するUIはQuiet Instrumentsを適用する。認�
 ## One i on Every View (0.50.0)
 
 画面の読み方は [VDS-UIX-010](media/ui.md) と `systems.interface.readingNote` を参照。タブから開く画面には読み方の i を一つ置き、名前はどの画面でも一つにする。凡例のアイコンは i を兼ねる。自分からは開かず、押したアイコンのそばに小さく開く。もう一度押す、Escape、ほかの場所を押すで閉じ、Escape ではフォーカスを i に戻す。言うのは、印が何を表すか、何も表さないものは何か、押すと何が起きるか。入口のページには置かず、案内や紹介にしない。画面が説明しないと決めたものを読み方で説明しない。実装値は vivia-reader の PR 234、236。
+
+## What Cannot Be Drawn Yet, and the Pack's Colours (0.51.0)
+
+記録が少ないときの棚と、パックの色は [VDS-UIX-011、012](media/ui.md) と `systems.interface.shelfNotice` / `packLook` を参照。描けない画面、まばらな画面は、自分の単位（共通のページ数ではなく）で一文を言い、棚は足す前のパックにだけその一文を並べる。催促にしない。隠さない。パックは外側の色を一組名のり、自分の画面でだけ着る。絵には知らせず、絵の地と合わないときは先に外側を絵に合わせる。書体は含まない。実装値は vivia-reader の PR 232、237。
