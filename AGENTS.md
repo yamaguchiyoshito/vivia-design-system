@@ -140,3 +140,7 @@ LPはEditorial System、操作するUIはQuiet Instrumentsを適用する。認�
 ## The Picture Is the Screen (0.48.0)
 
 全画面は [VDS-UIX-008](media/ui.md) と `systems.interface.fullscreen` を参照。絵を見せる画面の全画面では、絵を端から端まで広げ、枠、余白、角丸を残さない。一文と操作は絵の上に重ねるか、絵の中の物の上に置く（石庭は軒と縁側）。重ねた行は絵への操作を通し、凡例はその下に開く。一つの比でしか描けない絵は引き伸ばさず、地の色を広げる。紙の面の画面には広げない。実装値は vivia-reader の PR 201、202、203。
+
+## Picture and What Surrounds It (0.49.0)
+
+画面の作りは [VDS-UIX-009](media/ui.md) と `systems.interface.sceneAndFrame` を参照。絵の画面は計算、景色、外側に分け、外側（冒頭の一行、アイコン、凡例、札）は共通の部品で描く。景色は外側を知らず、読む人の操作で変わったことだけを知らせる。毎こま変わるものは景色が書く。描く仕組みを替えるときは見た目、動きの意味、操作、フォーカスを変えず、前後を比べて確かめる。承認された景色を部品に合わせて描き直さない。波際と散策は適用外。実装値は vivia-reader の PR 176〜229。

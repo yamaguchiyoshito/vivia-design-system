@@ -745,5 +745,29 @@ class FullscreenTest(unittest.TestCase):
         self.assertFalse(set(views["paper"]) & (set(views["bleed"]) | set(views["wordsOnThePicture"]) | set(views["wordsOnAThing"]) | set(views["ownGround"])))
 
 
+class SceneAndFrameTest(unittest.TestCase):
+    def test_the_picture_and_what_surrounds_it_are_kept_apart(self):
+        self.assertIn("## VDS-UIX-009 —", (ROOT / "media/ui.md").read_text(encoding="utf-8"))
+        part = json.loads((ROOT / "tokens/design-tokens.json").read_text(encoding="utf-8"))["systems"]["interface"]["sceneAndFrame"]
+        self.assertEqual(part["rules"], "VDS-UIX-009")
+        self.assertEqual(part["parts"], ["model", "scene", "frame"])
+        self.assertFalse(part["scene"]["knowsTheFrame"])
+        self.assertTrue(part["scene"]["writesItsOwnFrames"])
+        self.assertFalse(part["frame"]["rebuiltPerView"])
+        self.assertFalse(part["frame"]["redrawsTheSceneEachFrame"])
+        replacing = part["replacingTheMachinery"]
+        for kept in ("look", "motionMeaning", "operation", "focusOrder", "spokenNames"):
+            self.assertEqual(replacing[kept], "unchanged", kept)
+        self.assertTrue(replacing["comparedBeforeAndAfter"])
+        self.assertTrue(replacing["visualChangesShownFirst"])
+        self.assertFalse(replacing["checksLightened"])
+        self.assertFalse(part["redrawnToMatchParts"])
+        self.assertEqual(part["tuning"]["status"], "reader-implemented")
+        views = part["tuning"]["views"]
+        names = [name for group in views.values() for name in group]
+        self.assertEqual(len(names), len(set(names)))
+        self.assertEqual(sorted(views["notApplied"]), ["shoreline", "wandering"])
+
+
 if __name__ == "__main__":
     unittest.main()

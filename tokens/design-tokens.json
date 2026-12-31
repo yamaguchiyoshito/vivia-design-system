@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "0.48.0",
+  "version": "0.49.0",
   "brand_baseline": "vivia-v0.4.18",
   "baseline_tokens_sha256": "8f60c6b52d711f331dd220189b182831ff3a8fb6b587a1a1894f2ddba8973c00",
   "status": "normative-runtime-source",
@@ -3490,6 +3490,97 @@
             "touch",
             "night appearance"
           ]
+        }
+      },
+      "sceneAndFrame": {
+        "rules": "VDS-UIX-009",
+        "appliesTo": "pictures",
+        "parts": [
+          "model",
+          "scene",
+          "frame"
+        ],
+        "scene": {
+          "knowsTheFrame": false,
+          "tellsOutward": "only-what-the-reader-changed",
+          "writesItsOwnFrames": true
+        },
+        "frame": {
+          "shared": [
+            "view-head",
+            "icon",
+            "legend",
+            "sheet"
+          ],
+          "rebuiltPerView": false,
+          "redrawsTheSceneEachFrame": false
+        },
+        "replacingTheMachinery": {
+          "look": "unchanged",
+          "motionMeaning": "unchanged",
+          "operation": "unchanged",
+          "focusOrder": "unchanged",
+          "spokenNames": "unchanged",
+          "comparedBeforeAndAfter": true,
+          "differencesRecorded": true,
+          "visualChangesShownFirst": true,
+          "checksLightened": false
+        },
+        "withoutAPicture": {
+          "form": "one-part-for-the-whole-view"
+        },
+        "redrawnToMatchParts": false,
+        "tuning": {
+          "status": "reader-implemented",
+          "source": "vivia-reader PR 176-229",
+          "frameDrawnBy": "React 19",
+          "views": {
+            "sceneKeptApart": [
+              "airships",
+              "branches",
+              "cities",
+              "corner",
+              "discovery",
+              "dive",
+              "foam",
+              "fog",
+              "galaxy",
+              "garden",
+              "islands",
+              "kakkoku",
+              "map",
+              "maze",
+              "offing",
+              "phase",
+              "platform",
+              "rail",
+              "rain",
+              "reading",
+              "ripple",
+              "seams",
+              "seatrain",
+              "section",
+              "sky",
+              "sprawl",
+              "strata",
+              "towers",
+              "town",
+              "traces",
+              "trail",
+              "wall",
+              "weight",
+              "zenji"
+            ],
+            "wholeView": [
+              "observe",
+              "zukan",
+              "shelf"
+            ],
+            "notApplied": [
+              "shoreline",
+              "wandering"
+            ]
+          }
         }
       }
     }
