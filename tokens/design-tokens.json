@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "0.49.0",
+  "version": "0.50.0",
   "brand_baseline": "vivia-v0.4.18",
   "baseline_tokens_sha256": "8f60c6b52d711f331dd220189b182831ff3a8fb6b587a1a1894f2ddba8973c00",
   "status": "normative-runtime-source",
@@ -3581,6 +3581,122 @@
               "wandering"
             ]
           }
+        }
+      },
+      "readingNote": {
+        "rules": "VDS-UIX-010",
+        "appliesTo": "views-opened-from-the-tabs",
+        "icon": {
+          "shape": "i",
+          "perView": 1,
+          "legendIconServesAsIt": true,
+          "place": "just-before-the-fullscreen-toggle",
+          "placeWithoutFullscreen": "right-end-of-the-view-head",
+          "minimumTarget": 44
+        },
+        "name": {
+          "oneNameAcrossViews": true,
+          "spokenAndHoverNamesMatch": true,
+          "ownHelpKeepsItsName": true
+        },
+        "opening": {
+          "opensByItself": false,
+          "place": "beside-the-pressed-icon",
+          "closesBy": [
+            "the-icon-again",
+            "escape",
+            "pressing-elsewhere"
+          ],
+          "escapeReturnsFocusToTheIcon": true,
+          "withinTheViewWidth": true,
+          "coversThePicture": false,
+          "stopsThePicture": false,
+          "clearsTheSelection": false
+        },
+        "says": {
+          "topics": [
+            "what-a-mark-stands-for",
+            "what-stands-for-nothing",
+            "what-a-press-does"
+          ],
+          "pairs": {
+            "minimum": 2,
+            "maximum": 5
+          },
+          "factsOnlyInTheNote": false,
+          "numbers": false,
+          "tour": false,
+          "explainsWhatTheViewLeavesUnexplained": false
+        },
+        "entrancePage": {
+          "icon": false
+        },
+        "tuning": {
+          "status": "reader-implemented",
+          "source": "vivia-reader PR 234, 236",
+          "name": "この画面の読み方",
+          "ownHelpName": "操作方法",
+          "target": "44px",
+          "noteWidth": "min(360px, calc(100vw - 32px))",
+          "noteGround": "rgba(25,40,34,.94)",
+          "views": {
+            "note": [
+              "branches",
+              "discovery",
+              "dive",
+              "fog",
+              "garden",
+              "islands",
+              "map",
+              "maze",
+              "observe",
+              "rail",
+              "rain",
+              "ripple",
+              "shoka",
+              "shoreline",
+              "sky",
+              "traces",
+              "trail",
+              "wandering",
+              "zenji",
+              "zukan"
+            ],
+            "legend": [
+              "town",
+              "corner",
+              "foam",
+              "phase",
+              "strata",
+              "galaxy",
+              "section",
+              "cities",
+              "airships",
+              "weight",
+              "wall",
+              "sprawl",
+              "offing",
+              "towers",
+              "platform",
+              "seatrain",
+              "seams",
+              "kakkoku"
+            ],
+            "ownHelp": [
+              "reading"
+            ],
+            "none": [
+              "entrance"
+            ]
+          },
+          "unverified": [
+            "Safari",
+            "Firefox",
+            "real devices",
+            "touch",
+            "screen readers",
+            "Escape inside the browser's own fullscreen leaves fullscreen first"
+          ]
         }
       }
     }
