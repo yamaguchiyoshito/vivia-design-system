@@ -769,6 +769,52 @@ class SceneAndFrameTest(unittest.TestCase):
         self.assertEqual(sorted(views["notApplied"]), ["shoreline", "wandering"])
 
 
+class ShelfNoticeAndPackLookTest(unittest.TestCase):
+    def setUp(self):
+        self.ui = (ROOT / "media/ui.md").read_text(encoding="utf-8")
+        self.interface = json.loads((ROOT / "tokens/design-tokens.json").read_text(encoding="utf-8"))["systems"]["interface"]
+
+    def test_a_view_says_in_its_own_unit_what_it_cannot_draw(self):
+        self.assertIn("## VDS-UIX-011 —", self.ui)
+        part = self.interface["shelfNotice"]
+        self.assertEqual(part["rules"], "VDS-UIX-011")
+        self.assertFalse(part["sharedMeasureAcrossScreens"])
+        self.assertEqual(part["states"], ["none", "thin"])
+        self.assertTrue(part["thresholdsDerivedFromTheRecord"])
+        shelf = part["shelf"]
+        self.assertTrue(shelf["onlyPacksNotAdded"] and shelf["onlyPacksWithLackingScreens"])
+        self.assertFalse(shelf["hidesTheScreen"] or shelf["blocksAdding"])
+        self.assertTrue(part["screen"]["opens"] and part["screen"]["saysTheSameSentence"])
+        self.assertFalse(part["screen"]["fillsWithRandom"])
+        for urged in ("writing", "progress", "countdown"):
+            self.assertFalse(part["urges"][urged], urged)
+        self.assertFalse(part["speaksForScreensThatNameNoAmount"])
+        tuning = part["tuning"]
+        self.assertEqual(tuning["status"], "reader-implemented")
+        self.assertEqual(sorted(tuning["screens"]), ["kakkoku", "towers", "traces"])
+        measured = tuning["measured"]
+        self.assertEqual(measured["screensMeasured"] + measured["screensNotMeasured"], 39)
+        self.assertEqual(measured["at300"], {"none": [], "thin": []})
+
+    def test_a_pack_may_name_the_colours_around_its_pictures(self):
+        self.assertIn("## VDS-UIX-012 —", self.ui)
+        part = self.interface["packLook"]
+        self.assertEqual(part["rules"], "VDS-UIX-012")
+        self.assertTrue(part["wholeSetOnly"])
+        for kept_out in ("onTools", "onOtherPacks", "tellsThePicture", "typeface", "encodesData"):
+            self.assertFalse(part[kept_out], kept_out)
+        self.assertTrue(part["wordmarkFollowsScheme"] and part["themeColourFollowsGround"])
+        tuning = part["tuning"]
+        self.assertEqual(tuning["status"], "reader-implemented")
+        self.assertEqual(sorted(tuning["packs"]), ["matter"])
+        for name, look in tuning["packs"].items():
+            self.assertIn(look["scheme"], part["schemes"], name)
+            self.assertEqual(sorted(look["colors"]), sorted(part["names"]), name)
+            for value in look["colors"].values():
+                self.assertRegex(value, r"^#[0-9A-F]{6}$")
+        self.assertEqual(len(tuning["packs"]) + len(tuning["packsWithoutLook"]), 5)
+
+
 class ReadingNoteTest(unittest.TestCase):
     def test_every_view_has_one_i_with_one_name(self):
         self.assertIn("## VDS-UIX-010 —", (ROOT / "media/ui.md").read_text(encoding="utf-8"))
